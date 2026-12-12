@@ -846,18 +846,11 @@ function paintTile(ctx, map, cell, state, box) {
     for (let i=0;i<90;i++) {
       const angle=i*.18, radius=13-i*.13;
       box(Math.round(14+radius*Math.cos(angle)),Math.round(14+radius*Math.sin(angle)),3,3,
-        i<(map.custom||map.portals.size>2?4:22)?'#f5efff':tint);
+        i<(map.custom||map.portals.size>2?5:22)?'#f5efff':tint);
     }
     box(5,5,4,4,'#fff');
     box(23,23,3,3,'#fff');
-    if (map.custom || map.portals.size>2) {
-      box(8,8,16,16,'#101532');
-      ctx.fillStyle=tint;
-      ctx.textAlign='center';
-      ctx.textBaseline='middle';
-      ctx.font='bold 16px monospace';
-      ctx.fillText(tags[group],16,16.5);
-    }
+
   } else if (tile==='*' && !(state[3]&map.pickups.get(cell))) {
     for (let y=-12;y<=12;y++) box(3+Math.abs(y),15+y,26-2*Math.abs(y),2,'#ff80bc');
     for (let y=-10;y<=10;y++) box(5+Math.abs(y),15+y,22-2*Math.abs(y),2,'#82164a');
@@ -1024,7 +1017,8 @@ function drawBoard(map, state, grid=element('grid')) {
 
 </script>
 <script>
-const PORTS='OPQSTUVW',tags='ABCDEFGH';
+const PORTS='OPQSTUVW';
+const portalNames=['紫色','薄荷绿','金黄','玫红','天蓝','橙色','黄绿','粉紫'];
 // Each path describes the anchor. All cells of a rigid body translate together.
 function railFrames(rails) {
   if (!rails.length) return [];
@@ -2012,7 +2006,7 @@ const lessons = [
   ['F','晶格 · 冻结 5 步','每个晶格只生效一次。踏入后冻结，接下来的 5 个有效回合不能主动移动，数字归零就解冻。另一方能把冰封方块往前推一格，前方要有空位。'],
   ['C','踩双色格变色 · 再踩变回','进入双色格，红变蓝、蓝变红。下一步起按新颜色移动，红色跟按键同向，蓝色反向。同色时一起往同一方向走。留在格上不会重复变色。'],
   ['~','冰道一滑到底 · 1 步','从冰道一端沿箭头滑到另一端，整段只算一步。途中无法穿过另一方。'],
-  ['O','漩涡传送 · 1 步','进入漩涡会从同色的另一端出现，多组时按字母配对，只算一步。木箱也能传送。出口被挡时无法推入。'],
+  ['O','漩涡传送 · 1 步','进入漩涡会从同色的另一端出现，只算一步。木箱也能传送。出口被挡时无法推入。'],
   ['*','捡菱形获互换','任一方拾起粉色菱形可获得一次互换。按 F 或点互换，消耗一次并交换位置，计一步，门的状态保持。'],
   ['X','顶住木箱向前推','两方都能推箱子。箱后要有空间，不能连推两箱。木箱也会滑冰、穿过传送门。']
 ];
@@ -2429,7 +2423,7 @@ const symbols=[
  ['R','红方','点击移动红方起点。这里也是蓝色方块的目标。'],
  ['B','蓝方','点击移动蓝方起点。这里也是红色方块的目标。'],
  ['~','冰道','连画至少两格直线。进入端点滑到另一端，冰道不能分叉或拐弯。'],
- ['O','传送门','同色同字母互通，木箱也能传送。'],
+ ['O','传送门','同色传送门互通，木箱也能传送。'],
  ['*','互换器','拾取一次性菱形，按 F 交换位置，计一步。'],
  ['X','木箱','能推一格，可压开关、滑冰和传送。不能连推或进入活动块轨道。'],
  ['C','变色格','红蓝互变。下一步按新颜色移动，红同向、蓝反向。'],
@@ -2480,9 +2474,9 @@ function railsOf(d){
 function validate(d) {
   basic(d);
   const {w,h,c}=d,count=t=>c.filter(x=>x===t).length;
-  check(d.name.trim(),'请为关卡命名');
   check(count('R')===1&&count('B')===1,'需要红、蓝起点各一个');
-  for (const [j,t] of [...PORTS].entries()) check([0,2].includes(count(t)), '传送门 '+tags[j]+' 需要两端，请补齐或擦除');
+  check(d.name.trim(),'请为关卡命名');
+  for (const [j,t] of [...PORTS].entries()) check([0,2].includes(count(t)), portalNames[j]+'传送门缺少另一端，请补齐或擦除');
   check(count('*')<=30&&count('F')<=30,'晶格和互换器各最多 30 格');
   for(let i=0;i<4;i++)check(!!count('abcd'[i])===!!count(String(i+1)),(i+1)+' 号门和开关需要配套');
   for(let i=0;i<c.length;i++)if(c[i]==='~'){
@@ -2572,15 +2566,25 @@ function sample(){
   const rows=["--#.P--","-Q....-","##.#..#","RXO...B","#Q.#.##","-P....-","--.O#--"];
   return {name:'三色回廊',w:7,h:7,c:rows.join('').split(''),rails:[]};
 }
-let draft=sample(),cert=null,editUndo=[],editRedo=[],test=null,returnLevel=0;
-let brush='O',group=0,building=null,stroke=null,view='map',railMode=false;
+const blankMap=()=>({name:'',w:7,h:7,c:Array(49).fill('.'),rails:[]});
+const isSample=d=>d.name==='三色回廊' && d.w===7 && d.h===7 && !d.rails.length && d.c.join('')===sample().c.join('');
+let draft=blankMap(),cert=null,editUndo=[],editRedo=[],test=null,returnLevel=0;
+let brush='#',group=0,building=null,stroke=null,view='map',railMode=false;
 const copy=d=>JSON.parse(JSON.stringify(d));
-try {
+function restoreDraft(){
+ draft=blankMap();cert=null;
+ try {
   const saved=JSON.parse(localStorage.getItem(storageKey));
-  if(saved){basic(saved.d);railsOf(saved.d);draft=saved.d;
-    if(saved.proof){replay(draft,saved.proof);cert=saved.proof}}
-}catch{}
+  if(!saved)return;
+  basic(saved.d);railsOf(saved.d);
+  if(isSample(saved.d))return;
+  draft=saved.d;
+  if(saved.proof){replay(draft,saved.proof);cert=saved.proof}
+ }catch{}
+}
+restoreDraft();
 function save(){
+ if(isSample(draft)){ $('wSave').textContent='示例预览';return }
  try{
    localStorage.setItem(storageKey,JSON.stringify({d:draft,proof:cert}));
    $('wSave').textContent='已自动保存到本机';
@@ -2677,7 +2681,7 @@ function renderEditor(){
  const paintIcon=(tool,key)=>paintBoard({name:'',w:1,h:1,c:[key],rails:[]},$('wPaint').querySelector('[data-tool="'+tool+'"] canvas'));
  paintIcon('O',o||'O');paintIcon('a','abcd'[group]);paintIcon('1',String(1+group));
  note(building ? (railMode?'从亮点继续点选轨道，可转弯。完成后活动块沿原路往返。':'点击相邻地面扩展活动块，单格可直接按「画轨道」。')
- : symbols.find(x=>x[0]===brush)[2]+(brush==='O'?(o?' 下一端为 '+tags[PORTS.indexOf(o)]+' 组。':' 已用满八组。'):''));
+ : symbols.find(x=>x[0]===brush)[2]+(brush==='O'?(o?' 下一端为'+portalNames[PORTS.indexOf(o)]+'。':' 已用满八组。'):''));
  info();
 }
 for(const [tool,title] of symbols){
@@ -2804,6 +2808,10 @@ function showView(v){
 for (const t of $('wTabs').children)t.onclick=()=>showView(t.dataset.view);
 function open(v='map'){
  if(modal.open)modal.close();
+ if(!test && isSample(draft)){
+  building=null;editUndo=[];editRedo=[];invalidate();restoreDraft();
+  $('wSave').textContent='本机草稿';
+ }
  if(test){
    test=null;
    selectLevel(returnLevel);
@@ -2898,7 +2906,7 @@ $('wRules').innerHTML=`
 <p>先按当前颜色同时移动，红色同向，蓝色反向。空洞与边界都挡路。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
 <p>开关按新占用的格子计，每个翻转一次。箱子移开后人立即补位不重复触发。进入门格看移动前的门，结算后门夹人会死亡，门夹箱时这步无效。</p>
 <h3>冰道、传送门与木箱</h3>
-<p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色同字母互通，离开后重新进入才传送。</p>
+<p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色传送门互通，离开后重新进入才传送。</p>
 <p>木箱能压开关、滑冰、传送，不会变色、拾取或冻结。传送出口被占时无法推入。不能连推，不能把箱子推上活动块轨道。</p>
 <h3>变色、互换和晶格</h3>
 <p>进入变色格后下一步按新颜色移动。按 F 消耗一次互换，只换位置，不重复触发脚下机关。冻结跟着方块，互换也扣一个冻结回合。</p>

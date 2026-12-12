@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c102a">
+<title>反向同行 · 第一关</title>
+<link rel="icon" href="data:,">
+<style>
+* {box-sizing:border-box}
+:root {
+  color-scheme:dark;
+  --side:min(89vw,54svh,500px);
+  --gap:clamp(13px,2.6svh,32px);
+  --red:#ff7688;
+  --blue:#62e8ff;
+}
+body {
+  margin:0; min-height:100svh; padding:18px 0 24px; display:grid; place-items:center;
+  font:500 16px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;
+  color:#f5f6ff; background:#0b1026; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; text-shadow:0 2px 2px #090d23;
+}
+canvas {image-rendering:pixelated; display:block}
+#landscape {position:fixed; z-index:-1; inset:0; width:100%; height:100%}
+main {width:var(--side); text-align:center}
+.tools {position:absolute; top:clamp(15px,3.6vh,38px); right:clamp(16px,3vw,50px); display:flex; gap:12px}
+button {
+  display:flex; align-items:center; justify-content:center; gap:8px; padding:0;
+  background:#222942; border:2px solid #495575; border-radius:8px;
+  box-shadow:inset 0 2px #ffffff10,0 4px #10152e,0 5px 0 1px #080c20;
+  color:#edf1ff; text-shadow:inherit; font:inherit; cursor:pointer;
+  touch-action:manipulation; transition:background .1s, transform .1s;
+}
+.tools button {width:41px; height:40px; background:#181f3bdb; border-color:#3b4666; border-radius:9px}
+button canvas,i canvas {width:20px; height:20px}
+@media(hover:hover) {
+  button:hover:enabled {background:#36436a; border-color:#8497ca}
+}
+button:focus-visible {outline:2px solid #93e9ff; outline-offset:4px}
+button:disabled {color:#838daf; cursor:default}
+button:disabled canvas {opacity:.5}
+button:active:enabled,button.pressed {
+  background:#394772; transform:translateY(3px); box-shadow:0 2px #0a0e22;
+}
+h1 {margin:0 auto; width:min(92%,42svh,391px)}
+#title {width:100%; filter:drop-shadow(0 4px 0 #080d26) drop-shadow(0 0 14px #848aff30)}
+header p {margin:clamp(5px,1.2svh,16px) 0 var(--gap); color:#d6daf2; letter-spacing:2px; font-size:clamp(14px,2svh,18px)}
+.red {color:var(--red)}
+.blue {color:var(--blue)}
+.gold {color:#ffda77}
+.hud,.actions,.directions,.keys,.hud span {display:flex; align-items:center}
+.hud {justify-content:space-between; padding:0 4px; margin-bottom:12px; font-size:clamp(14px,1.9svh,17px); color:#d8ddf4}
+.hud span {gap:8px}
+.hud span:first-child {color:white; font-weight:bold; letter-spacing:1px}
+.hud b {font:bold 1.35em/1.15 Consolas,monospace; letter-spacing:1px}
+#frame {
+  background:#11162d; border:3px solid #536187; padding:1.75%; border-radius:15px;
+  box-shadow:0 0 0 3px #080e23, inset 0 2px #252f4d, 0 6px #29324e,0 9px 0 3px #090e23,0 16px 40px #03071599;
+}
+#board {position:relative; touch-action:none; aspect-ratio:1; cursor:grab}
+#grid {width:100%; height:100%}
+.piece,.echo {position:absolute; top:0; left:0; width:20%; height:20%; display:grid; place-items:center; pointer-events:none}
+.ready .piece {transition:transform .14s cubic-bezier(.24,.75,.3,1.12)}
+.piece canvas,.echo canvas {width:64%; height:64%}
+.piece canvas {filter:drop-shadow(0 4px 0 #06091c80) drop-shadow(0 0 9px var(--light)); animation:bob 2.6s steps(2) infinite}
+#coral {--light:#ff365a96}
+#ice {--light:#07dfff99}
+#ice canvas {animation-delay:-1.3s}
+@keyframes bob {50% {translate:0 -4%}}
+.actions {gap:3%; margin-top:calc(var(--gap) + 6px)}
+.actions button {flex:1; height:clamp(39px,5.6svh,52px); font-weight:600; letter-spacing:1px}
+kbd {font:600 13px/18px monospace; color:#b6c0dd; border:1px solid #56617f; padding:0 5px; background:#131b33; border-radius:4px}
+.directions {margin-top:calc(var(--gap) + 5px); justify-content:center; gap:12px; font-size:14px; color:#c8d1ed; white-space:nowrap; text-shadow:0 1px 3px #07091a,0 0 5px #080b22}
+.keys {gap:5px}
+.keys button {width:30px; height:27px; border-radius:5px; border-width:1px; box-shadow:0 3px #0a0d20}
+.keys canvas {width:16px; height:16px}
+.touch,output:empty {display:none}
+output {
+  position:fixed; left:50%; bottom:12%; z-index:3; transform:translateX(-50%); white-space:nowrap;
+  background:#111733f5; padding:12px 20px; border:1px solid #68749a; border-radius:8px;
+  pointer-events:none; box-shadow:0 5px 30px #0007;
+}
+dialog {
+  width:min(88vw,360px); padding:26px; background:#19213c; color:#e9efff;
+  border:3px solid #566389; border-radius:14px; text-align:center; box-shadow:0 6px #10152b,0 15px 60px #04081c;
+}
+dialog::backdrop {background:#080d24b8; backdrop-filter:blur(4px)}
+dialog h2 {margin:0 0 14px; letter-spacing:2px}
+dialog p {line-height:1.8; margin:8px 0; color:#cdd6ee; text-align:left}
+dialog button {width:100%; margin-top:22px; height:42px; background:#324473}
+@media(max-width:650px),(pointer:coarse) {
+  :root {--side:min(90vw,49svh,480px); --gap:clamp(12px,2.4svh,24px)}
+  body {padding-top:68px}
+  .tools {right:5vw; top:14px; gap:10px}
+  .tools button {width:35px; height:34px}
+  h1 {width:84%}
+  .touch {display:inline}
+  kbd {display:none}
+  .directions {flex-direction:column; gap:11px; font-size:13px}
+  .keys {gap:10px; width:100%; justify-content:center}
+  .keys button {width:20%; height:42px}
+  .keys canvas {width:20px; height:20px}
+  .actions button {font-size:15px}
+}
+@media(max-height:730px) and (max-width:650px) {
+  :root {--gap:12px; --side:min(89vw,48svh)}
+  body {padding:53px 0 12px}
+  .tools {top:9px}
+  h1 {width:75%}
+  header p {margin:4px 0 9px}
+  .hud {margin-bottom:8px}
+  .directions {gap:7px}
+  .keys button {height:36px}
+}
+@media(max-height:610px) and (max-width:650px) {
+  :root {--side:min(88vw,45svh)}
+  .tools button {width:31px; height:30px}
+  .directions {font-size:12px}
+  .actions button {height:34px}
+}
+@media(max-height:660px) and (min-width:651px) {
+  :root {--side:max(280px,50svh); --gap:12px}
+  h1 {width:74%}
+  .directions {font-size:12px; gap:6px}
+  .keys button {width:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .piece, .piece canvas, button {animation:none; transition:none}
+  #trail {display:none}
+}
+
+</style>
+</head>
+<body>
+<canvas id="landscape" aria-hidden="true"></canvas>
+<div class="tools">
+  <button id="audio" aria-label="音效" aria-pressed="true" title="切换音效"></button>
+  <button id="help" aria-label="玩法说明" title="玩法说明"></button>
+</div>
+<main>
+  <header>
+    <h1 aria-label="反向同行"><canvas id="title" width="105" height="20" aria-hidden="true"></canvas></h1>
+    <p>让 <span class="red">红色</span> 和 <span class="blue">蓝色</span> 方块交换位置</p>
+  </header>
+  <section aria-label="第一关">
+    <div class="hud">
+      <span><i id="flag"></i>第 01 关</span>
+      <span>步数 <b id="count">00</b></span>
+      <span><i id="trophy"></i>最优 <b class="gold">19</b></span>
+    </div>
+    <div id="frame">
+      <div id="board" role="img" aria-label="五乘五棋盘">
+        <canvas width="160" height="160" id="grid"></canvas>
+        <div id="trail"></div>
+        <div class="piece" id="coral"><canvas width="20" height="20"></canvas></div>
+        <div class="piece" id="ice"><canvas width="20" height="20"></canvas></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="undo" disabled title="撤销 (Z)">撤销</button>
+      <button id="reset" title="重置本关 (R)">重置</button>
+      <button id="hint">提示</button>
+    </div>
+  </section>
+  <div class="directions">
+    <div class="keys">
+      <button data-move="left" aria-label="向左"></button>
+      <button data-move="up" aria-label="向上"></button>
+      <button data-move="down" aria-label="向下"></button>
+      <button data-move="right" aria-label="向右"></button>
+    </div>
+    <span><span class="touch">滑动棋盘或</span>按方向键移动<span class="red">红方</span>，<span class="blue">蓝方</span>反向移动</span>
+  </div>
+  <output id="message" aria-live="polite"></output>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <h2 id="heading"></h2>
+  <div id="info"></div>
+  <form method="dialog"><button id="confirm">知道了</button></form>
+</dialog>
+<script>
+// Draw the skyline at a low resolution to keep the scenery on a single pixel grid.
+function paintNight() {
+  const canvas = document.querySelector('#landscape');
+  const scale = Math.max(2, Math.round(innerHeight / 315));
+  const w = canvas.width = Math.round(innerWidth / scale);
+  const h = canvas.height = Math.round(innerHeight / scale);
+  const ctx = canvas.getContext('2d');
+  let seed = 472;
+  function random() {
+    seed = seed * 16807 % 2147483647;
+    return seed / 2147483647;
+  }
+  function rect(x, y, width, height, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(width), Math.ceil(height));
+  }
+  function gradient(start, end, colors) {
+    const fill = ctx.createLinearGradient(0, start, 0, end);
+    colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
+    rect(0, start, w, end - start, fill);
+  }
+  function glow(x, y, radius, color) {
+    const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    light.addColorStop(0, color);
+    light.addColorStop(1, 'transparent');
+    rect(x - radius, y - radius, radius * 2, radius * 2, light);
+  }
+  const shore = Math.floor(h * .71);
+  gradient(0, shore, ['#080d23','#101a3b','#202d61','#535499','#b084ba']);
+  const moonX = Math.floor(w * (w < h ? .1 : .166));
+  const moonY = Math.floor(h * (w < h ? .1 : .206));
+  const radius = Math.min(Math.round(h * .045), Math.round(w * .052));
+  glow(moonX, moonY, radius * 4.8, '#548dff48');
+  glow(moonX, moonY, radius * 1.7, '#9bcdff38');
+  for (let i = 0; i < w * h / 270; i++) {
+    const x = Math.floor(random() * w);
+    const y = Math.floor(random() * shore);
+    if (Math.hypot(x - moonX, y - moonY) < radius + 2) continue;
+    const bright = random();
+    rect(x, y, 1, 1, bright > .84 ? '#d0e7ff' : bright > .5 ? '#8396ce' : '#535e96');
+    if (bright > .957) {
+      glow(x, y, 5, '#80aeff70');
+      rect(x - 1, y, 3, 1, '#bbdffe');
+      rect(x, y - 1, 1, 3, '#eefbff');
+    }
+  }
+  for (let y = -radius; y <= radius; y++) {
+    for (let x = -radius; x <= radius; x++) {
+      const d = Math.hypot(x, y);
+      if (d <= radius && Math.hypot(x - radius * .46, y + radius * .29) > radius * .88) {
+        rect(moonX + x, moonY + y, 1, 1, d > radius - 1.3 ? '#a1c9fc' : '#e3f6ff');
+      }
+    }
+  }
+  // Broken horizontal cloud banks catch the last light above the ridges.
+  for (let i = 0; i < w / 13; i++) {
+    const x = random() * w;
+    const y = (.31 + random() * .34) * h;
+    const width = 9 + random() * 42;
+    for (let j = 0; j < 12; j++) {
+      const offset = (random() - .5) * width;
+      const rise = random() * (width * .5 - Math.abs(offset)) * .36;
+      rect(x + offset, y - rise, width * random() * .63, rise + 1, '#7e82d016');
+    }
+    rect(x - width / 2, y + 2, width * .62, 1, '#bca8ee30');
+  }
+  for (const [x, y] of [[.8, .21], [.89, .29], [.27, .105]]) {
+    const n = x === .8 ? 22 : 10;
+    for (let i = 0; i < n; i++) {
+      ctx.globalAlpha = (1 - i / n) * .85;
+      rect(x * w + i, y * h - i * .52, 1, 1, '#b3cfff');
+    }
+    ctx.globalAlpha = 1;
+  }
+  function pine(x, y, size, color) {
+    rect(x, y - size, Math.ceil(size / 28), size + 1, color);
+    for (let i = 2; i < size * .9; i++) {
+      const layer = (i * 6 / size) % 1;
+      const half = (.45 + layer * .65) * i * .26;
+      for (const sign of [-1, 1]) {
+        const length = Math.floor(half * (.7 + random() * .48));
+        rect(x + (sign < 0 ? -length : 0), y - size + i, length + 1, 1, color);
+        if (length > 2) rect(x + sign * length, y - size + i + 1, 1, 1, color);
+      }
+    }
+  }
+  function ridge(points, base, color, shade, trees) {
+    let noise = 0;
+    for (let x = 0; x < w; x++) {
+      const pos = x / w * (points.length - 1);
+      const k = Math.floor(pos);
+      const slope = points[k + 1] - points[k];
+      noise = noise * .86 + (random() - .5) * 2;
+      const top = Math.round((points[k] + slope * (pos - k)) * h + noise);
+      rect(x, top, 1, base - top + 1, color);
+      if (trees) {
+        if (random() > .42) pine(x, top + 2, Math.round(3 + random() * trees), color);
+      } else if (slope > 0) {
+        rect(x, top, 1, (base - top) * (1 - (pos - k)) * (.45 + random() * .4), shade);
+      }
+    }
+  }
+  ridge([.53,.58,.49,.555,.46,.56,.61,.51,.58,.59,.52,.56,.45,.54,.495,.57,.52],shore,'#444986','#585592',0);
+  ridge([.59,.51,.61,.565,.64,.59,.63,.64,.58,.62,.54,.60,.50],shore,'#2c3670','#36407b',0);
+  ridge([.56,.63,.655,.69,.66,.68,.67,.62,.57],shore,'#202958',null,6);
+  gradient(shore, h, ['#635d9d','#323669','#182345','#0b1129']);
+  for (let i = 0; i < w * .98; i++) {
+    const x = random() * w;
+    const y = shore + random() * (h - shore);
+    rect(x, y, 1 + random() * 10, 1, random() > .45 ? '#9ca9fa33' : '#0d1c482f');
+  }
+  for (let i = 0; i < 58; i++) {
+    rect(moonX + (random() - .5) * radius * 3, shore + random() * h * .12, random() * 6, 1, '#cebff957');
+  }
+  for (const sign of [-1, 1]) {
+    const side = x => sign < 0 ? x : w - 1 - x;
+    for (let i = 0; i < w * .27; i++) {
+      const x = side(i);
+      const y = h * (.65 + .106 * Math.sin(i / w * 6));
+      rect(x, y, 1, h * .76 - y, '#141e43');
+      if (random() < .48) pine(x, y, Math.round((1 - i / w / .27) * random() * 28 + 3), '#141e43');
+    }
+    for (let i = 0; i < w * .51; i++) {
+      const x = side(i);
+      const y = Math.floor(h * (.77 + .24 * Math.sin(i / w * 3.4)) + 2 * Math.sin(i / 6) + random() * 2);
+      rect(x, y, 1, h - y, '#080f25');
+      if (random() < .2 && i < w * .23) pine(x, y, Math.round((1 - i / w / .23) * random() * 75 + 10), '#0b1430');
+      if (random() < .55) rect(x, y - random() * 4, 1, 5, '#080f25');
+    }
+    for (let i = 0; i < 36; i++) {
+      const x = side(random() * w * .28);
+      const y = (.77 + .22 * random()) * h;
+      if (i % 3 === 0) glow(x, y, 4, '#4dabff69');
+      rect(x, y, 1, 1, i % 3 === 0 ? '#84e8ff' : '#343d79');
+    }
+  }
+}
+paintNight();
+window.addEventListener('resize', paintNight);
+
+</script>
+<script>
+const element = id => document.getElementById(id);
+const ink = '#eef2ff';
+const gold = '#ffda77';
+const colors = ['#ff657c', '#56e5ff'];
+
+function paintTitle() {
+  const ctx = element('title').getContext('2d');
+  // Each character is assembled on a 16px grid.
+  const characters = [
+    [[9,0,5,2],[5,1,6,2],[2,2,5,2],[2,3,2,9],[1,11,2,3],[0,14,2,2],
+      [3,5,11,2],[11,7,2,2],[10,9,2,2],[8,10,3,2],[6,12,3,2],[3,14,4,2],
+      [5,7,2,2],[6,9,2,2],[8,11,3,2],[10,12,3,2],[12,14,4,2]],
+    [[6,0,3,2],[5,2,3,1],[1,3,15,2],[1,5,2,11],[14,5,2,11],[11,14,3,2],
+      [5,7,7,2],[5,9,2,4],[10,9,2,4],[7,11,3,2]],
+    [[1,1,15,2],[1,3,2,13],[14,3,2,13],[11,14,3,2],[4,4,9,2],[5,7,7,2],
+      [5,9,2,4],[10,9,2,4],[7,11,3,2]],
+    [[4,0,2,2],[2,2,3,2],[0,4,3,2],[4,5,2,2],[2,7,3,2],[0,9,3,2],[3,8,2,8],
+      [7,1,8,2],[6,6,10,2],[11,8,2,8],[8,14,3,2]]
+  ];
+  for (const [offset, color] of [[2,'#453f80'],[1,'#9299d0'],[0,'#f6f6ff']]) {
+    ctx.fillStyle = color;
+    characters.forEach((rects, index) => {
+      for (const [x,y,w,h] of rects) ctx.fillRect(17 + index * 18 + x, 1 + y + offset, w, h);
+    });
+  }
+  for (let i = 0; i < 2; i++) {
+    for (let y = -4; y <= 4; y++) {
+      ctx.fillStyle = colors[i];
+      const x = Math.abs(y);
+      for (const dx of [0,6]) ctx.fillRect(i ? 102 - x - dx : x + dx, 9 + y, 3, 2);
+    }
+  }
+}
+paintTitle();
+
+const icons = {
+  audio: [16, 50, 114, 466, 473, 473, 466, 114, 50, 16],
+  mute: [16,48,112,469,466,469,464,112,48,16],
+  help: [120,204,204,12,24,48,48,0,48,48],
+  flag: [256,508,510,511,510,508,256,256,256,256],
+  trophy: [252,1023,891,891,510,120,48,48,120,252],
+  hint: [120,204,390,390,204,72,120,0,120,48],
+  undo: [0,64,192,510,963,451,195,70,60,0],
+  reset: [120,204,390,771,768,771,390,463,127,15],
+  up: [0,48,120,252,462,819,48,48,48,0]
+};
+function icon(id, name, color = ink, rotation = 0) {
+  const parent = element(id);
+  const canvas = parent.querySelector('canvas') || document.createElement('canvas');
+  canvas.width = canvas.height = 10;
+  canvas.style.transform = 'rotate(' + rotation + 'deg)';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = color;
+  icons[name].forEach((row, y) => {
+    for (let x = 0; x < 10; x++) {
+      if (row & (512 >> x)) ctx.fillRect(x, y, 1, 1);
+    }
+  });
+  parent.prepend(canvas);
+}
+for (const name of ['audio','help','undo','reset']) icon(name,name);
+icon('hint','hint',gold);
+icon('trophy','trophy',gold);
+icon('flag','flag',colors[0]);
+for (const btn of document.querySelectorAll('[data-move]')) {
+  btn.id = btn.dataset.move;
+  icon(btn.id,'up',ink,{left:-90,up:0,right:90,down:180}[btn.id]);
+}
+for (const [id, shortcut] of [['undo','Z'],['reset','R']]) {
+  const key = document.createElement('kbd');
+  key.textContent = shortcut;
+  element(id).append(key);
+}
+
+function drawPiece(id, index) {
+  const ctx = element(id).firstElementChild.getContext('2d');
+  const body = colors[index];
+  const bright = index ? '#b3faff' : '#ffc1c3';
+  const shadow = index ? '#268ad9' : '#d63960';
+  function block(x, y, width, height, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, width, height);
+  }
+  block(3,15,5,4,shadow);
+  block(12,15,5,4,shadow);
+  block(1,4,18,11,shadow);
+  block(3,2,14,15,shadow);
+  block(1,3,18,10,body);
+  block(2,2,16,12,body);
+  block(3,1,14,14,body);
+  block(3,1,14,1,bright);
+  block(2,2,2,2,bright);
+  block(1,4,1,6,bright);
+  block(4,16,4,2,body);
+  block(13,16,4,2,body);
+  const offset = index ? -1 : 1;
+  for (const x of [5,12]) {
+    block(x + offset,7,3,5,'#10132d');
+    block(x + offset,7,1,1,'white');
+    block(x + offset - 1,12,3,1,bright);
+  }
+}
+drawPiece('coral',0);
+drawPiece('ice',1);
+
+function drawBoard(walls) {
+  const ctx = element('grid').getContext('2d');
+  for (let i = 0; i < 25; i++) {
+    ctx.save();
+    ctx.translate(i % 5 * 32, Math.floor(i / 5) * 32);
+    function box(x,y,w,h,color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x,y,w,h);
+    }
+    box(0,0,32,32,'#11162d');
+    if (walls.has(i)) {
+      box(2,1,28,30,'#36415e');
+      box(1,2,30,28,'#414e70');
+      box(1,2,30,24,'#7685ae');
+      box(2,1,28,26,'#8291b8');
+      box(2,1,28,2,'#a6b6d7');
+      box(1,3,1,21,'#9aadd1');
+      box(2,24,28,3,'#63729a');
+      box(3,27,26,1,'#556289');
+      box(3,3,6,1,'#a6b6d7');
+      box(27,5,2,14,'#7383a9');
+      for (const [x,y] of [[6,6],[24,6],[6,20],[24,20]]) {
+        box(x,y+1,2,2,'#99a9ca');
+        box(x,y,2,2,'#5a688e');
+      }
+      for (let j = 0; j < 8; j++) {
+        const x = (i * 17 + j * 7) % 16 + 8;
+        const y = (i * 3 + j * 11) % 16 + 5;
+        box(x,y,j % 3 + 1,1,j % 2 ? '#8b9bc0' : '#7988b0');
+      }
+    } else {
+      box(1,2,30,28,'#232d4b');
+      box(2,1,28,30,'#232d4b');
+      box(2,1,28,1,'#313c5d');
+      box(2,30,28,1,'#1c243f');
+      box(15,15,2,2,'#37415f');
+      if (i === 0 || i === 24) {
+        const color = colors[i === 0 ? 1 : 0];
+        box(3,3,26,26,color+'13');
+        for (let j = 0; j < 4; j++) {
+          box(3,3,6,1,color);
+          box(3,3,1,6,color);
+          ctx.translate(32,0);
+          ctx.rotate(Math.PI/2);
+        }
+        for (let y = -3; y <= 3; y++) box(12 + Math.abs(y),15 + y,8 - 2*Math.abs(y),2,color+'aa');
+      }
+    }
+    ctx.restore();
+  }
+}
+
+</script>
+<script>
+const walls = new Set([6, 8, 12, 17, 19, 21]);
+const moves = {up:-5, down:5, left:-1, right:1};
+const labels = {up:'上 ↑', down:'下 ↓', left:'左 ←', right:'右 →'};
+const board = element('board');
+const modal = element('modal');
+const pieces = [element('coral'), element('ice')];
+const turns = [[0,24]];
+const current = () => turns.at(-1);
+const finished = ([red,blue]) => red === 24 && blue === 0;
+let sound = true;
+let audioContext;
+let messageTimer;
+let victoryTimer;
+
+drawBoard(walls);
+function shift(cell, step) {
+  const dest = cell + step;
+  if (dest < 0 || dest >= 25 || walls.has(dest)) return cell;
+  if (Math.abs(step) === 1 && Math.floor(cell/5) !== Math.floor(dest/5)) return cell;
+  return dest;
+}
+function advance([red, blue], direction) {
+  const nextRed = shift(red,moves[direction]);
+  const nextBlue = shift(blue,-moves[direction]);
+  if (nextRed === nextBlue || (nextRed === blue && nextBlue === red)) return null;
+  if (nextRed === red && nextBlue === blue) return null;
+  return [nextRed, nextBlue];
+}
+
+// Search from the actual position so a hint still works after a detour.
+function nextHint(start) {
+  const queue = [{state:start}];
+  const seen = new Set([start.join()]);
+  for (const {state, first} of queue) {
+    for (const direction of Object.keys(moves)) {
+      const next = advance(state, direction);
+      if (!next || seen.has(next.join())) continue;
+      if (finished(next)) return first || direction;
+      seen.add(next.join());
+      queue.push({state:next,first:first || direction});
+    }
+  }
+}
+function chime(frequency, delay = 0, length = .1) {
+  if (!sound || !window.AudioContext) return;
+  audioContext ??= new AudioContext();
+  if (audioContext.state === 'suspended') audioContext.resume();
+  const start = audioContext.currentTime + delay;
+  const tone = audioContext.createOscillator();
+  const volume = audioContext.createGain();
+  tone.type = 'triangle';
+  tone.frequency.value = frequency;
+  volume.gain.setValueAtTime(.001,start);
+  volume.gain.exponentialRampToValueAtTime(.12,start + .009);
+  volume.gain.exponentialRampToValueAtTime(.001,start + length);
+  tone.connect(volume).connect(audioContext.destination);
+  tone.start(start);
+  tone.stop(start + length);
+}
+function message(text = '') {
+  clearTimeout(messageTimer);
+  element('message').textContent = text;
+  if (text) messageTimer = setTimeout(() => message(), 2100);
+}
+function render(previous) {
+  clearTimeout(victoryTimer);
+  message();
+  element('count').textContent = String(turns.length - 1).padStart(2,'0');
+  element('undo').disabled = turns.length === 1;
+  current().forEach((pos, index) => {
+    const piece = pieces[index];
+    if (previous && previous[index] !== pos) {
+      const echo = document.createElement('div');
+      echo.className = 'echo';
+      echo.style.transform = piece.style.transform;
+      const sprite = piece.firstElementChild;
+      const copy = sprite.cloneNode();
+      copy.getContext('2d').drawImage(sprite,0,0);
+      echo.append(copy);
+      element('trail').append(echo);
+      copy.animate([{opacity:.34,scale:'.88'},{opacity:0,scale:'.5'}],190).onfinish = () => echo.remove();
+    }
+    piece.style.transform = 'translate(' + (pos % 5 * 100) + '%, ' + (Math.floor(pos / 5) * 100) + '%)';
+  });
+  const coords = current().map(cell => (1 + Math.floor(cell/5)) + '行' + (1 + cell%5) + '列');
+  board.setAttribute('aria-label','红方在第' + coords[0] + '，蓝方在第' + coords[1]);
+}
+function dialog(title, content, button) {
+  element('heading').textContent = title;
+  element('info').innerHTML = content;
+  element('confirm').textContent = button;
+  modal.returnValue = '';
+  modal.showModal();
+}
+function victory() {
+  const steps = turns.length - 1;
+  [523,659,784,1047].forEach((note,i) => chime(note,i*.09,.24));
+  dialog(steps === 19 ? '完美通关！' : '交换成功！',
+    '用了 <b class="gold">' + steps + '</b> 步' + (steps === 19 ? '，达成最优解。' : '，比最优解多 ' + (steps-19) + ' 步。'), '再玩一次');
+}
+function move(direction) {
+  if (modal.open || finished(current())) return;
+  const key = element(direction);
+  key.classList.add('pressed');
+  setTimeout(() => key.classList.remove('pressed'),120);
+  const next = advance(current(),direction);
+  if (!next) {
+    chime(116);
+    const dx = Math.abs(moves[direction]) === 1 ? moves[direction] * 4 : 0;
+    const dy = dx ? 0 : Math.sign(moves[direction]) * 4;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      board.animate([{translate:'0'},{translate:dx + 'px ' + dy + 'px'},{translate:'0'}],135);
+    }
+    return;
+  }
+  turns.push(next);
+  render(turns.at(-2));
+  chime(next[0] === 24 || next[1] === 0 ? 784 : 440);
+  if (finished(next)) victoryTimer = setTimeout(victory, 260);
+}
+function undo() {
+  if (turns.length === 1) return;
+  turns.pop();
+  render();
+  chime(330);
+}
+function reset() {
+  turns.length = 1;
+  render();
+  chime(262);
+}
+element('undo').onclick = undo;
+element('reset').onclick = reset;
+element('audio').onclick = () => {
+  sound = !sound;
+  element('audio').setAttribute('aria-pressed', String(sound));
+  icon('audio',sound ? 'audio' : 'mute');
+  chime(660);
+};
+element('hint').onclick = () => {
+  if (finished(current())) return;
+  const dir = nextHint(current());
+  message(dir ? '下一步，红方往' + labels[dir] : '这条路走不通，试试撤销一步');
+};
+element('help').onclick = () => {
+  if (finished(current())) return;
+  dialog('玩法说明',
+    '<p>用方向键、WASD 或在棋盘上滑动，指挥<span class="red">红方</span>。<span class="blue">蓝方</span>会往相反方向走。</p>' +
+    '<p>撞墙的一方停下，另一方照常移动。双方不能重叠或迎面穿过。</p>' +
+    '<p>让红方到右下角，同时让蓝方到左上角。到达目标后仍可移动。</p>' +
+    '<p>Z 撤销一步，R 重置本关。</p>', '继续游戏');
+};
+modal.addEventListener('cancel', event => {
+  if (finished(current())) {
+    event.preventDefault();
+    modal.close();
+    undo();
+  }
+});
+element('confirm').onclick = () => {
+  if (finished(current())) reset();
+};
+const keys = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',
+  KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (modal.open && !finished(current())) return;
+  const code = event.code;
+  if (code === 'KeyZ' || code === 'KeyR') {
+    event.preventDefault();
+    if (event.repeat) return;
+    if (modal.open) modal.close();
+    if (code === 'KeyZ') undo();
+    else reset();
+  } else if (keys[code]) {
+    event.preventDefault();
+    if (!event.repeat) move(keys[code]);
+  }
+});
+for (const dir of Object.keys(moves)) element(dir).onclick = () => move(dir);
+// Browsers can suppress a tap's click immediately after a swipe.
+for (const button of document.querySelectorAll('main button')) {
+  const activate = button.onclick;
+  let touchTime = -Infinity;
+  button.onpointerup = event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary || button.disabled) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    if (!button.contains(target)) return;
+    touchTime = event.timeStamp;
+    activate();
+  };
+  button.onclick = event => {
+    if (event.detail && event.timeStamp - touchTime < 450) return;
+    activate();
+  };
+}
+let drag;
+board.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  board.setPointerCapture(event.pointerId);
+  drag = {x:event.clientX,y:event.clientY,id:event.pointerId};
+};
+board.onpointercancel = () => { drag = null; };
+board.onpointerup = event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  drag = null;
+  if (Math.max(Math.abs(dx),Math.abs(dy)) < 14) return;
+  if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
+  else move(dy > 0 ? 'down' : 'up');
+};
+render();
+requestAnimationFrame(() => board.classList.add('ready'));
+
+</script>
+</body>
+</html>

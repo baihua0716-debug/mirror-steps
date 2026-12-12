@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c102a">
-<title>反向同行 · 60 关</title>
+<title>反向同行 · 创意工坊</title>
 <link rel="icon" href="data:,">
 <style>
 * {box-sizing:border-box}
@@ -249,11 +249,121 @@ body:has(#switchHelp:not([hidden])) {--side:min(89vw,51svh,520px);--gap:clamp(12
   #switchHelp:has(#swap:not([hidden])):has(#lights:not(:empty)) {font-size:11px;gap:4px}
 }
 
+.chapter:nth-child(13) span {color:#88fff2}
+.piece.frozen:not(.crushed) {isolation:isolate}
+.piece.frozen:not(.crushed)::before {
+  content:"";position:absolute;inset:2%;background:linear-gradient(135deg,#edffffad 14%,#64ffff44 15% 35%,#eaffff66 36% 42%,#00dec622 43%);
+  border:2px solid #bafffa;border-radius:13%;box-shadow:inset 0 0 0 2px #4fcdc8,0 0 9px #66ffe866;z-index:-1;
+}
+.piece.frozen:not(.crushed) canvas {animation:none;transform:translate(-6%,4%)}
+.piece.frozen:not(.crushed)::after {
+  position:absolute;content:attr(data-freeze);top:-6%;right:-5%;background:#c4fffc;
+  color:#0a304e;border:1px solid #123d56;border-radius:4px;min-width:45%;height:48%;display:grid;place-items:center;
+  font:900 clamp(12px,1.9svh,18px)/1 Consolas,monospace;text-shadow:none;
+}
+.piece.frozen {z-index:2}
+#lesson.crystal {color:#affff8;font-weight:bold}
+
+#work {font-size:15px;width:auto;padding:0 12px;font-weight:bold;color:#93eddf}
+#studio {width:min(968px,96vw);max-height:96svh;padding:0;background:#121a35;border-color:#52638d;overflow:auto;overscroll-behavior:contain;text-align:left;font-size:15px;color:#dbe6ff;scrollbar-width:thin;scrollbar-color:#425078 transparent}
+#studio [hidden],#hint[hidden],#choose[hidden],#record[hidden] {display:none!important}
+#studio button {margin:0;height:37px;padding:0 13px;width:auto;font-size:14px;background:#233152;box-shadow:0 2px 0 #080d21;border:1px solid #45587f;white-space:nowrap;font-weight:600}
+#studio button:disabled {opacity:.52}
+#studio button:hover:enabled {border-color:#92b4e0;background:#344970}
+#studio .primary,#studio .primary:hover {background:#75f1d5;color:#0c2b37;border-color:#b2fff0;text-shadow:none;box-shadow:0 3px #289a96}
+#studio button.sel {background:#164752;color:#aaffe9;border-color:#6efad9;box-shadow:inset 0 0 0 1px #6efad9}
+.wsTop,.wBar,#wFoot,#wTabs,#wNums,#wRun {display:flex;align-items:center;gap:8px}
+.wsTop {padding:14px 22px;border-bottom:1px solid #354467;background:#192443;position:sticky;top:0;z-index:5}
+.wsTop h2 {margin:0 auto 0 0;font-size:20px;color:#fff;display:flex;align-items:center;gap:12px}
+.wsTop i {width:8px;height:8px;background:#75f1d5;box-shadow:11px 0 #72caff,0 11px #ff809c,11px 11px #ffdb85;margin:0 11px 11px 0}
+#studio #wExit {font:24px/1 Arial;width:36px;margin-left:10px}
+#wMap {display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.91fr);gap:26px;padding:20px 24px}
+#studio input,#studio select,#studio textarea {border:1px solid #465882;background:#0c132b;color:white;border-radius:6px;font:inherit;padding:7px 9px;min-width:0;user-select:text}
+#studio input:focus,#studio textarea:focus,#studio select:focus {outline:2px solid #7cecdc}
+#wName {flex:1}
+#studio #wBoard {display:grid;place-items:center;background:#080e22;border:2px solid #435478;box-shadow:0 4px #080d21;border-radius:11px;padding:8px;margin:12px 0;min-height:190px}
+#wCanvas {display:block;max-width:100%;--canvas-h:51svh;touch-action:none;cursor:crosshair}
+.sizes {font-size:14px;white-space:nowrap}
+.sizes label {display:flex;align-items:center;gap:6px}
+#studio select {padding:6px}
+#wClear {margin-left:auto!important}
+.wsRight .wBar:first-child {justify-content:space-between;height:37px}
+#wSave {color:#9ab1d7;font-size:12px}
+#wPaint {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+#studio #wPaint button {justify-content:flex-start;gap:7px;padding:0 8px;height:clamp(39px,6.1svh,52px)}
+#studio #wPaint canvas {width:27px;height:27px}
+#wNote {background:#0c142d;border-left:3px solid #6be2ce;border-radius:4px;padding:9px 12px;font-size:14px;line-height:1.6;color:#ccd8f2}
+#wGroup,#wRun {margin-top:10px}
+#wFoot {background:#192443;padding:16px 22px;border-top:1px solid #354467;justify-content:space-between;gap:14px}
+#wState,#wLock {font-size:14px;line-height:1.55;color:#f9d891}
+#wState.ok,#wLock.ok {color:#82f5d7}
+#wCodes,#wRules {padding:8px 28px 24px;max-width:780px;margin:auto;line-height:1.65}
+#studio h3 {font-size:17px;color:#92f3de;margin:18px 0 6px}
+#studio p {margin:5px 0;line-height:1.65;font-size:14px}
+#wCodes textarea {margin:10px 0;display:block;width:100%;height:88px;resize:vertical;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}
+#wCodes .wBar {justify-content:flex-end;margin:10px 0}
+#wMine {border-top:1px solid #42517a;margin-top:18px}
+#wError {color:#ff9ca7}
+body.custom .hud span:first-child {min-width:0;max-width:50%}
+body.custom #levelName {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.custom #switchHelp {flex-wrap:wrap}
+body.custom #lesson {font-size:12px;white-space:normal}
+body.custom #frame {background:#0a1026cf}
+body.custom .actions button {max-width:49%}
+body.custom #message {bottom:6%}
+body:has(#studio[open]) {overflow:hidden}
+body.custom .actions {justify-content:center}
+@media(min-width:741px) and (max-height:720px){
+ #wMap {padding:12px 18px;gap:18px}
+ .wsTop,#wFoot {padding:10px 18px}
+ #wCanvas {--canvas-h:47svh}
+}
+@media(max-width:740px) {
+ #studio {width:97vw;font-size:14px}
+ .wsTop {padding:8px;gap:5px}
+ .wsTop h2 {font-size:16px;letter-spacing:0}
+ .wsTop i {display:none}
+ #wTabs {gap:4px}
+ #studio #wExit {margin-left:1px;width:30px}
+ #studio button {padding:0 8px;font-size:13px;height:34px}
+ #wMap {display:block;padding:11px}
+ #wCanvas {--canvas-h:40svh}
+ #studio #wBoard {padding:5px;margin:9px 0}
+ .wBar {gap:6px}
+ .wsRight .wBar:first-child {display:none}
+ #wPaint {grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+ #studio #wPaint button {flex-direction:column;justify-content:center;font-size:12px;height:51px;gap:2px;padding:0}
+ #studio #wPaint canvas {width:22px;height:22px}
+ #wNote,#wState {font-size:12px}
+ #wFoot {padding:10px 12px;flex-wrap:wrap;gap:8px}
+ #wFoot .wBar {width:100%;justify-content:flex-end}
+ #wCodes,#wRules {padding:5px 14px 15px}
+ #studio select {padding:5px 2px}
+ #work {font-size:13px;padding:0 8px}
+ #choose {padding:0 9px;font-size:13px}
+ .tools.choose {gap:6px}
+}
+
+@media(max-width:740px){
+ #studio {max-width:97vw}
+ #wCanvas {--canvas-h:clamp(205px,calc(96svh - 485px),40svh)}
+ #wNote {padding:6px 8px}
+ #wFoot {gap:5px;padding:8px 12px}
+ #wMap {padding:8px 11px}
+ .sizes label {gap:3px}
+ #studio .sizes button {padding:0 6px}
+}
+@media(max-width:360px){
+ .sizes {gap:4px;font-size:12px}
+ #wTabs button {padding:0 5px}
+}
+@media(min-height:580px) {#wFoot {position:sticky;bottom:0;z-index:3}}
+
 </style>
 </head>
 <body>
 <canvas id="landscape" aria-hidden="true"></canvas>
-<div class="tools choose"><button id="choose" aria-haspopup="dialog"><i></i>选关</button></div>
+<div class="tools choose"><button id="choose" aria-haspopup="dialog"><i></i>选关</button><button id="work" aria-haspopup="dialog">创意工坊</button></div>
 <dialog id="picker" aria-labelledby="pickerHeading">
   <h2 id="pickerHeading">选择关卡</h2>
   <nav id="levels"></nav>
@@ -263,6 +373,39 @@ body:has(#switchHelp:not([hidden])) {--side:min(89vw,51svh,520px);--gap:clamp(12
   <button id="audio" aria-label="音效" aria-pressed="true" title="切换音效"></button>
   <button id="help" aria-label="玩法说明" title="玩法说明"></button>
 </div>
+<dialog id="studio" aria-labelledby="wTitle">
+ <div class="wsTop">
+  <h2 id="wTitle"><i></i>创意工坊</h2>
+  <nav id="wTabs"><button data-view="map" class="sel">编辑</button><button data-view="codes">分享码</button><button data-view="rules">规则</button></nav>
+  <button id="wExit" aria-label="回到游戏">×</button>
+ </div>
+ <div id="wMap">
+  <div class="wsLeft">
+   <div class="wBar"><input id="wName" maxlength="16" aria-label="关卡名称" placeholder="给关卡起个名字"><button id="wUndo" title="撤销编辑 (Ctrl+Z)">撤销</button><button id="wRedo">重做</button></div>
+   <div id="wBoard"><canvas id="wCanvas" aria-label="关卡编辑区"></canvas></div>
+   <div class="wBar sizes"><label>宽 <select id="wWidth"></select></label> × <label>高 <select id="wHeight"></select></label><button id="wClear">清空</button><button id="wDemo">示例</button></div>
+  </div>
+  <div class="wsRight">
+   <div class="wBar"><b>绘制地图</b><small id="wSave">本机草稿</small></div>
+   <div id="wPaint"></div>
+   <div id="wNote"></div>
+   <div id="wRun" hidden><button id="wNext">画轨道</button><button id="wBack">退一格</button><button id="wStop">取消</button></div>
+   <div class="wBar" id="wGroup" hidden><span>门组</span><div id="wNums"></div></div>
+  </div>
+ </div>
+ <div id="wFoot"><div id="wState" role="status"></div><div class="wBar"><button id="wShare" disabled>生成分享码</button><button id="wPlay" class="primary">验证试玩 →</button></div></div>
+ <div id="wCodes" hidden>
+  <h3>挑战好友的关卡</h3>
+  <label for="wPaste">粘贴以 FX1- 开头的分享码，校验通过后即可游玩。</label>
+  <textarea id="wPaste" spellcheck="false" maxlength="24000" placeholder="FX1-…"></textarea>
+  <div id="wError" role="alert"></div>
+  <div class="wBar"><button id="wRemix">另存为草稿</button><button class="primary" id="wImport">开始挑战 →</button></div>
+  <div id="wMine"><h3>我的分享码</h3><span id="wLock"></span>
+  <textarea id="wOutput" aria-label="我的分享码" readonly hidden></textarea>
+  <div class="wBar"><button id="wCopy" hidden>复制分享码</button><button id="wExport" disabled>生成分享码</button></div></div>
+ </div>
+ <div id="wRules" hidden></div>
+</dialog>
 <main>
   <header>
     <h1 aria-label="反向同行"><canvas id="title" width="105" height="20" aria-hidden="true"></canvas></h1>
@@ -281,7 +424,7 @@ body:has(#switchHelp:not([hidden])) {--side:min(89vw,51svh,520px);--gap:clamp(12
     <div class="hud">
       <span><i id="flag"></i><strong id="levelName"></strong></span>
       <span>步数 <b id="count">00</b></span>
-      <span><i id="trophy"></i>最优 <b class="gold" id="optimal"></b></span>
+      <span id="record"><i id="trophy"></i>最优 <b class="gold" id="optimal"></b></span>
     </div>
     <div id="frame">
       <div id="board" role="img">
@@ -645,7 +788,26 @@ function paintMechanism(ctx, index, gate, open) {
 
 function paintTile(ctx, map, cell, state, box) {
   const tile = map.cells[cell];
-  if (tile === '~') {
+  if (tile === 'F' && !(state[USED] & map.crystals[cell])) {
+    // Octagonal prism with a cyan edge, deep facets and a white core.
+    for (let y=2; y<30; y++) {
+      const inset=Math.max(2,10-Math.min(y,31-y));
+      box(inset,y,32-inset*2,1,y<5?'#eefffd':y<26?'#87fff4':'#38b9ce');
+      if(y>=5 && y<27) box(inset+2,y,28-inset*2,1,y<16?'#346c98':'#244874');
+    }
+    for (let y=-10;y<=10;y++) {
+      const r=Math.floor((10-Math.abs(y))*.7);
+      box(15-r,15+y,2+2*r,1,'#39e7db');
+      box(15-r,15+y,1+r,1,y<0?'#baffff':'#64ffed');
+    }
+    box(15,6,2,19,'#f7ffff');
+    box(6,14,20,2,'#f7ffff');
+    for(let i=0;i<4;i++){
+      box(8,8,3,3,'#a1fffa');
+      box(11,11,2,2,'#fff');
+      ctx.translate(32,0);ctx.rotate(Math.PI/2);
+    }
+  } else if (tile === '~') {
     const vertical = map.cells[cell-map.size] === '~' || map.cells[cell+map.size] === '~';
     if (vertical) { ctx.translate(32,0); ctx.rotate(Math.PI/2); }
     box(0,2,32,28,'#3a8dbc');
@@ -656,8 +818,8 @@ function paintTile(ctx, map, cell, state, box) {
       box(13+n,18-n,2,2,'#c4f4ff');
     }
     const stride=vertical ? map.size : 1;
-    const first=map.cells[cell-stride]!=='~';
-    const last=map.cells[cell+stride]!=='~';
+    const first=map.cells[cell-stride]!=='~'||(!vertical&&cell%map.size===0);
+    const last=map.cells[cell+stride]!=='~'||(!vertical&&cell%map.size===map.size-1);
     if (first || last) {
       box(first?0:30,3,2,26,'#ccfbff');
       for (let n=-6;n<=6;n++) box(first?19-Math.abs(n):9+Math.abs(n),15+n,4,2,'#145788');
@@ -678,14 +840,24 @@ function paintTile(ctx, map, cell, state, box) {
       box(10,19,7,3,'#fff8e9');
       ctx.translate(32,32);ctx.rotate(Math.PI);
     }
-  } else if (tile === 'O') {
+   } else if (PORTS.includes(tile)) {
+    const group=PORTS.indexOf(tile);
+    const tint=['#bf88ff','#53efba','#ffd165','#ff7399','#4bd6ff','#ffa058','#c0ec56','#f697ef'][group];
     for (let i=0;i<90;i++) {
       const angle=i*.18, radius=13-i*.13;
       box(Math.round(14+radius*Math.cos(angle)),Math.round(14+radius*Math.sin(angle)),3,3,
-        i<34?'#e6caff':i<65?'#b77cff':'#8753dc');
+        i<(map.custom||map.portals.size>2?4:22)?'#f5efff':tint);
     }
     box(5,5,4,4,'#fff');
     box(23,23,3,3,'#fff');
+    if (map.custom || map.portals.size>2) {
+      box(8,8,16,16,'#101532');
+      ctx.fillStyle=tint;
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.font='bold 16px monospace';
+      ctx.fillText(tags[group],16,16.5);
+    }
   } else if (tile==='*' && !(state[3]&map.pickups.get(cell))) {
     for (let y=-12;y<=12;y++) box(3+Math.abs(y),15+y,26-2*Math.abs(y),2,'#ff80bc');
     for (let y=-10;y<=10;y++) box(5+Math.abs(y),15+y,22-2*Math.abs(y),2,'#82164a');
@@ -739,6 +911,13 @@ function drawRails(ctx,map,state) {
       ctx.fillRect(x(i)-2,y(i)-2,4,4);
     }
   }
+  for (const cell of Object.keys(map.crystals).map(Number)) {
+    if (map.crystals[cell] & state[USED]) continue;
+    ctx.save();
+    ctx.translate(x(cell)-16,y(cell)-16);
+    paintTile(ctx,map,cell,state,(x,y,w,h,fill)=>{ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)});
+    ctx.restore();
+  }
   const upcoming=map.frames[(state[5]+1)%map.frames.length];
   for (const i of upcoming) {
     ctx.save();
@@ -782,14 +961,15 @@ function paintMover(canvas,delta,shape,d,size) {
   for(let j=-6;j<6;j++)for(const k of [-3,4])rect(k-Math.floor(Math.abs(j+.5)),j,4,1,'#fff3be');
   ctx.restore();
 }
-function drawBoard(map, state) {
+function drawBoard(map, state, grid=element('grid')) {
   const {size, cells, start, gates, switches} = map;
   const mask = state[2];
-  const grid = element('grid');
+
   grid.width = grid.height = size * 32;
   const ctx = grid.getContext('2d');
   for (let i = 0; i < cells.length; i++) {
     ctx.save();
+    if(cells[i]==='-'){ctx.restore();continue}
     ctx.translate(i % size * 32, Math.floor(i / size) * 32);
     function box(x,y,w,h,color) {
       ctx.fillStyle = color;
@@ -844,6 +1024,7 @@ function drawBoard(map, state) {
 
 </script>
 <script>
+const PORTS='OPQSTUVW',tags='ABCDEFGH';
 // Each path describes the anchor. All cells of a rigid body translate together.
 function railFrames(rails) {
   if (!rails.length) return [];
@@ -855,7 +1036,14 @@ function railFrames(rails) {
   const period = paths.reduce((n,p) => n*p.length/gcd(n,p.length),1);
   return Array.from({length:period},(_,i) => paths.flatMap(p => p[i%p.length]));
 }
-const CRATES = 8;
+const FROST = 8, USED = 10, CRATES = 11;
+function touchCrystal(map,next,i) {
+  const bit = map.crystals[next[i]];
+  if (bit && !(next[USED] & bit)) {
+    next[USED] |= bit;
+    next[FROST+i] = 5;
+  }
+}
 const colorAt = (state,i) => (state[7] >> i) & 1;
 const stepFor = (state,i,step) => colorAt(state,i) ? -step : step;
 function level(name, optimal, rows, rails=[]) {
@@ -865,20 +1053,27 @@ function level(name, optimal, rows, rails=[]) {
   const switches = Array.from(cells, c => 'abcd'.includes(c) ? 1 << 'abcd'.indexOf(c) : 0);
   const allOpen = gates.reduce((mask, gate) => mask | gate, 0);
   const boxes = [];
+  const crystals = {};
+  let crystalCount = 0;
   const pickups = new Map();
   const portals = new Map();
   const actions = ['up','down','left','right'];
   const steps = {up:-size,down:size,left:-1,right:1};
   for (let i = 0; i < cells.length; i++) {
+    if (cells[i] === 'F') crystals[i] = 1 << crystalCount++;
     if (cells[i] === 'X') boxes.push(i);
     if (cells[i] === '*') pickups.set(i, 1 << pickups.size);
-    if (cells[i] === 'O') portals.set(i, i === cells.indexOf('O') ? cells.lastIndexOf('O') : cells.indexOf('O'));
+    if (PORTS.includes(cells[i])) {
+      const kind=cells[i], first=cells.indexOf(kind);
+      portals.set(i,i===first?cells.lastIndexOf(kind):first);
+    }
   }
   if (pickups.size) actions.unshift('swap');
   const frames = railFrames(rails);
-  // Positions, gates, collected items, charges, rail phase, impact mask, blue bits, crates.
-  const start = [cells.indexOf('R'),cells.indexOf('B'),0,0,0,0,0,2,...boxes];
-  return {name,optimal,size,cells,dyes:cells.includes("C"),start,rails,frames,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
+  const railCells = new Set(frames.flat());
+  // Positions, gates, collected items, charges, rail phase, impact mask, blue bits, two freeze timers, spent crystals, crates.
+  const start = [cells.indexOf('R'),cells.indexOf('B'),0,0,0,0,0,2,0,0,0,...boxes];
+  return {name,optimal,size,cells,crystals,crystalCount,dyes:cells.includes("C"),start,rails,frames,railCells,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
 }
 function atGoal(map,state,i) {
   return state[i] === map.start[1-colorAt(state,i)];
@@ -895,22 +1090,29 @@ function crushedPiece(map, state) {
 }
 function neighbor(map, cell, step, mask) {
   const dest = cell + step;
-  if (!map.cells[dest] || map.cells[dest] === '#' || (map.gates[dest] & ~mask)) return cell;
+  if (!map.cells[dest] || '#-'.includes(map.cells[dest]) || (map.gates[dest] & ~mask)) return cell;
   if (Math.abs(step) === 1 && Math.floor(cell/map.size) !== Math.floor(dest/map.size)) return cell;
   return dest;
 }
 function track(map, state, from, step) {
-  const entry = neighbor(map,from,step,state[2]);
-  const path = [from];
-  if (entry === from) return {path};
-  const crate = state.indexOf(entry,CRATES);
-  if (crate >= 0) {
-    const dest = neighbor(map,entry,step,state[2]);
-    if (dest === entry || state.includes(dest,CRATES) || state[0] === dest || state[1] === dest) return {path};
-    path.push(entry);
-    return {path,crate,dest};
+  const entry=neighbor(map,from,step,state[2]);
+  const stop={path:[from]};
+  if(entry===from)return stop;
+  const crate=state.indexOf(entry,CRATES);
+  let push={};
+  if (crate>=0) {
+    const start=neighbor(map,entry,step,state[2]);
+    if (start===entry || state.includes(start,CRATES))return stop;
+    const route=glide(map,state,entry,start,step);
+    if (route.slice(1).some(pos=>map.railCells.has(pos)||pos===state[0]||pos===state[1]||state.includes(pos,CRATES)))return stop;
+    push={crate,dest:route.at(-1),route};
   }
-  path.push(entry);
+  const path=glide(map,state,from,entry,step);
+  if(path.slice(2).some(pos=>state.includes(pos,CRATES)))return stop;
+  return {path,...push};
+}
+function glide(map,state,from,entry,step) {
+  const path=[from,entry];
   if (map.portals.has(entry)) {
     path.push(map.portals.get(entry));
   } else if (map.cells[entry] === '~') {
@@ -928,7 +1130,7 @@ function track(map, state, from, step) {
       cell = next;
     }
   }
-  return {path};
+  return path;
 }
 function collide(first, second) {
   let a = first[0], b = second[0];
@@ -946,9 +1148,37 @@ function advanceRails(map,state,next) {
   const from = map.frames[state[5]], to = map.frames[next[5]];
   for (let i=0; i<2; i++) {
     // Moving out of the way is safe. Meeting head-on on an edge is not.
-    if (to.includes(next[i]) || from.some((cell,j) => cell===next[i] && to[j]===state[i])) next[6] |= 1<<i;
+    const j = to.indexOf(next[i]);
+    const headOn = from.some((cell,k) => cell===next[i] && to[k]===state[i]);
+    if (j >= 0 && (state[FROST+i] || next[FROST+i]) && !headOn) {
+      const push = track(map,next,next[i],to[j]-from[j]);
+      const dest = push.path.at(-1);
+      if (push.crate===undefined && dest!==next[i] && !push.path.slice(1).some(x=>x===next[1-i] || to.includes(x) || next.includes(x,CRATES))) {
+        const before = next.slice();
+        next[i] = dest;
+        land(map,before,next);
+        continue;
+      }
+    }
+    if (j>=0 || headOn) next[6] |= 1<<i;
   }
   return next;
+}
+// Settle landing effects, then toggle only newly occupied switches.
+function land(map,before,next) {
+  for(let i=0;i<2;i++){
+    if(before[i]===next[i])continue;
+    if(map.crystalCount)touchCrystal(map,next,i);
+    if(map.cells[next[i]]==='C')next[7]^=1<<i;
+    const bit=map.pickups.get(next[i]);
+    if(bit && !(next[3]&bit)){next[3]|=bit;next[4]++}
+  }
+  if (!map.allOpen) return;
+  for(let i=0;i<next.length;i++){
+    if(i>=2 && i<CRATES)continue;
+    const pos=next[i];
+    if(map.switches[pos] && before[0]!==pos && before[1]!==pos && !before.includes(pos,CRATES))next[2]^=map.switches[pos];
+  }
 }
 function transition(map, state, action) {
   if (crushedPiece(map,state) !== -1 || complete(map,state)) return null;
@@ -959,16 +1189,29 @@ function transition(map, state, action) {
     next[0] = secondPos;
     next[1] = firstPos;
     next[4]--;
+    for(let i=0;i<2;i++) if(next[FROST+i])next[FROST+i]--;
     return advanceRails(map,state,next);
   }
   // Resolve both moves against a single snapshot, then toggle any newly occupied plates.
   const firstStep = stepFor(state,0,map.steps[action]);
   const secondStep = stepFor(state,1,map.steps[action]);
   const next = state.slice();
-  if (map.portals.size || map.cells.includes('~') || state.length > CRATES) {
-    const a = track(map,state,firstPos,firstStep);
-    const b = track(map,state,secondPos,secondStep);
-    if (collide(a.path,b.path)) return null;
+  if (state[FROST] || state[FROST+1] || map.portals.size || map.cells.includes('~') || state.length>CRATES) {
+    const plans = [firstStep,secondStep].map((step,i)=>{
+      if (!state[FROST+i]) return track(map,state,state[i],step);
+      next[FROST+i]--;
+      return {path:[state[i]]};
+    });
+    for(let i=0;i<2;i++){
+      const other=1-i;
+      if(!state[FROST+other] || plans[i].path[1]!==state[other])continue;
+      const push=track(map,state,state[other],i===0?firstStep:secondStep);
+      if(push.crate!==undefined || push.path.length===1)return null;
+      plans[other]=push;
+    }
+    const [a,b]=plans;
+    if (collide(a.path,b.path) || (a.route && collide(a.route,b.path)) ||
+        (b.route && collide(b.route,a.path)) || (a.route && b.route && collide(a.route,b.route)))return null;
     next[0] = a.path.at(-1);
     next[1] = b.path.at(-1);
     for (const push of [a,b]) {
@@ -981,21 +1224,11 @@ function transition(map, state, action) {
     next[1] = neighbor(map,secondPos,secondStep,mask);
   }
   if (next[0] === next[1] || (next[0] === secondPos && next[1] === firstPos)) return null;
-  if (next[0] === firstPos && next[1] === secondPos) return null;
-  for (const index of [0,1]) {
-    if (state[index] === next[index]) continue;
-    if (!state.includes(next[index],CRATES)) next[2] ^= map.switches[next[index]];
-    if (map.cells[next[index]] === 'C') next[7] ^= 1 << index;
-    const bit = map.pickups.get(next[index]);
-    if (bit && !(next[3] & bit)) {
-      next[3] |= bit;
-      next[4]++;
-    }
-  }
-  for (let i=CRATES; i<next.length; i++) {
-    if (state[i] !== next[i] && !state.includes(next[i],CRATES)) next[2] ^= map.switches[next[i]];
-  }
-  return advanceRails(map,state,next);
+  if (next[0] === firstPos && next[1] === secondPos && !(state[FROST] && state[FROST+1])) return null;
+  land(map,state,next);
+  advanceRails(map,state,next);
+  for(let i=CRATES;i<next.length;i++)if(map.gates[next[i]] & ~next[2])return null;
+  return next;
 }
 
 // Keep the reverse edges only while solving. The surviving distance table
@@ -1459,17 +1692,15 @@ const levels = [
     '.###..#.~.',
     '...O#...#.'
   ]),
-  level('霜桥换位', 54, [
-    '....#.....',
-    '.##..#.##.',
-    '...#..###.',
-    '.##.#..#*.',
-    '..#..#...#',
-    '#..#..##..',
-    '~.##.#..##',
-    '~#...#.##.',
-    '~.#.#..#..',
-    '#...R#..B#'
+  level('霜桥换位', 46, [
+    '..####.#',
+    'R.#*.#..',
+    '.~.#.#..',
+    '#~#..#..',
+    '.~.#.#..',
+    '.#.#.#..',
+    '#..#.#B.',
+    '##...#..'
   ]),
   level('两色星河', 57, [
     '.#O..#..#.#',
@@ -1484,18 +1715,17 @@ const levels = [
     '.##....###.',
     '..R.##.....'
   ]),
-  level('隔空接力', 60, [
-    '...#..B....',
-    '.#..#.#.#.#',
-    '..##..##...',
-    'O#...#.#.#.',
-    '.####..#..#',
-    '.#..R#..#..',
-    '.#.#...#.#.',
-    '.##.#....#.',
-    '#*..#####..',
-    '#.##.#....#',
-    '..O....##..'
+  level('隔空接力', 43, [
+    '....#O.###',
+    '....#...##',
+    '...###.###',
+    '....#.O.##',
+    '....#....#',
+    'R...##B..#',
+    '....##..#*',
+    '##..##..#.',
+    '##.###..#.',
+    '#####.....'
   ]),
   level('推箱上岸', 62, [
     '...#...X..',
@@ -1509,16 +1739,16 @@ const levels = [
     '~#.#..R##.',
     '.....#....'
   ]),
-  level('双门借位', 68, [
-    '.#...1.#.',
-    '...#.#...',
-    '.#.##..#.',
-    '.b#.a##..',
-    '..#.#...#',
-    '#.#...#..',
-    '2..##B.#.',
-    '.#..##..#',
-    '.*##R.#..'
+  level('双门借位', 63, [
+    '..2##b...',
+    '.#*..#.#.',
+    '..##.#..#',
+    '#.B####..',
+    'R#.#....#',
+    '..#.#.#..',
+    '.#...###.',
+    'a#.#..#1.',
+    '....#...#'
   ]),
   level('转角追星', 72, [
     '.#...#.#...',
@@ -1688,10 +1918,58 @@ const levels = [
     'a.#c.##~.',
     '#.##..#~#',
     'B1##...~.'
-  ], [{"path":[41,40,39,30,21],"shape":[0],"offset":0}])
+  ], [{"path":[41,40,39,30,21],"shape":[0],"offset":0}]),
+  level('初凝', 23, [
+    '....B..',
+    '#..##.#',
+    '###.F..',
+    '##..#..',
+    '...#...',
+    '#..##.#',
+    '#R..#..'
+  ]),
+  level('接力封冻', 28, [
+    '#.B....',
+    '....#.#',
+    '.#.....',
+    '#...#..',
+    '#..#.F#',
+    '.##R#F.',
+    '.......'
+  ]),
+  level('冷暖交替', 43, [
+    '#.......',
+    '..#.....',
+    '.#...#.#',
+    '.#...#..',
+    '.#..###.',
+    '...#.#..',
+    'C.#B.#.#',
+    'R#...F..'
+  ]),
+  level('封门借位', 46, [
+    '..##.F..',
+    'B...1#..',
+    '.#.###.a',
+    '.###....',
+    '#.#.....',
+    '..#.##.#',
+    '.....#..',
+    'R#.###.#'
+  ]),
+  level('冰晶列车', 54, [
+    '#..###.#',
+    '....#...',
+    '.......#',
+    '#..#....',
+    '.#.#.#.#',
+    '...##..#',
+    '...#.#F#',
+    '#B#.R..#'
+  ], [{"path":[62,54,46,38],"shape":[0],"offset":3}])
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -1731,11 +2009,12 @@ const current = () => turns.at(-1);
 const finished = state => complete(stage,state);
 const advance = (state,action) => transition(stage,state,action);
 const lessons = [
+  ['F','晶格 · 冻结 5 步','每个晶格只生效一次。踏入后冻结，接下来的 5 个有效回合不能主动移动，数字归零就解冻。另一方能把冰封方块往前推一格，前方要有空位。'],
   ['C','踩双色格变色 · 再踩变回','进入双色格，红变蓝、蓝变红。下一步起按新颜色移动，红色跟按键同向，蓝色反向。同色时一起往同一方向走。留在格上不会重复变色。'],
   ['~','冰道一滑到底 · 1 步','从冰道一端沿箭头滑到另一端，整段只算一步。途中无法穿过另一方。'],
-  ['O','紫色漩涡传送 · 1 步','进入紫色漩涡，立刻从另一端出现，只算一步。离开后再走进去才能再次传送。'],
+  ['O','漩涡传送 · 1 步','进入漩涡会从同色的另一端出现，多组时按字母配对，只算一步。木箱也能传送。出口被挡时无法推入。'],
   ['*','捡菱形获互换','任一方拾起粉色菱形可获得一次互换。按 F 或点互换，消耗一次并交换位置，计一步，门的状态保持。'],
-  ['X','顶住木箱向前推','两方都能推箱子。箱后要有空间，一步只能推一格，不能连推两箱。']
+  ['X','顶住木箱向前推','两方都能推箱子。箱后要有空间，不能连推两箱。木箱也会滑冰、穿过传送门。']
 ];
 let sound = true;
 let audioContext;
@@ -1750,7 +2029,7 @@ function pauseClock(now = performance.now()) {
 }
 function syncClock() {
   if (!stage) return;
-  if (stage.elapsed == null || document.hidden || picker.open || modal.open || finished(current())) {
+  if (element('studio').open || stage.elapsed == null || document.hidden || picker.open || modal.open || finished(current())) {
     pauseClock();
   } else {
     runningSince ??= performance.now();
@@ -1768,13 +2047,19 @@ function formatTime(ms) {
     ':' + pad(Math.floor(tenths / 10) % 60) + '.' + tenths % 10;
 }
 
-function selectLevel(index) {
-  if (active === index) return;
+function selectLevel(index,custom=null) {
+  if (active === index && !custom) return;
   pauseClock();
   // Rebuild hint distances on demand instead of retaining every puzzle graph.
   if (stage) stage.distances = null;
   active = index;
-  stage = levels[index];
+  stage = custom || levels[index];
+  document.body.classList.toggle('custom',!!custom);
+  element('choose').hidden=!!custom;
+  element('work').textContent=custom?(Studio.playing.author?'返回编辑':'返回工坊'):'创意工坊';
+  element('hint').hidden=!!(custom&&Studio.playing.author);
+  element('record').hidden=!!custom;
+  element('hint').title=custom?'按作者路线提示':'提示';
   turns = stage.history;
   if (finished(current())) {
     turns.length = 1;
@@ -1782,23 +2067,24 @@ function selectLevel(index) {
   }
   syncClock();
   moves = stage.steps;
-  const topics = lessons.filter(([symbol]) => stage.cells.includes(symbol));
+  const topics = lessons.filter(([symbol]) => (symbol==='O'?stage.portals.size:stage.cells.includes(symbol)));
   let prompt = topics.length ? topics[0][1] : '踩圆钮切换同号门';
   if (topics.length > 1) {
-    const names = {'~':'冰道', O:'传送门', '*':'互换器', X:'箱子', C:'变色格'};
+    const names = {'~':'冰道', O:'传送门', '*':'互换器', X:'箱子', C:'变色格', F:'晶格'};
     prompt = topics.reverse().map(([symbol]) => names[symbol]).join(' + ');
   }
   element('lesson').textContent = stage.frames.length ? '活动块每步前进一格 · 橙框预告落点' : prompt;
-  if (index >= 40) {
-    const types = {'~':'冰道',O:'传送门','*':'互换器',X:'箱子',C:'变色格'};
+  if (index >= 40 || custom) {
+    const types = {'~':'冰道',O:'传送门','*':'互换器',X:'箱子',C:'变色格',F:'晶格'};
     const names = topics.map(([symbol]) => types[symbol]);
     if (stage.frames.length) names.push('活动块');
     if (stage.allOpen) names.push('开关');
     element('lesson').textContent = names.join(' · ');
   }
+  element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
   tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
-  element('levelName').textContent = tabs[index].textContent + ' · ' + stage.name;
+  element('levelName').textContent = custom?stage.name:tabs[index].textContent + ' · ' + stage.name;
   element('optimal').textContent = stage.optimal;
   element('goal').hidden = !!stage.allOpen || stage.dyes;
   element('rule').hidden = !stage.allOpen || stage.dyes;
@@ -1864,7 +2150,7 @@ function render(previous, action) {
     : '';
   for (const id of ['choose','hint','help',...Object.keys(labels)]) element(id).disabled = dead;
   if (!previous) element('trail').replaceChildren();
-  if (!previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5]) {
+  if (!previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
     drawBoard(stage, current());
     updateLights(stage.allOpen, mask);
   }
@@ -1888,7 +2174,11 @@ function render(previous, action) {
   element('undo').disabled = turns.length === 1;
   const transform = cell => 'translate(' + (cell % size * 100) + '%, ' + (Math.floor(cell / size) * 100) + '%)';
   current().slice(CRATES).forEach((pos,i) => {
-    element('crates').children[i].style.transform = transform(pos);
+    const node=element('crates').children[i];
+    node.style.transform=transform(pos);
+    if(previous&&pos!==previous[CRATES+i]&&stage.portals.has(pos)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      node.animate([{transform:transform(previous[CRATES+i])},{transform:transform(stage.portals.get(pos))+' scale(.2)',opacity:0,offset:.48},{transform:transform(pos)+' scale(.2)',opacity:0,offset:.5},{transform:transform(pos),opacity:1}],220);
+    }
   });
   const now=stage.frames[current()[5]], upcoming=stage.frames[(current()[5]+1)%stage.frames.length];
   let part=0;
@@ -1900,12 +2190,24 @@ function render(previous, action) {
   }
   const positions = current().slice(0, 2);
   if (stage.dyes) {
-    element('dyeGuide').innerHTML = current()[7]===0 ? '<span class="red">双红 · 都跟按键同向</span>'
+    element('dyeGuide').innerHTML = (current()[FROST] || current()[FROST+1]) ? '红色跟按键同向，蓝色反向' : current()[7]===0 ? '<span class="red">双红 · 都跟按键同向</span>'
       : current()[7]===3 ? '<span class="blue">双蓝 · 都跟按键反向</span>'
       : '<span class="red">红色跟按键同向</span>，<span class="blue">蓝色反向</span>';
   }
+  if (stage.crystalCount) {
+    const ice = current().slice(FROST,USED);
+    const extra = stage.frames.length ? '活动块' : stage.dyes ? '变色格' : stage.allOpen ? '开关' : '';
+    const who = ice[0] ? 0 : 1;
+    element('lesson').textContent = ice[0] && ice[1] ? '双方冻结 · 按方向键计步'
+      : ice[who] ? pieceLabel(current(),who) + '冻结 · 剩 ' + ice[who] + ' 步 · 可推动'
+      : current()[USED] === (1<<stage.crystalCount)-1 ? '晶格已耗尽' + (extra ? ' · '+extra : '')
+      : '晶格 · 冻结 5 步' + (extra ? ' + ' + extra : ' · 可推动');
+  }
   positions.forEach((pos, index) => {
     const piece = pieces[index];
+    const iceTurns = current()[FROST+index];
+    piece.classList.toggle('frozen',iceTurns>0);
+    piece.dataset.freeze = iceTurns;
     piece.classList.toggle('crushed', index === victim || !!(hit & (1<<index)));
     if (previous && previous[index] !== pos) {
       const echo = document.createElement('div');
@@ -1943,7 +2245,7 @@ function render(previous, action) {
     }
   });
   const coord = cell => (1 + Math.floor(cell/size)) + '行' + (1 + cell%size) + '列';
-  board.setAttribute('aria-label',positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)).join('，') +
+  board.setAttribute('aria-label',positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)+(current()[FROST+i]?'，冻结剩余'+current()[FROST+i]+'步':'')).join('，') +
     (now ? '，活动块在' + now.map(coord).join('、') + '，下一步到' + upcoming.map(coord).join('、') : ''));
 }
 function dialog(title, content, button) {
@@ -1958,6 +2260,7 @@ function dialog(title, content, button) {
 function victory() {
   const steps = turns.length - 1;
   [523,659,784,1047].forEach((note,i) => chime(note,i*.09,.24));
+  if (stage.custom) return Studio.win();
   tabs[active].classList.add('solved');
   const extra = steps - stage.optimal;
   dialog(extra === 0 ? '完美通关！' : stage.dyes ? '配色成功！' : '交换成功！',
@@ -1967,10 +2270,11 @@ function victory() {
     active < levels.length - 1 ? '下一关' : '回到第 1 关');
 }
 function move(direction) {
-  if (modal.open || picker.open || finished(current()) || crushedPiece(stage,current()) !== -1) return;
+  if (element('studio').open || modal.open || picker.open || finished(current()) || crushedPiece(stage,current()) !== -1) return;
   const key = element(direction);
   key.classList.add('pressed');
   setTimeout(() => key.classList.remove('pressed'),120);
+  if(stage.custom && Studio.playing.author && turns.length>20000)return message('已达分享码步数上限，请撤销或重置');
   const next = advance(current(),direction);
   if (!next) {
     if (direction === 'swap') return message('先拾取粉色菱形');
@@ -1982,6 +2286,7 @@ function move(direction) {
     }
     return;
   }
+  if(stage.custom)Studio.playing.log.push(direction);
   turns.push(next);
   stage.elapsed ??= 0;
   syncClock();
@@ -2007,12 +2312,14 @@ function move(direction) {
 }
 function undo() {
   if (turns.length === 1) return;
+  if(stage.custom)Studio.playing.log.pop();
   turns.pop();
   syncClock();
   render();
   chime(330);
 }
 function reset() {
+  if(stage.custom)Studio.playing.log.length=0;
   pauseClock();
   stage.elapsed = null;
   turns.length = 1;
@@ -2030,13 +2337,14 @@ element('audio').onclick = () => {
 };
 element('hint').onclick = () => {
   if (finished(current()) || crushedPiece(stage,current()) !== -1) return;
-  message(hintText());
+  message(stage.custom?Studio.hint():hintText());
 };
 element('help').onclick = () => {
   if (finished(current())) return;
   dialog('玩法说明',
-    (stage.frames.length ? '<p class="gold">每走一步，橙色活动块沿虚线前进一格，到端点折返。双格块一起移动，箭头指向下一步，橙框标出落点。</p><p>可以跟进刚空出的格子。停在落点或迎面穿过会被撞，按 Z 撤销或 R 重来。没走成的操作不计步。</p>' : '') +
-    lessons.filter(([symbol])=>stage.cells.includes(symbol)).map(([, ,help])=>'<p class="gold">'+help+'</p>').join('') +
+    (stage.crystalCount>1 ? '<p>两个方块都被冻结时，按任一方向键可推进一回合。</p>' : '') +
+    (stage.crystalCount && stage.frames.length ? '<p class="gold">活动块沿虚线往返，橙框预告落点。它能沿运动方向推动冰封方块。推不动会撞碎，未冻结的方块被撞也会死亡。按 Z 撤销或 R 重来。</p>' : stage.frames.length ? '<p class="gold">每走一步，橙色活动块沿虚线前进一格，到端点折返。同组的块一起移动，箭头指向下一步，橙框标出落点。</p><p>可以跟进刚空出的格子。停在落点或迎面穿过会被撞，按 Z 撤销或 R 重来。没走成的操作不计步。</p>' : '') +
+    lessons.filter(([symbol])=>(symbol==='O'?stage.portals.size:stage.cells.includes(symbol))).map(([, ,help])=>'<p class="gold">'+help+'</p>').join('') +
     (stage.allOpen && stage.cells.includes('X') ? '<p>木箱压上圆钮也会触发开关。</p>' : '') +
     '<p>用方向键、WASD 或在棋盘上滑动。<span class="red">红色方块</span>跟着指令走，<span class="blue">蓝色方块</span>往反方向走。</p>' +
     '<p>撞墙的一方停下，另一方照常移动。双方不能重叠或迎面穿过。</p>' +
@@ -2044,7 +2352,7 @@ element('help').onclick = () => {
       '<p class="red">关门时仍在门格上的方块会死亡，包括这一步刚进入门格的方块。按 Z 撤销或 R 重来。</p>' +
       '<p>所有门都打开，两个方块同时到达同色目标框，才算过关。</p>' :
       '<p>两方要同时站到各自同色的目标框里。到达目标后仍可移动。</p>') +
-    '<p>Z 撤销一步，R 重置本关。在左上角切换关卡，本次试玩会保留各关进度。</p>', '继续游戏');
+    (stage.custom?'<p>Z 撤销，R 重来。左上角返回工坊。'+(Studio.playing.author?'验证时没有提示，亲自通关后解锁分享。':'提示来自作者的通关记录。')+'</p>':'<p>Z 撤销一步，R 重置本关。在左上角切换关卡，本次试玩会保留各关进度。</p>'), '继续游戏');
 };
 modal.addEventListener('cancel', event => {
   if (finished(current())) {
@@ -2053,14 +2361,15 @@ modal.addEventListener('cancel', event => {
     undo();
   }
 });
-element('confirm').onclick = () => {
+element('confirm').onclick = e => {
+  if(stage.custom && finished(current())){e.preventDefault();Studio.afterWin();return}
   if (finished(current())) selectLevel((active + 1) % levels.length);
 };
 element('retry').onclick = reset;
 const keys = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',
   KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right'};
 document.addEventListener('keydown', event => {
-  if (picker.open || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (element('studio').open || picker.open || event.ctrlKey || event.metaKey || event.altKey) return;
   if (modal.open && !finished(current())) return;
   const code = event.code;
   if (code === 'KeyZ' || code === 'KeyR') {
@@ -2110,6 +2419,496 @@ board.onpointerup = event => {
   if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
   else move(dy > 0 ? 'down' : 'up');
 };
+const Studio=(()=>{
+const $=element, panel=$('studio'), canvas=$('wCanvas'), pen=canvas.getContext('2d');
+const alphabet='.-#RB~O*XCF1234abcdPQSTUVW',actions=['up','down','left','right','swap'];
+const symbols=[
+ ['.','地面','点击或拖动铺设地面，也可以擦除已放置的物件。'],
+ ['#','墙','墙挡住移动。右键可以把格子恢复为地面。'],
+ ['-','挖空','拖动挖出缺口、内洞或分离的小岛。空洞不能进入。'],
+ ['R','红方','点击移动红方起点。这里也是蓝色方块的目标。'],
+ ['B','蓝方','点击移动蓝方起点。这里也是红色方块的目标。'],
+ ['~','冰道','连画至少两格直线。进入端点滑到另一端，冰道不能分叉或拐弯。'],
+ ['O','传送门','同色同字母互通，木箱也能传送。'],
+ ['*','互换器','拾取一次性菱形，按 F 交换位置，计一步。'],
+ ['X','木箱','能推一格，可压开关、滑冰和传送。不能连推或进入活动块轨道。'],
+ ['C','变色格','红蓝互变。下一步按新颜色移动，红同向、蓝反向。'],
+ ['F','晶格','每格一次。冻结后 5 步内可以被另一方或活动块推动。'],
+ ['a','开关','先选编号。同一回合每新压住一个开关，同号门切换一次。'],
+ ['1','门','同号的门一起开关。每组都要有开关，通关时所有门都要打开。'],
+ ['M','活动块','点击起点。可以继续点相邻格拼出形状，然后按「画轨道」。'],
+ ['D','删轨道','点击一条轨道或其活动块，移除整组。']
+];
+const check=(b,s)=>{if(!b)throw new Error(s)};
+const adjacent=(a,b,w)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
+function basic(d) {
+  check(d && [d.w,d.h].every(n=>Number.isInteger(n)&&n>=2&&n<=16),'宽和高须为 2 到 16 格');
+  check(typeof d.name==='string'&&d.name.length<=16&&!/[\u0000-\u001f<>]/.test(d.name),'关卡名最多 16 个字符，不含尖括号');
+  check(Array.isArray(d.c)&&d.c.length===d.w*d.h&&d.c.every(c=>typeof c==='string'&&c.length===1&&alphabet.includes(c)),'地图格子有误');
+  check(Array.isArray(d.rails)&&d.rails.length<=8,'最多 8 组活动块');
+}
+function footprint(d,r) {
+  const {w,h,c}=d;
+  for(const a of [r.path,r.body])check(Array.isArray(a)&&a.length>0&&a.length<=w*h&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<c.length),'轨道或形状的坐标有误');
+  check(r.body[0]===r.path[0]&&r.path.every((v,i)=>!i||adjacent(v,r.path[i-1],w)),'轨道须从起点逐格连接');
+  const reached=new Set([r.body[0]]);
+  for(const i of reached)for(const j of r.body)if(adjacent(i,j,w))reached.add(j);
+  check(reached.size===r.body.length,'活动块的各部分须相邻');
+  const all=new Set();
+  for(const pos of r.path)for(const cell of r.body){
+    const x=pos%w+cell%w-r.body[0]%w,y=Math.floor(pos/w)+Math.floor(cell/w)-Math.floor(r.body[0]/w);
+    const v=y*w+x;
+    check(x>=0&&x<w&&y>=0&&y<h&&'.FRB'.includes(c[v]),'整块轨迹只能经过地面、晶格或起点，不能越界');
+    if(pos===r.path[0])check(c[v]==='.','活动块起点需要空地');
+    all.add(v);
+  }
+  return all;
+}
+function railsOf(d){
+  const used=new Set(),gcd=(a,b)=>b?gcd(b,a%b):a;
+  let period=1;
+  return d.rails.map(r=>{
+    const area=footprint(d,r);
+    check(r.path.length>=2,'轨道至少两格');
+    for(const i of area){check(!used.has(i),'不同活动块的轨迹不能重叠');used.add(i)}
+    const cycle=2*(r.path.length-1);
+    period=cycle*period/gcd(cycle,period);
+    check(period<=2048,'组合周期太长，请缩短轨道或使用等长轨道');
+    return area;
+  });
+}
+function validate(d) {
+  basic(d);
+  const {w,h,c}=d,count=t=>c.filter(x=>x===t).length;
+  check(d.name.trim(),'请为关卡命名');
+  check(count('R')===1&&count('B')===1,'需要红、蓝起点各一个');
+  for (const [j,t] of [...PORTS].entries()) check([0,2].includes(count(t)), '传送门 '+tags[j]+' 需要两端，请补齐或擦除');
+  check(count('*')<=30&&count('F')<=30,'晶格和互换器各最多 30 格');
+  for(let i=0;i<4;i++)check(!!count('abcd'[i])===!!count(String(i+1)),(i+1)+' 号门和开关需要配套');
+  for(let i=0;i<c.length;i++)if(c[i]==='~'){
+    const x=i%w,y=Math.floor(i/w);
+    const hor=(x>0&&c[i-1]==='~')||(x<w-1&&c[i+1]==='~');
+    const ver=(y>0&&c[i-w]==='~')||(y<h-1&&c[i+w]==='~');
+    check(hor!==ver,'第 '+(y+1)+' 行第 '+(x+1)+' 列的冰道须连成直线，至少两格');
+  }
+  railsOf(d);
+}
+function gridOf(d) {
+  const n=Math.max(d.w,d.h),cells=Array(n*n).fill('-');
+  const dx=Math.floor((n-d.w)/2),dy=Math.floor((n-d.h)/2);
+  const at=i=>(Math.floor(i/d.w)+dy)*n+i%d.w+dx;
+  d.c.forEach((c,i)=>cells[at(i)]=c);
+  const rails=d.rails.map(r=>({path:r.path.map(at),shape:r.body.map(i=>at(i)-at(r.body[0]))}));
+  const g=level(d.name,0,cells.join('').match(new RegExp('.{'+n+'}','g')),rails);
+  return {g,dx,dy,at};
+}
+function replay(d,proof) {
+  validate(d);
+  check(Array.isArray(proof)&&proof.length>0&&proof.length<=20000,'缺少有效的通关记录');
+  const {g}=gridOf(d);let s=g.start;
+  for(const a of proof){
+    check(g.actions.includes(a),'记录含未知操作');
+    s=transition(g,s,a);
+    check(s && crushedPiece(g,s)===-1,'通关记录无法重放');
+  }
+  check(complete(g,s),'通关记录未到达终点');
+}
+function digest(a) {
+  let hash=2166136261;
+  for(const v of a)hash=Math.imul(hash^v,16777619);
+  return hash>>>0;
+}
+function encode(d,proof) {
+  replay(d,proof);
+  const name=new TextEncoder().encode(d.name),buf=[d.w,d.h,name.length,...name];
+  for(let i=0;i<d.c.length;){
+    let j=i+1;while(j<d.c.length&&d.c[j]===d.c[i]&&j<i+8)j++;
+    buf.push((j-i-1)*32+alphabet.indexOf(d.c[i]));i=j;
+  }
+  buf.push(d.rails.length);
+  for(const r of d.rails)for(const list of [r.body,r.path])buf.push(list.length-1,...list);
+  buf.push(proof.length>>8,proof.length&255);
+  for(let i=0;i<proof.length;i+=3){
+    let v=0;
+    for(let j=0;j<3;j++)v=v*5+(i+j<proof.length?actions.indexOf(proof[i+j]):0);
+    buf.push(v);
+  }
+  const hash=digest(buf);
+  for(let j=0;j<4;j++)buf.push((hash>>>(8*j))&255);
+  return 'FX1-'+btoa(String.fromCharCode(...buf)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function decode(raw){
+ const code=raw.replace(/\s+/g,'');
+ check(/^FX1-[a-zA-Z0-9_-]{12,18000}$/.test(code),'请粘贴完整的 FX1- 分享码');
+ let bytes;
+ try{bytes=Uint8Array.from(atob(code.slice(4).replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))}catch{throw Error('分享码不完整')}
+ const end=bytes.length-4;
+ check(digest(bytes.subarray(0,end))===new DataView(bytes.buffer).getUint32(end,true),'校验失败，请重新复制完整分享码');
+ let p=0;
+ const take=()=>{check(p<end,'分享码过短');return bytes[p++]};
+ const w=take(),h=take(),size=take();
+ check(w>=2&&h>=2&&w<=16&&h<=16&&size<=64,'尺寸或名称有误');
+ const name=new TextDecoder('utf-8',{fatal:true}).decode(bytes.slice(p,p+size));p+=size;
+ const c=[],rails=[];
+ while(c.length<w*h){
+   const v=take();for(let j=0;j<=(v>>5);j++)c.push(alphabet[v&31]);
+ }
+ const nr=take();check(nr<=8,'轨道过多');
+ const list=()=>Array.from({length:take()+1},take);
+ for(let i=0;i<nr;i++)rails.push({body:list(),path:list()});
+ const n=take()*256+take(),proof=[];
+ check(n>0&&n<=20000&&p+Math.ceil(n/3)===end,'通关记录长度有误');
+ while(proof.length<n){
+   let v=take();check(v<125,'通关记录有误');
+   for(const factor of [25,5,1])if(proof.length<n)proof.push(actions[Math.floor(v/factor)%5]);
+ }
+ const d={name,w,h,c,rails};
+ replay(d,proof);
+ check(encode(d,proof)===code,'分享码格式不正确');
+ return {d,proof};
+}
+const storageKey='mirror.steps.workshop.v1';
+function sample(){
+  const rows=["--#.P--","-Q....-","##.#..#","RXO...B","#Q.#.##","-P....-","--.O#--"];
+  return {name:'三色回廊',w:7,h:7,c:rows.join('').split(''),rails:[]};
+}
+let draft=sample(),cert=null,editUndo=[],editRedo=[],test=null,returnLevel=0;
+let brush='O',group=0,building=null,stroke=null,view='map',railMode=false;
+const copy=d=>JSON.parse(JSON.stringify(d));
+try {
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved){basic(saved.d);railsOf(saved.d);draft=saved.d;
+    if(saved.proof){replay(draft,saved.proof);cert=saved.proof}}
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(storageKey,JSON.stringify({d:draft,proof:cert}));
+   $('wSave').textContent='已自动保存到本机';
+ }catch{$('wSave').textContent='仅本次保留'}
+}
+function invalidate(){
+ cert=null;
+ $('wOutput').value='';$('wOutput').hidden=$('wCopy').hidden=true;
+}
+function commit(d,previous=draft){
+ if(JSON.stringify(d)===JSON.stringify(previous)){renderEditor();return}
+ editUndo.push(previous);if(editUndo.length>100)editUndo.shift();editRedo=[];
+ draft=d;invalidate();save();renderEditor();
+}
+function historyStep(stack,target){
+ if(!stack.length)return;
+ building=null;target.push(draft);draft=stack.pop();invalidate();save();renderEditor();
+}
+function note(text){$('wNote').textContent=text}
+function nextPortal(d){
+ const count=p=>d.c.filter(x=>x===p).length;
+ return [...PORTS].find(p=>count(p)===1)||[...PORTS].find(p=>!count(p));
+}
+function info(){
+ const err=$('wState');
+ let error='';
+ try{validate(draft)}catch(e){error=e.message}
+ if(building)error='请先完成或取消当前轨道';
+ const verified=!!cert&&!error;
+ err.classList.toggle('ok',verified);
+ err.textContent=error || (verified?'已亲自通关 · '+cert.length+' 步，可生成分享码':'未验证 · 亲自通关当前地图后解锁分享');
+ $('wPlay').disabled=!!error;
+ $('wShare').disabled=$('wExport').disabled=!verified;
+ $('wLock').textContent=verified?'已验证「'+draft.name+'」 · '+cert.length+' 步':'分享已锁定。回到编辑页，亲自通关后才可生成。';
+ $('wLock').classList.toggle('ok',verified);
+ $('wUndo').disabled=!editUndo.length||!!building;
+ $('wRedo').disabled=!editRedo.length||!!building;
+}
+const surface=document.createElement('canvas');
+function paintBoard(d,target,preview=false){
+ const {g,dx,dy,at}=gridOf(d);g.custom=true;
+ drawBoard(g,g.start,surface);
+ const ctx=target.getContext('2d');
+ ctx.imageSmoothingEnabled=false;
+ function sprite(v,img,k=32){
+   const x=v%g.size*32,y=Math.floor(v/g.size)*32;
+   surface.getContext('2d').drawImage(img,x+(32-k)/2,y+(32-k)/2,k,k);
+ }
+ for(let i=0;i<2;i++)if(g.start[i]>=0)sprite(g.start[i],i?blueArt:redArt,23);
+ g.start.slice(CRATES).forEach(v=>sprite(v,boxArt));
+ let j=0;
+ for(const r of g.rails)for(const delta of r.shape){
+  paintMover(train,g.frames[1][j]-g.frames[0][j],r.shape,delta,g.size);
+  sprite(g.frames[0][j++],train);
+ }
+ target.width=d.w*32;target.height=d.h*32;
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(surface,dx*32,dy*32,target.width,target.height,0,0,target.width,target.height);
+ d.c.forEach((v,i)=>{
+   if(v!=='-')return;
+   const x=i%d.w*32,y=Math.floor(i/d.w)*32;
+   ctx.fillStyle='#0b1023';ctx.fillRect(x,y,32,32);ctx.fillStyle='#283653';
+   for(let j=0;j<8;j++){ctx.fillRect(x+j*4,y,2,1);ctx.fillRect(x,y+j*4,1,2)}
+   ctx.fillRect(x+15,y+15,2,2);
+ });
+ if(preview&&building){
+   const xy=i=>[i%d.w*32+16,Math.floor(i/d.w)*32+16];
+   ctx.lineWidth=3;ctx.strokeStyle='#ffb15b';ctx.beginPath();
+   building.path.forEach(i=>ctx.lineTo(...xy(i)));ctx.stroke();
+   for(const i of building.body){
+    const [x,y]=xy(i);ctx.fillStyle='#fa7939ad';ctx.fillRect(x-14,y-14,28,28);
+    ctx.strokeRect(x-13,y-13,26,26);
+   }
+   for(const i of building.path){const [x,y]=xy(i);ctx.fillStyle='#ffe5ac';ctx.fillRect(x-4,y-4,8,8)}
+ }
+}
+const redArt=document.createElement('canvas'),blueArt=document.createElement('canvas'),train=makeMover(),boxArt=makeCrate();
+for(const [i,c] of [redArt,blueArt].entries()){
+ c.width=c.height=20;c.getContext('2d').drawImage(pieces[i].firstElementChild,0,0);
+}
+function renderEditor(){
+ $('wName').value=draft.name;
+ $('wWidth').value=draft.w;$('wHeight').value=draft.h;
+ for(const k of ['wWidth','wHeight','wClear','wDemo'])$(k).disabled=!!building;
+ paintBoard(draft,canvas,true);
+ canvas.style.width='min(100%, calc(var(--canvas-h) * '+(draft.w/draft.h)+'))';
+ canvas.style.height='auto';
+ $('wRun').hidden=!building;
+ $('wNext').textContent=railMode?'完成轨道':'画轨道';
+ $('wGroup').hidden=!(brush==='1'||brush==='a');
+ for(const el of $('wPaint').children)el.classList.toggle('sel',el.dataset.tool===brush);
+ for(const el of $('wNums').children)el.classList.toggle('sel',+el.dataset.n===group);
+ const o=nextPortal(draft);
+ const paintIcon=(tool,key)=>paintBoard({name:'',w:1,h:1,c:[key],rails:[]},$('wPaint').querySelector('[data-tool="'+tool+'"] canvas'));
+ paintIcon('O',o||'O');paintIcon('a','abcd'[group]);paintIcon('1',String(1+group));
+ note(building ? (railMode?'从亮点继续点选轨道，可转弯。完成后活动块沿原路往返。':'点击相邻地面扩展活动块，单格可直接按「画轨道」。')
+ : symbols.find(x=>x[0]===brush)[2]+(brush==='O'?(o?' 下一端为 '+tags[PORTS.indexOf(o)]+' 组。':' 已用满八组。'):''));
+ info();
+}
+for(const [tool,title] of symbols){
+ const b=document.createElement('button'),icon=document.createElement('canvas');
+ b.dataset.tool=tool;b.title=title;
+ if(tool==='M'||tool==='D'){
+   if(tool==='M')paintMover(train,1,[0],0,5);
+   icon.width=icon.height=32;
+   const ctx=icon.getContext('2d');
+   if(tool==='M')ctx.drawImage(train,0,0);
+   else {ctx.fillStyle='#ff985b';ctx.font='bold 29px monospace';ctx.fillText('×',8,25)}
+ }else paintBoard({name:'',w:1,h:1,c:[tool],rails:[]},icon);
+ b.append(icon,document.createTextNode(title));
+ b.onclick=()=>{if(building){note('请先完成或取消这条轨道');return}brush=tool;renderEditor()};
+ $('wPaint').append(b);
+}
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.textContent=i+1;b.dataset.n=i;
+ b.style.color=circuitColors[i];
+ b.onclick=()=>{group=i;renderEditor()};$('wNums').append(b);
+}
+function locate(e){
+ const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)/rect.width*draft.w),y=Math.floor((e.clientY-rect.top)/rect.height*draft.h);
+ return x<0||y<0||x>=draft.w||y>=draft.h?-1:y*draft.w+x;
+}
+function buildRail(i){
+ if(!building){
+   check(draft.rails.length<8,'最多 8 组活动块');
+   check(draft.c[i]==='.'&&!railsOf(draft).some(x=>x.has(i)),'请从没有轨道的地面开始');
+   building={body:[i],path:[i]};railMode=false;
+ }else{
+   const r=copy(building);
+   if(!railMode){
+     if(r.body.includes(i)){check(i!==r.body[0],'首格是轨道起点');r.body.splice(r.body.indexOf(i),1)}
+     else r.body.push(i);
+   }else{
+     let j=r.path.at(-1);
+     if(i===j)return;
+     const step=Math.sign(i-j)*(Math.floor(j/draft.w)===Math.floor(i/draft.w)?1:draft.w);
+     check(Math.abs(step)===1||j%draft.w===i%draft.w,'请沿水平或竖直方向分段画轨道');
+     while(j!==i){j+=step;r.path.push(j)}
+   }
+   const area=footprint(draft,r);
+   check(!railsOf(draft).some(t=>[...t].some(x=>area.has(x))),'两条轨道不能相交');
+   building=r;
+ }
+ renderEditor();
+}
+$('wNext').onclick=()=>{
+ if(!railMode){railMode=true;renderEditor();return}
+ try{const d=copy(draft);d.rails.push(building);railsOf(d);building=null;commit(d)}catch(e){note(e.message)}
+};
+$('wBack').onclick=()=>{
+ let path=railMode?building.path:building.body;
+ if(path.length>1)path.pop();else if(railMode)railMode=false;else building=null;
+ renderEditor();
+};
+$('wStop').onclick=()=>{building=null;renderEditor()};
+function drawAt(i){
+ if(i<0||stroke.last===i)return;
+ stroke.last=i;
+ const d=copy(draft);
+ const kind=stroke.tool;
+ if(kind==='D'){
+   d.rails=d.rails.filter((r,j)=>!footprint(d,r).has(i));
+ }else{
+   let v=kind==='a'?'abcd'[group]:kind==='1'?String(1+group):kind;
+   if(v==='O'){
+     if(PORTS.includes(d.c[i]))return;
+     v=nextPortal(d);
+     if(!v){note('八组传送门都已用完');return}
+   }
+   if(v==='R'||v==='B')d.c=d.c.map(x=>x===v?'.':x);
+   d.c[i]=v;
+   try{railsOf(d)}catch{note('与活动块冲突，请先使用「删轨道」');return}
+ }
+ if(JSON.stringify(d)!==JSON.stringify(draft)){draft=d;invalidate();paintBoard(draft,canvas,true);info()}
+}
+function finishStroke(){
+ if(!stroke)return;
+ const previous=stroke.previous;stroke=null;commit(draft,previous);
+}
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ const i=locate(e);if(i<0)return;
+ if(brush==='M'&&e.button!==2){try{buildRail(i)}catch(err){note(err.message)}return}
+ if(building)return;
+ canvas.setPointerCapture(e.pointerId);
+ stroke={previous:draft,tool:e.button===2?'.':brush,last:-1};
+ drawAt(i);
+};
+canvas.onpointermove=e=>{
+ if(!stroke||!e.isPrimary||!'#.-~'.includes(stroke.tool))return;
+ const i=locate(e);if(i<0)return;
+ const a=stroke.last,x=a%draft.w,y=Math.floor(a/draft.w),dx=i%draft.w-x,dy=Math.floor(i/draft.w)-y;
+ const n=Math.max(Math.abs(dx),Math.abs(dy));
+ for(let j=1;j<=n;j++)drawAt(Math.round(y+dy*j/n)*draft.w+Math.round(x+dx*j/n));
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finishStroke;
+$('wUndo').onclick=()=>historyStep(editUndo,editRedo);
+$('wRedo').onclick=()=>historyStep(editRedo,editUndo);
+$('wName').oninput=e=>{draft.name=e.target.value;invalidate();info();save()};
+$('wClear').onclick=()=>commit({...draft,c:draft.c.map(()=>'.'),rails:[]});
+$('wDemo').onclick=()=>commit(sample());
+for(const id of ['wWidth','wHeight']){
+ for(let i=2;i<=16;i++)$(id).add(new Option(i,i));
+ $(id).onchange=()=>{
+   const w=+$('wWidth').value,h=+$('wHeight').value,d={...draft,w,h,c:Array(w*h).fill('.'),rails:[]};
+   const map=i=>i%draft.w+Math.floor(i/draft.w)*w,inside=i=>i%draft.w<w&&Math.floor(i/draft.w)<h;
+   draft.c.forEach((v,i)=>{if(inside(i))d.c[map(i)]=v});
+   for(const r of draft.rails)if([...footprint(draft,r)].every(inside))d.rails.push({body:r.body.map(map),path:r.path.map(map)});
+   commit(d);
+ };
+}
+function showView(v){
+ view=v;
+ for(const name of ['map','codes','rules'])$('w'+name[0].toUpperCase()+name.slice(1)).hidden=v!==name;
+ $('wFoot').hidden=v!=='map';
+ for(const t of $('wTabs').children)t.classList.toggle('sel',t.dataset.view===v);
+ panel.scrollTop=0;
+ info();
+}
+for (const t of $('wTabs').children)t.onclick=()=>showView(t.dataset.view);
+function open(v='map'){
+ if(modal.open)modal.close();
+ if(test){
+   test=null;
+   selectLevel(returnLevel);
+ }
+ if(!panel.open)panel.showModal();
+ renderEditor();showView(v);syncClock();
+}
+$('work').onclick=()=>{if(finished(current()))return;open(test&&!test.author?'codes':'map')};
+$('wExit').onclick=()=>panel.close();
+panel.addEventListener('close',syncClock);
+panel.onkeydown=e=>{
+ e.stopPropagation();
+ if(e.key==='Enter'&&e.target===$('wName'))e.target.blur();
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){
+  e.preventDefault();$(e.shiftKey?'wRedo':'wUndo').click()
+ }
+};
+function playMap(d,proof=null){
+ try{
+  validate(d);
+  const {g}=gridOf(d);
+  g.custom=true;
+  test={author:!proof,data:copy(d),proof,log:[]};
+  returnLevel=active;
+  panel.close();
+  selectLevel(-1,g);
+ }catch(e){$('wError').textContent=e.message;note(e.message)}
+}
+$('wPlay').onclick=()=>{if(!building)playMap(draft)};
+function exportNow(){
+ if(!cert||building)return;
+ try{
+   const result=encode(draft,cert);
+   showView('codes');
+   $('wOutput').value=result;
+   $('wCopy').hidden=$('wOutput').hidden=false;
+   $('wCopy').textContent='复制分享码';
+   $('wOutput').scrollIntoView({block:'nearest'});
+ }catch(e){$('wError').textContent=e.message}
+}
+$('wShare').onclick=$('wExport').onclick=exportNow;
+$('wCopy').onclick=async()=>{
+ const field=$('wOutput');
+ field.focus();field.select();
+ try{await navigator.clipboard.writeText(field.value);$('wCopy').textContent='已复制'}
+ catch{$('wCopy').textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
+};
+$('wPaste').oninput=()=>{$('wError').textContent=''};
+for(const id of ['wRemix','wImport'])$(id).onclick=()=>{
+ try{
+   const {d,proof}=decode($('wPaste').value);
+   $('wError').textContent='';
+   if(id==='wImport')playMap(d,proof);
+   else{
+     building=null;commit(d);invalidate();save();showView('map');renderEditor();
+     note('已载入副本。可撤销找回原草稿，分享前请亲自通关。');
+   }
+ }catch(e){$('wError').textContent=e.message}
+};
+function win(){
+ const steps=turns.length-1;
+ if(test.author){
+   replay(test.data,test.log);
+   if(JSON.stringify(test.data)!==JSON.stringify(draft))throw Error('地图已改变');
+   cert=test.log.slice();save();info();
+ }
+ dialog(test.author?'验证通过！':'挑战成功！',
+   (test.author?'现在可以生成这张地图的分享码。':'作者通关用了 '+test.proof.length+' 步。')+
+   '<div class="results"><span>步数<b class="gold">'+steps+'</b></span><span>通关用时<b class="gold" id="elapsed">'+formatTime(stage.elapsed)+'</b></span></div>',
+   test.author?'生成分享码':'返回工坊');
+}
+function afterWin(){
+ const mine=test.author;
+ open('codes');
+ if(mine)exportNow();
+}
+function hint(){
+ if(!test?.proof)return '';
+ let s=stage.start,seen=new Map();
+ test.proof.forEach(a=>{seen.set(s.join(),a);s=transition(stage,s,a)});
+ const i=turns.findLastIndex(t=>seen.has(t.join()));
+ if(i!==turns.length-1)return '撤销 '+(turns.length-1-i)+' 步';
+ const a=seen.get(current().join());
+ return a==='swap'?'互换 F':'向'+labels[a];
+}
+$('wRules').innerHTML=`
+<h3>从草稿到分享</h3>
+<p>选择笔刷后点击格子，地面、墙、挖空和冰道也可以拖画。电脑上右键擦除。调整尺寸时保留左上角，裁掉的部分可撤销。</p>
+<p>红蓝起点互为目标，允许不相连的岛和镂空。验证试玩不提供提示，可以撤销、重来。亲自通关后才能生成分享码，改动后需要重新通关。</p>
+<p>分享码包含地图和通关记录，导入时会校验并重放。挑战中的提示按作者路线给出，偏离时会提示撤销。复制为草稿不会继承验证。</p>
+<h3>一个回合如何结算</h3>
+<p>先按当前颜色同时移动，红色同向，蓝色反向。空洞与边界都挡路。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
+<p>开关按新占用的格子计，每个翻转一次。箱子移开后人立即补位不重复触发。进入门格看移动前的门，结算后门夹人会死亡，门夹箱时这步无效。</p>
+<h3>冰道、传送门与木箱</h3>
+<p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色同字母互通，离开后重新进入才传送。</p>
+<p>木箱能压开关、滑冰、传送，不会变色、拾取或冻结。传送出口被占时无法推入。不能连推，不能把箱子推上活动块轨道。</p>
+<h3>变色、互换和晶格</h3>
+<p>进入变色格后下一步按新颜色移动。按 F 消耗一次互换，只换位置，不重复触发脚下机关。冻结跟着方块，互换也扣一个冻结回合。</p>
+<p>每个晶格只用一次。踩入当步显示 5，之后五步不能主动移动，能被另一方或活动块推动。被推到机关上仍触发。双方都冻结时，按任意方向推进一回合。</p>
+<h3>活动块</h3>
+<p>点击选择起点和相连的块，点「画轨道」后逐段点选锚点路线，可以拐弯。整组从首格出发、平移往返。每组轨迹须相互错开，起始位置必须是地面。</p>
+<p>每个有效回合移动一格，橙框表示下一步。允许跟进刚空出的格子。迎面穿过或被撞会死亡。冰封状态能顺势被推走，推不动则撞碎。按 Z 撤销或 R 重置。</p>`;
+return {get playing(){return test},win,afterWin,hint};
+})();
+
 const entryLevel = Number(new URLSearchParams(location.search).get('level'));
 selectLevel(Number.isInteger(entryLevel) && entryLevel >= 1 && entryLevel <= levels.length ? entryLevel-1 : 0);
 

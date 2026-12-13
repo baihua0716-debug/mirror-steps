@@ -584,7 +584,7 @@ body.tower #message{z-index:10}
     <div class="actions">
       <button id="undo" disabled title="撤销 (Z)">撤销</button>
       <button id="reset" title="重置本关 (R)">重置</button>
-      <button id="hint">提示</button>
+      <button id="hint" aria-keyshortcuts="T">提示</button>
     </div>
   </section>
   <div class="directions">
@@ -819,7 +819,7 @@ for (const btn of document.querySelectorAll('[data-move]')) {
   btn.id = btn.dataset.move;
   icon(btn.id,'up',ink,{left:-90,up:0,right:90,down:180}[btn.id]);
 }
-for (const [id, shortcut] of [['undo','Z'],['reset','R']]) {
+for (const [id, shortcut] of [['undo','Z'],['reset','R'],['hint','T']]) {
   const key = document.createElement('kbd');
   key.textContent = shortcut;
   element(id).append(key);
@@ -2642,7 +2642,7 @@ function selectLevel(index,custom=null) {
   element('work').textContent=custom?(Studio.playing.author?'返回编辑':'返回工坊'):'创意工坊';
   element('hint').hidden=!!(custom&&Studio.playing.author);
   element('record').hidden=!!custom;
-  element('hint').title=custom?'按作者路线提示':'提示';
+  element('hint').title=custom?'按作者路线提示 (T)':'提示 (T)';
   turns = stage.history;
   if (finished(current())) {
     turns.length = 1;
@@ -2962,7 +2962,7 @@ element('help').onclick = () => {
       '<p class="red">关门时仍在门格上的方块会死亡，包括这一步刚进入门格的方块。按 Z 撤销或 R 重来。</p>' +
       '<p>所有门都打开，红蓝双方同时到达同色目标框，才算过关。</p>' :
       '<p>两方要同时站到各自同色的目标框里。到达目标后仍可移动。</p>') +
-    (stage.custom?'<p>Z 撤销，R 重来。左上角返回工坊。'+(Studio.playing.author?'验证时没有提示，亲自通关后解锁分享。':'提示来自作者的通关记录。')+'</p>':'<p>Z 撤销一步，R 重置本关。在左上角切换关卡，本次试玩会保留各关进度。</p>'), '继续游戏');
+    (stage.custom?'<p>Z 撤销，R 重来。左上角返回工坊。'+(Studio.playing.author?'验证时没有提示，亲自通关后解锁分享。':'按 T 查看作者的下一步提示。')+'</p>':'<p>Z 撤销一步，R 重置本关，T 查看提示。在左上角切换关卡，本次试玩会保留各关进度。</p>'), '继续游戏');
 };
 modal.addEventListener('cancel', event => {
   if (finished(current())) {
@@ -2988,6 +2988,11 @@ document.addEventListener('keydown', event => {
     if (modal.open) modal.close();
     if (code === 'KeyZ') undo();
     else reset();
+  } else if (code === 'KeyT') {
+    const hint = element('hint');
+    if (modal.open || hint.hidden || hint.disabled) return;
+    event.preventDefault();
+    if (!event.repeat) hint.click();
   } else if (code === 'KeyF' && stage.pickups.size) {
     event.preventDefault();
     if (!event.repeat) move('swap');

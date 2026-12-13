@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c102a">
-<title>反向同行 · 楼层篇</title>
+<title>反向同行 · 百关篇</title>
 <link rel="icon" href="data:,">
 <style>
 * {box-sizing:border-box}
@@ -250,6 +250,8 @@ body:has(#switchHelp:not([hidden])) {--side:min(89vw,51svh,520px);--gap:clamp(12
 }
 
 .chapter:nth-child(13) span {color:#88fff2}
+.chapter:nth-child(15) span{color:#8eeef7}
+.chapter:nth-child(16) span{color:#e5beff}
 .piece.frozen:not(.crushed) {isolation:isolate}
 .piece.frozen:not(.crushed)::before {
   content:"";position:absolute;inset:2%;background:linear-gradient(135deg,#edffffad 14%,#64ffff44 15% 35%,#eaffff66 36% 42%,#00dec622 43%);
@@ -463,6 +465,31 @@ body.tower #message{z-index:10}
 }
 @media(min-width:761px) and (max-width:1000px){#loft.split button{padding:0 7px;font-size:13px}}
 
+
+.chapter:nth-child(17) span{color:#ffca81}
+.chapter:nth-child(18) span{color:#7fffe9}
+.chapter:nth-child(19) span,.chapter:nth-child(20) span{color:#ff9aad}
+#timers{display:flex;align-items:center;justify-content:center;gap:6px}
+#timers:empty{display:none}
+#timers span{color:var(--who);border:1px solid currentColor;padding:1px 6px;border-radius:6px;font:bold 13px/20px monospace;background:#142037;white-space:nowrap}
+.piece[data-return]:before{content:attr(data-return);position:absolute;top:0;right:-2px;background:#382444;color:#ffdfa4;border:1px solid #ffbb59;padding:1px 4px;font:bold 13px/16px monospace;border-radius:5px;z-index:3}
+#switchHelp:has(#timers:not(:empty)) #lesson{display:none}
+#studio #wPaint button[data-tool="A"]{color:#ffc484}
+#studio #wPaint button[data-tool="i"]{color:#78f8ed}
+#studio #wNums button[hidden]{display:none}
+#studio #wPaint button[data-tool="H"]{grid-column:auto;height:auto}
+#studio #wPaint{grid-template-columns:repeat(4,minmax(0,1fr))}
+#studio #wPaint button{justify-content:center;flex-direction:column;gap:2px;font-size:12px;height:clamp(46px,6.8svh,56px);padding:0 1px;}
+#studio #wPaint canvas{width:22px;height:22px}
+@media(max-width:760px){
+ #studio #wPaint{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #studio #wPaint button{height:45px}
+ #timers span{font-size:11px;padding:1px 3px}
+ .chapter:nth-child(n+17) span{font-size:12px}
+ #switchHelp{flex-wrap:wrap}
+ body.tower #switchHelp:not([hidden]){font-size:12px}
+ body.tower #switchHelp:has(#swap:not([hidden])){font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -520,7 +547,7 @@ body.tower #message{z-index:10}
     <p id="death" role="alert"></p>
     <div id="recover">撤销上一步（Z）或重置本关（R）</div>
     <div id="switchHelp">
-      <span id="lesson">踩圆钮切换同号门</span>
+      <span id="timers" aria-live="polite"></span><span id="lesson">踩圆钮切换同号门</span>
       <button id="swap" hidden title="互换位置 (F)">互换 <span id="charges"></span><kbd>F</kbd></button>
       <span id="lights" aria-live="polite"></span>
     </div>
@@ -943,8 +970,37 @@ function paintImages(ctx,map,state) {
   }
 }
 const portTints=['#bf88ff','#53efba','#ffd165','#ff7399','#4bd6ff','#ffa058','#c0ec56','#f697ef'];
+const turnColors=['#73f6ec','#cba1ff','#ffcd76'];
 function paintTile(ctx, map, cell, state, box) {
   const tile = map.cells[cell];
+  if(tile==='A'||SPINS.includes(tile)){
+    const z=SPINS.indexOf(tile),owner=[0,1].find(i=>anchorTTL(state,i)&&anchorCell(state,i)===cell);
+    const tint=z>=0?turnColors[z]:owner===undefined?'#ffb258':colors[colorAt(state,owner)];
+    box(4,2,24,28,'#0d1634');box(2,5,28,22,'#0d1634');
+    box(6,2,20,2,tint);box(6,28,20,2,tint);box(2,6,2,20,tint);box(28,6,2,20,tint);
+    for(const a of [4,26])for(const b of [4,26])box(a,b,2,2,'#fff');
+    if(z<0){
+      // Clockwork hourglass with a visible sand stream.
+      box(8,6,16,2,tint);box(8,24,16,2,tint);
+      for(let h=0;h<7;h++){
+        for(const y of [8+h,22-h]){
+          box(9+h,y,14-2*h,2,'#633356');
+          box(9+h,y,2,2,'#fff4cb');box(21-h,y,2,2,'#ffe2c0');
+        }
+      }
+      box(12,11,8,2,tint);box(14,13,4,2,tint);box(15,14,2,8,tint);
+      box(13,20,6,2,tint);box(11,22,10,2,tint);
+    }else{
+      for(let i=0;i<44;i++){
+        const a=1.18+i*.094;
+        box(Math.round(14+9*Math.cos(a)),Math.round(14+9*Math.sin(a)),3,3,tint);
+      }
+      for(let d=0;d<5;d++)box(19+d,9+d,10-2*d,2,tint);
+      digits[z].forEach((row,b)=>{for(let a=0;a<3;a++)if(row[a]==='1')box(13+a*2,11+b*2,2,2,'#fff')});
+    }
+    return;
+  }
+
   if(tile==='H'){
     box(3,4,26,24,'#e9a840');box(5,6,22,20,'#653418');box(6,9,20,17,'#09091d');
     for(let x of [5,11,17,23])box(x,4,3,3,'#fff196');
@@ -1194,7 +1250,7 @@ function railFrames(rails) {
   const period = paths.reduce((n,p) => n*p.length/gcd(n,p.length),1);
   return Array.from({length:period},(_,i) => paths.flatMap(p => p[i%p.length]));
 }
-const FROST = 8, USED = 10, CRATES = 11;
+const FROST = 8, USED = 10, ANCHOR = 11, ANGLE = 13, CRATES = 14;
 function touchCrystal(map,next,i) {
   const bit = map.crystals[next[i]];
   if (bit && !(next[USED] & bit)) {
@@ -1230,9 +1286,9 @@ function level(name, optimal, rows, rails=[],depth=1) {
   const frames = railFrames(rails);
   const railCells = new Set(frames.flat());
   // Positions, gates, collected items, charges, rail phase, impact mask, blue bits, two freeze timers, spent crystals, crates.
-  const start = [cells.indexOf('R'),cells.indexOf('B'),0,0,0,0,0,2,0,0,0,...boxes];
+  const start = [cells.indexOf('R'),cells.indexOf('B'),0,0,0,0,0,2,0,0,0,0,0,0,...boxes];
   const mirrors=Array.from(cells,(c,i)=>c==="J"?i:-1).filter(i=>i>=0);
-  const map={depth,area:size*size,mirrors,name,optimal,size,cells,crystals,crystalCount,dyes:cells.includes("C"),start,rails,frames,railCells,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
+  const map={anchored:cells.includes('A'),spinning:/[ijk]/.test(cells),depth,area:size*size,mirrors,name,optimal,size,cells,crystals,crystalCount,dyes:cells.includes("C"),start,rails,frames,railCells,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
   if(mirrors.length)mirrorEffects(map,null,start,null);
   return map;
 }
@@ -1300,15 +1356,18 @@ function mirrorEffects(map,before,next,action){
   return next;
 }
 function atGoal(map,state,i) {
+  map=layoutFor(map,state);
   const target=map.start[1-colorAt(state,i)];
   if(state[i]===target)return true;
   return !!map.mirrors.length&&map.mirrors.some(m=>reflection(map,state,m,i)===target);
 }
 function complete(map, state) {
+  map=layoutFor(map,state);
   return !state[6] && colorAt(state,0)!==colorAt(state,1) && atGoal(map,state,0) && atGoal(map,state,1) && state[2] === map.allOpen;
 }
 // A turn ends after both pieces move and every switch has settled.
 function crushedPiece(map, state) {
+  map=layoutFor(map,state);
   if (state[6]) return state[6] & 1 ? 0 : 1;
   if (map.gates[state[0]] & ~state[2]) return 0;
   if (map.gates[state[1]] & ~state[2]) return 1;
@@ -1420,7 +1479,7 @@ function land(map,before,next) {
     if(map.switches[pos] && before[0]!==pos && before[1]!==pos && !before.includes(pos,CRATES))next[2]^=map.switches[pos];
   }
 }
-function transition(map, state, action) {
+function walk(map, state, action) {
   if (crushedPiece(map,state) !== -1 || complete(map,state)) return null;
   const [firstPos,secondPos,mask] = state;
   if (action === 'swap') {
@@ -1482,6 +1541,90 @@ function transition(map, state, action) {
   return next;
 }
 
+
+// A floor angle occupies two bits. Keep immutable geometry for each orientation;
+// positions and timers live entirely in the undoable turn array.
+const SPINS='ijk';
+const anchorTTL=(s,i)=>s[ANCHOR+i]%6;
+const anchorCell=(s,i)=>Math.floor(s[ANCHOR+i]/6);
+const angleAt=(word,z)=>(word>>(2*z))&3;
+function turnCell(map,p,word){
+  const n=map.size,z=floorAt(map,p),off=z*map.area,x=p%n,y=layerY(map,p);
+  switch(angleAt(word,z)){
+    case 1:return off+x*n+n-1-y;
+    case 2:return off+map.area-1-(p-off);
+    case 3:return off+(n-1-x)*n+y;
+    default:return p;
+  }
+}
+function layoutFor(base,s){
+  const word=s[ANGLE];
+  if(!word||base.word===word)return base;
+  if(base.orientations?.has(word))return base.orientations.get(word);
+  const rot=p=>turnCell(base,p,word);
+  const shuffle=a=>{const out=[];for(let j=0;j<a.length;j++)out[rot(j)]=a[j];return out};
+  const rails=base.rails.map(r=>({...r,path:r.path.map(rot),shape:(r.shape||[0]).map(d=>rot(r.path[0]+d)-rot(r.path[0]))}));
+  const frames=railFrames(rails);
+  const g={...base,word,rails,frames,railCells:new Set(frames.flat()),cells:shuffle(base.cells).join(''),
+    gates:shuffle(base.gates),switches:shuffle(base.switches),mirrors:base.mirrors.map(rot),
+    portals:new Map([...base.portals].map(([p,q])=>[rot(p),rot(q)])),
+    pickups:new Map([...base.pickups].map(([p,b])=>[rot(p),b])),
+    crystals:Object.fromEntries(Object.entries(base.crystals).map(([p,b])=>[rot(+p),b])),
+    start:base.start.map((p,j)=>j<2||j>=CRATES?rot(p):p)};
+  base.orientations??=new Map();
+  base.orientations.set(word,g);return g;
+}
+function spinDelta(prev,s,z){return (angleAt(s[ANGLE],z)-angleAt(prev[ANGLE],z)+4)%4}
+function transition(base,state,action){
+  const map=layoutFor(base,state);
+  const next=walk(map,state,action);
+  if(!next||(!map.anchored&&!map.spinning)||crushedPiece(map,next)!==-1)return next;
+  // A turn plate is triggered by a body entering it, before a pending return.
+  let delta=0;
+  if(map.spinning&&action!=='swap')for(let i=0;i<2;i++){
+    const z=SPINS.indexOf(map.cells[next[i]]);
+    if(z>=0&&z<map.depth&&next[i]!==state[i])delta+=1<<(2*z);
+  }
+  let recalled=false;
+  const before=map.mirrors.length&&(delta||anchorTTL(state,0)===1||anchorTTL(state,1)===1)?
+    new Set([next[0],next[1],...next.slice(CRATES),...images(map,next).map(o=>o.pos)]):null;
+  if(map.anchored){
+    for(let i=0;i<2;i++){
+      const left=anchorTTL(state,i);
+      if(left===1){
+        next[ANCHOR+i]=0;
+        next[i]=anchorCell(state,i);recalled=true;
+        if(next.includes(next[i],CRATES))next[6]|=8|(1<<i);
+      }else if(left>1)next[ANCHOR+i]--;
+      else if(action!=='swap'&&next[i]!==state[i]&&map.cells[next[i]]==='A'&&
+        !(anchorTTL(state,1-i)&&anchorCell(state,1-i)===next[i]))next[ANCHOR+i]=next[i]*6+5;
+    }
+    if(next[0]===next[1])next[6]|=8|(anchorTTL(state,0)===1?1:0)|(anchorTTL(state,1)===1?2:0);
+    if(next[6])return next;
+  }
+  if(delta){
+    for(let z=0;z<map.depth;z++){
+      const shift=2*z,turns=(angleAt(state[ANGLE],z)+angleAt(delta,z))&3;
+      next[ANGLE]=(next[ANGLE]&~(3<<shift))|(turns<<shift);
+    }
+    for(let i=0;i<next.length;i++)if(i<2||i>=CRATES)next[i]=turnCell(map,next[i],delta);
+    for(let i=0;i<2;i++)if(next[ANCHOR+i])next[ANCHOR+i]=turnCell(map,anchorCell(next,i),delta)*6+anchorTTL(next,i);
+  }
+  if(before&&(delta||recalled)){
+    const board=layoutFor(base,next);
+    // A newly projected image may press a plate or pick up an item, never push by a jump.
+    const occupied=new Set([...before].map(p=>turnCell(map,p,delta)));
+    for(const {pos} of images(board,next)){
+      const bit=board.pickups.get(pos);
+      if(bit&&!(next[3]&bit)){next[3]|=bit;next[4]++}
+      if(!occupied.has(pos))next[2]^=board.switches[pos];
+      occupied.add(pos);
+    }
+    for(let i=CRATES;i<next.length;i++)if(board.gates[next[i]]&~next[2])return null;
+  }
+  return next;
+}
+
 // Keep the reverse edges only while solving. The surviving distance table
 // lets successive hints and undo share the same shortest safe routes.
 function safeDistances(map) {
@@ -1530,6 +1673,8 @@ function safeHint(map,state) {
 
 </script>
 <script>
+const anchorRule='本体踩上时间锚，从下一步起倒数 5 个有效回合，互换也计步。第五步先结算行动，再把方块送回原锚，其他机关和物品状态保留。每个方块只能绑定一个锚，已激活的锚不能再绑定另一方，经过不刷新。虚影和木箱不能激活。回返位置被占会死亡，按 Z 撤销。离开后可再次踩锚。';
+const spinRule='本体走入旋转格，数字对应的楼层在回合末顺时针转 90°。两方同时触发时各转一次。方块、目标、时间锚、木箱、轨道和机关随层旋转，方向键仍按地图上方计算。虚影重新成像。互换、回返和随层转动不触发旋转格。';
 const guide3="所有楼层同时运行。上层是第 1 层。同色传送门可以跨层，开关按编号联动，互换时连楼层一起交换。方向始终按地图计算。拖动棋盘旋转，点格子对照，点「平铺」回到正上方。",interaction="黄色双箭头是落穴。踩入后落到下一层相同位置，遇到落穴会继续下落，整次只算一步。下方有墙、空洞、关闭的门或木箱时不能进入。木箱也能掉落，砸中方块会死亡。落到传送门或冰道后继续触发它们。",mir3="镜子也对称楼层。第 2 层的镜子将第 1 层映到第 3 层，第 3 层映到第 1 层，第 2 层映在本层。虚影不掉落，落点越界或被挡时消失。";
 const levels = [
   level('初见', 19, [
@@ -2292,10 +2437,120 @@ const levels = [
     ["..#R#.",".#..#.","......","......","#.#.##","##...H"],
     ["...#..",".#....",".#J.H.","##.#..","...#..",".B#..."],
     ["......","#..##.","...#..","...##.","..#.##","...#.#"]
+  ]),
+  towerLevel('冰瀑回廊', 40, [
+    ["...#..","#H...#",".#....","R.#O..","#.#..#","#..1##"],
+    ["....H#",".~~~~#","##a..#","##....","###...","####.#"],
+    ["...#..","...#.#",".#....",".O.##.","###B..","##...#"]
+  ]),
+  towerLevel('错色双闸', 55, [
+    ["##b..R",".#....","C.1###","###---",".H#---","..O---"],
+    ["2.B...","#.....","a#.#..","..###.","#C.O#.","#.#..."]
+  ]),
+  towerLevel('冰封接力', 50, [
+    ["###---","R.#---",".#O#--","1..#--","#.H#--","-##---"],
+    ["------","------","------","------","..FH--","------"],
+    [".....#",".##...","..###.","...#B.","##.a#.","###O#."]
+  ], [{"path":[60,61,62]},{"path":[92,91,90]}]),
+  towerLevel('隔镜换位', 72, [
+    [".#....",".#..#.","...#.b","####..","......","RH.##."],
+    [".#...B","..#.2.","H.1#..","..J.#.",".##..#","..#..a"],
+    ["......","#.....",".#..#.",".#....",".#.##.","...#*#"]
+  ]),
+  towerLevel('空中楼阁', 73, [
+    ["------","------","--..H-","--.X.-","--...-","------"],
+    ["#H1...","###R#.",".O.#a#","..J.##","#....#","#...2."],
+    ["......","..#b#.","..##..","...#.#",".#.#.O","....#B"]
+  ]),
+  towerLevel('五步之约', 25, [
+    ["...A#.","B#....","###...",".#....","..#...",".R...."]
+  ]),
+  towerLevel('双星回环', 38, [
+    ["#....#.","...#A..","...##..","#...#.#","..##...","..R###.","..##BA."]
+  ]),
+  towerLevel('楼下借道', 39, [
+    ["B...#",".#AHR","..#..","#..#.","#.1.."],
+    [".#..#","..#..","#...#",".a#.#","#.###"]
+  ]),
+  towerLevel('限时搬运', 46, [
+    ["##A..","##H..","##1R#","...##","#B###"],
+    ["##...","##.Xa","####.","####.","###.."]
+  ]),
+  towerLevel('镜里归途', 34, [
+    ["2....","R#.#.",".HA1.","#B.#.","#####"],
+    ["..#..","b.#..","#.J.#","..#.#","####."],
+    ["-----",".----","...-.",".-.--","...a-"]
+  ]),
+  towerLevel('初转回廊', 29, [
+    ["..O.#",".#..#",".jH.#","#.#R#","#####"],
+    ["...##",".....",".#.#O",".B##.","..#.."]
+  ]),
+  towerLevel('错层转盘', 40, [
+    ["R..#O","j#.#.","..#..","#....","...H#"],
+    ["....#","...##",".##..","#H##.","....."],
+    ["jO.#B","#.#..","...#.","..##.","....."]
+  ]),
+  towerLevel('转角暗闸', 39, [
+    ["H....","##.#.","R..#.","#.#O.","i1#.."],
+    [".O.a.","####.",".B#..",".#...","....."]
+  ]),
+  towerLevel('冰轮', 46, [
+    ["a#R..","O#H..",".#...",".j##.","....."],
+    ["..B#.","..1#.",".#.#O","#~~~.","..#.."]
+  ]),
+  towerLevel('镜随楼转', 49, [
+    [".#H1#","..#.i",".###R","..#.#","#.O.."],
+    [".....",".....","#HJ.#",".....","....."],
+    ["....B","####.",".a#..",".##.#","...O."]
+  ]),
+  towerLevel('借色归来', 48, [
+    ["####..",".###.R","..#1.#",".#..##","...H#.","#...A."],
+    ["####.B","###...","##..#.","#...#.","##..#.",".Ca##."]
+  ]),
+  towerLevel('错色轮盘', 45, [
+    [".jC##",".##..","...#O","##1.H","....R"],
+    ["...##","C#a##","..#B.",".O...","..###"]
+  ]),
+  towerLevel('隔空借位', 43, [
+    [".B###","R...#",".#b.2","#HA#1","###.."],
+    ["##.#.","#....",".#J..","#...#","a####"],
+    [".*---","-----",".---.","-.-..","---.-"]
+  ]),
+  towerLevel('转运站', 55, [
+    ["####R","..O#.",".H#.1",".##..",".i..."],
+    ["#####","#####",".X..B",".#...",".O#a."]
+  ]),
+  towerLevel('镜中换位', 52, [
+    ["##...",".#1#R","...#.","#...H","#j##O"],
+    ["###..","..#..","H#J..",".a.#.","#.###"],
+    ["#.O.#","..#j.",".#.#.","B##*.","..###"]
+  ]),
+  towerLevel('分针与秒针', 51, [
+    ["#R...","#.#A.","#.#.#","OH...","..1#i"],
+    [".B...","####.","...#O","#.#.#","...a#"]
+  ]),
+  towerLevel('回环镜廊', 65, [
+    [".....","..#..","i#.#.","#..A.",".ROH."],
+    ["#.a..","..##.","#.J..",".#...",".H#.."],
+    ["....#","O####","#B1..","#..#.","....."]
+  ]),
+  towerLevel('冰封齿轮', 54, [
+    [".F..H",".##1.","..#R.","#..##","##jO#"],
+    ["##O#.","##a#.","#...#","##.B#","#####"]
+  ], [{"path":[36,37,38]}]),
+  towerLevel('逆时双锁', 46, [
+    ["..2.B",".#.H.",".##j#",".1R.#",".#..A"],
+    ["...#.",".#b..","##J..","..##.","...#."],
+    ["-a.-.","---.-","----.",".-.-.","--.--"]
+  ]),
+  towerLevel('回到原点', 79, [
+    [".....","###2A","O.i#.",".##..","...RH"],
+    ["#...#","....b","..J..",".....","1.H.."],
+    ["..O..","..##.",".#..#","#a#.B",".#..."]
   ])
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -2412,7 +2667,9 @@ function selectLevel(index,custom=null) {
   if(stage.mirrors.length && !custom){
     element('lesson').textContent=['镜子是中点 · 轻点镜子查看连线','每面镜子都会投影 · 轻点查看','虚影可以踩开关','虚影能捡道具 · 不会被传送','虚影也能推箱子'][index-65] || '镜子 · 轻点镜子查看连线';
   }
-  if(stage.depth>1)element('lesson').textContent=custom?'多层地图 · 落穴向下，同色门互通':['黄色落穴向下 · 紫色漩涡跨层往返','上下两个落穴相连 · 一步落到底','同号开关和门跨层联动','木箱可以掉落 · 小心被砸中','二层镜心 · 一层与三层互相成像'][index-70];
+  if(stage.depth>1)element('lesson').textContent=custom?'多层地图 · 落穴向下，同色门互通':['黄色落穴向下 · 紫色漩涡跨层往返','上下两个落穴相连 · 一步落到底','同号开关和门跨层联动','木箱可以掉落 · 小心被砸中','二层镜心 · 一层与三层互相成像','落穴 · 冰道 · 跨层传送','变色格 · 双重开关','晶格 · 双轨活动块','镜子 · 互换器 · 双重开关','镜子 · 木箱 · 双重开关'][index-70];
+  if(!custom&&index>=80)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子"][index-80];
+  if(custom&&(stage.anchored||stage.spinning))element('lesson').textContent=[stage.anchored?'时间锚 · 5 步回返':'',stage.spinning?'旋转格 · 按编号转层':''].filter(Boolean).join(' · ');
   element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
   tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
@@ -2426,7 +2683,7 @@ function selectLevel(index,custom=null) {
   element('dyeDoors').hidden = !stage.allOpen;
   element('normalGuide').hidden = stage.dyes;
   element('dyeGuide').hidden = !stage.dyes;
-  element('switchHelp').hidden = stage.depth===1 && !stage.allOpen && !topics.length && !stage.frames.length;
+  element('switchHelp').hidden = !stage.anchored && !stage.spinning && stage.depth===1 && !stage.allOpen && !topics.length && !stage.frames.length;
   element('trail').replaceChildren();
   element('crates').replaceChildren(...turns[0].slice(CRATES).map(makeCrate));
   element('movers').replaceChildren(...(stage.frames[0]||[]).map(makeMover));
@@ -2472,25 +2729,26 @@ function message(text = '') {
   if (text) messageTimer = setTimeout(() => message(), 2100);
 }
 function render(previous, action) {
-  const size = stage.size;
+  const scene=layoutFor(stage,current());
+  const size = scene.size;
   const mask = current()[2];
-  const victim = crushedPiece(stage,current());
+  const victim = crushedPiece(scene,current());
   const dead = victim !== -1;
   document.body.classList.toggle('defeated',dead);
   const death = element('death');
   const hit = current()[6];
-  death.textContent = (hit&4) ? pieceLabel(current(),victim)+'被落下的木箱砸中，已死亡' : hit ? (hit===3?'红蓝双方':hit===1?'红方':'蓝方') + '被活动块撞到，已死亡' : dead
-    ? pieceLabel(current(),victim) + '被 ' + stage.cells[current()[victim]] + ' 号门夹住，已死亡'
+  death.textContent = (hit&8)?'时间锚被占用，回返失败':(hit&4) ? pieceLabel(current(),victim)+'被落下的木箱砸中，已死亡' : hit ? (hit===3?'红蓝双方':hit===1?'红方':'蓝方') + '被活动块撞到，已死亡' : dead
+    ? pieceLabel(current(),victim) + '被 ' + scene.cells[current()[victim]] + ' 号门夹住，已死亡'
     : '';
   for (const id of ['choose','hint','help',...Object.keys(labels)]) element(id).disabled = dead;
   if (!previous) element('trail').replaceChildren();
   element('guideMirror').hidden=true;
-  if (stage.mirrors.length || !previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
-    drawBoard(stage, current());
-    updateLights(stage.allOpen, mask);
+  if (scene.anchored || scene.spinning || scene.mirrors.length || !previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
+    drawBoard(scene, current());
+    updateLights(scene.allOpen, mask);
   }
   if (previous && previous[2] !== mask && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    stage.gates.forEach((bit,cell) => {
+    scene.gates.forEach((bit,cell) => {
       if (!(bit & (mask ^ previous[2]))) return;
       const flash = document.createElement('div');
       flash.className = 'pulse';
@@ -2511,31 +2769,43 @@ function render(previous, action) {
   current().slice(CRATES).forEach((pos,i) => {
     const node=element('crates').children[i];
     node.style.transform=transform(pos);
-    if(previous&&pos!==previous[CRATES+i]&&stage.portals.has(pos)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      node.animate([{transform:transform(previous[CRATES+i])},{transform:transform(stage.portals.get(pos))+' scale(.2)',opacity:0,offset:.48},{transform:transform(pos)+' scale(.2)',opacity:0,offset:.5},{transform:transform(pos),opacity:1}],220);
+    if(previous&&pos!==previous[CRATES+i]&&scene.portals.has(pos)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      node.animate([{transform:transform(previous[CRATES+i])},{transform:transform(scene.portals.get(pos))+' scale(.2)',opacity:0,offset:.48},{transform:transform(pos)+' scale(.2)',opacity:0,offset:.5},{transform:transform(pos),opacity:1}],220);
     }
   });
-  const now=stage.frames[current()[5]], upcoming=stage.frames[(current()[5]+1)%stage.frames.length];
+  const now=scene.frames[current()[5]], upcoming=scene.frames[(current()[5]+1)%scene.frames.length];
   let part=0;
-  for (const {shape=[0]} of stage.rails) for (const d of shape) {
+  for (const {shape=[0]} of scene.rails) for (const d of shape) {
     const sprite=element('movers').children[part];
     sprite.style.transform=transform(now[part]);
     paintMover(sprite,upcoming[part]-now[part],shape,d,size);
     part++;
   }
+  const timers=element('timers');timers.replaceChildren();
+  for(let i=0;i<2;i++){
+    const turnsLeft=anchorTTL(current(),i);
+    delete pieces[i].dataset.return;
+    if(!turnsLeft)continue;
+    pieces[i].dataset.return=turnsLeft;
+    const tag=document.createElement('span'),p=anchorCell(current(),i);
+    tag.style.setProperty('--who',colors[colorAt(current(),i)]);
+    tag.textContent=pieceLabel(current(),i)+' ↶ '+turnsLeft;
+    tag.title='时间锚 · '+(floorAt(scene,p)+1)+'层 '+(layerY(scene,p)+1)+'行'+(p%scene.size+1)+'列';
+    timers.append(tag);
+  }
   const positions = current().slice(0, 2);
-  if (stage.dyes) {
+  if (scene.dyes) {
     element('dyeGuide').innerHTML = (current()[FROST] || current()[FROST+1]) ? '红色跟按键同向，蓝色反向' : current()[7]===0 ? '<span class="red">双红 · 都跟按键同向</span>'
       : current()[7]===3 ? '<span class="blue">双蓝 · 都跟按键反向</span>'
       : '<span class="red">红色跟按键同向</span>，<span class="blue">蓝色反向</span>';
   }
-  if (stage.crystalCount) {
+  if (scene.crystalCount) {
     const ice = current().slice(FROST,USED);
-    const extra = stage.frames.length ? '活动块' : stage.dyes ? '变色格' : stage.allOpen ? '开关' : '';
+    const extra = scene.frames.length ? '活动块' : scene.dyes ? '变色格' : scene.allOpen ? '开关' : '';
     const who = ice[0] ? 0 : 1;
     element('lesson').textContent = ice[0] && ice[1] ? '双方冻结 · 按方向键计步'
       : ice[who] ? pieceLabel(current(),who) + '冻结 · 剩 ' + ice[who] + ' 步 · 可推动'
-      : current()[USED] === (1<<stage.crystalCount)-1 ? '晶格已耗尽' + (extra ? ' · '+extra : '')
+      : current()[USED] === (1<<scene.crystalCount)-1 ? '晶格已耗尽' + (extra ? ' · '+extra : '')
       : '晶格 · 冻结 5 步' + (extra ? ' + ' + extra : ' · 可推动');
   }
   positions.forEach((pos, index) => {
@@ -2565,23 +2835,23 @@ function render(previous, action) {
     piece.style.transform = transform(pos);
     if (!previous || previous[index] === pos || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const origin = previous[index];
-    if (action === 'swap' || stage.portals.has(pos)) {
-      const entry = action === 'swap' ? origin : stage.portals.get(pos);
+    if (action === 'swap' || anchorTTL(previous,index)===1 || scene.portals.has(pos)) {
+      const entry = action === 'swap'||anchorTTL(previous,index)===1 ? origin : scene.portals.get(pos);
       piece.animate([
         {transform:transform(origin)},
         {transform:transform(entry)+' scale(.15)', opacity:0,offset:.48},
         {transform:transform(pos)+' scale(.15)', opacity:0,offset:.5},
         {transform:transform(pos),opacity:1}
       ],230);
-    } else if (stage.cells[pos] === '~') {
+    } else if (scene.cells[pos] === '~') {
       const step = stepFor(previous,index,moves[action]);
-      const path = track(stage,previous,origin,step).path;
+      const path = track(scene,previous,origin,step).path;
       piece.animate(path.map(cell=>({transform:transform(cell)})),{duration:225,easing:'ease-out'});
     }
   });
-  if(stage.depth>1){Tower.update(previous,action);return}
+  if(scene.depth>1){Tower.update(previous,action);return}
   const coord = cell => (1 + Math.floor(cell/size)) + '行' + (1 + cell%size) + '列';
-  const mirrorInfo=images(stage,current()).map(s=>(s.color?'蓝':'红')+'色虚影在第'+coord(s.pos)).join('，');
+  const mirrorInfo=images(scene,current()).map(s=>(s.color?'蓝':'红')+'色虚影在第'+coord(s.pos)).join('，');
   board.setAttribute('aria-label',(mirrorInfo?mirrorInfo+'，':'')+positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)+(current()[FROST+i]?'，冻结剩余'+current()[FROST+i]+'步':'')).join('，') +
     (now ? '，活动块在' + now.map(coord).join('、') + '，下一步到' + upcoming.map(coord).join('、') : ''));
 }
@@ -2645,7 +2915,7 @@ function move(direction) {
   if (colorAt(next,0)!==colorAt(next,1) && atGoal(stage,next,0) && atGoal(stage,next,1) && !finished(next)) {
     message('已到达同色目标，还需要打开所有门');
   }
-  if (finished(next)) victoryTimer = setTimeout(victory, 260);
+  if (finished(next)) victoryTimer = setTimeout(victory, turns.at(-2)[ANGLE]!==next[ANGLE]?490:300);
 }
 function undo() {
   if (turns.length === 1) return;
@@ -2680,6 +2950,8 @@ element('help').onclick = () => {
   if (finished(current())) return;
   dialog('玩法说明',
     (stage.depth>1?'<p>'+guide3+'</p><p class="gold">'+interaction+'</p>'+(stage.mirrors.length?'<p>'+mir3+'</p>':''):'')+
+    (stage.anchored?'<p class="gold">时间锚 · '+anchorRule+'</p>':'')+
+    (stage.spinning?'<p class="gold">旋转层 · '+spinRule+'</p>':'')+
     (stage.crystalCount>1 ? '<p>两个方块都被冻结时，按任一方向键可推进一回合。</p>' : '') +
     (stage.crystalCount && stage.frames.length ? '<p class="gold">活动块沿虚线往返，橙框预告落点。它能沿运动方向推动冰封方块。推不动会撞碎，未冻结的方块被撞也会死亡。按 Z 撤销或 R 重来。</p>' : stage.frames.length ? '<p class="gold">每走一步，橙色活动块沿虚线前进一格，到端点折返。同组的块一起移动，箭头指向下一步，橙框标出落点。</p><p>可以跟进刚空出的格子。停在落点或迎面穿过会被撞，按 Z 撤销或 R 重来。没走成的操作不计步。</p>' : '') +
     lessons.filter(([symbol])=>(symbol==='O'?stage.portals.size:stage.cells.includes(symbol))).map(([, ,help])=>'<p class="gold">'+help+'</p>').join('') +
@@ -2837,7 +3109,7 @@ const Tower=(()=>{
  }
  function draw(cv,focus,detail,split,now){
    const ctx=cv.getContext('2d');
-   const g=stage,s=current(),n=g.size,A=g.area,flat=detail||mode==='map',L=focus<0?g.depth:1;
+   const s=current(),g=layoutFor(stage,s),n=g.size,A=g.area,flat=detail||mode==='map',L=focus<0?g.depth:1;
    const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(2,window.devicePixelRatio||1.5);
    if(!W||!H)return;
    if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
@@ -2864,9 +3136,16 @@ const Tower=(()=>{
    const scale=Math.min((W-stepX*(L-1)-(vertical?(W<450?70:115):24))/span,
      (H-stagger*(L-1)-(detail?28:flat?35:15))/(span*f+v*.82+.18+(vertical?floorGap*(L-1):0)));
    const stepY=vertical?floorGap*scale:stagger;
-   const thick=scale*v*(stacked ? .19 : .26),ux=c*scale,uy=d*f*scale,vx=-d*scale,vy=c*f*scale;
+   const thick=scale*v*(stacked ? .19 : .26);
+   const t=anim?Math.max(0,Math.min(1,(now-anim.start)/anim.ms)):1;
+   const turning=anim&&anim.from[ANGLE]!==s[ANGLE]&&t<1;
+   const q=Math.max(0,(t-.22)/.78),left=1-q*q*(3-2*q);
+   const axes=a=>[Math.cos(a)*scale,Math.sin(a)*f*scale,-Math.sin(a)*scale,Math.cos(a)*f*scale];
+   const normal=axes(theta),basis=Array.from({length:g.depth},(_,z)=>turning&&!flat?axes(theta-spinDelta(anim.from,s,z)*Math.PI/2*left):normal);
+   let [ux,uy,vx,vy]=normal;
+   function useLayer(z){[ux,uy,vx,vy]=basis[z]}
    const center=z=>[W/2+(vertical?(W<450?20:10):0)+stepX*(z-(g.depth-1)/2),H/2+stepY*(z-(g.depth-1)/2)+(detail?0:flat?10:scale*v*.13)];
-   const point=(z,x,y,lift=0)=>{let [a,b]=center(z);return [a+(x-n/2)*ux+(y-n/2)*vx,b+(x-n/2)*uy+(y-n/2)*vy-lift]};
+   const point=(z,x,y,lift=0,axes=basis[z])=>{const [a,b]=center(z);return [a+(x-n/2)*axes[0]+(y-n/2)*axes[2],b+(x-n/2)*axes[1]+(y-n/2)*axes[3]-lift]};
    const pos=(p,lift=0)=>point(floorAt(g,p),p%n+.5,layerY(g,p)+.5,lift);
    const face=(p,lift=0,pad=0)=>{const z=floorAt(g,p),x=p%n,y=layerY(g,p);return [[pad,pad],[1-pad,pad],[1-pad,1-pad],[pad,1-pad]].map(([a,b])=>point(z,x+a,y+b,lift))};
    const drawTile=(img,p,lift=0,source=true)=>{
@@ -2934,11 +3213,96 @@ const Tower=(()=>{
      }
      poly(top,'#ffd89112','#ffe5a4',stroke);
    }
+   function hourglass(p,x,y,ink,remaining){
+     const {at,ring}=solid(p,x,y);
+     const orbit=(r,h)=>Array.from({length:12},(_,k)=>{
+       const a=k*Math.PI/6;
+       return at(r*Math.cos(a),r*Math.sin(a),h);
+     });
+     // Project the convex profile of each glass bulb and its sand separately.
+     function shell(profile,fill,edge,width=stroke){
+       const pts=profile.flatMap(([r,h])=>ring(r,h)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+       function half(points){
+         const path=[];
+         for(const pt of points){
+           while(path.length>1){
+             const a=path.at(-2),b=path.at(-1);
+             if((b[0]-a[0])*(pt[1]-a[1])>(b[1]-a[1])*(pt[0]-a[0]))break;
+             path.pop();
+           }
+           path.push(pt);
+         }
+         path.pop();return path;
+       }
+       const hull=half(pts).concat(half(pts.reverse()));
+       poly(hull,fill,edge,width);hit(p,hull);
+     }
+     function rim(h){
+       const base=orbit(.319,h),top=orbit(.319,h+.075);
+       for(let i=0;i<12;i++){
+         const k=(i+1)%12;
+         if(top[i][0]<=top[k][0])continue;
+         const side=[top[i],top[k],base[k],base[i]];
+         const shade=(top[i][0]+top[k][0]-2*x)/scale;
+         const col=shade<-.38?'#bf5c23':shade<-.12?'#fff3af':shade<.23?'#ffa832':'#ac471c';
+         poly(side,col,col,.5);hit(p,side);
+       }
+       poly(top,'#fdac38','#fff2ad',stroke);hit(p,top);
+       poly(orbit(.25,h+.076),'#522642','#b05a23',stroke*.84);
+     }
+     rim(.096);
+     const glass=ctx.createLinearGradient(x-.26*scale,y,x+.26*scale,y);
+     for(const [t,col] of [[0,'#539bcbcb'],[.18,'#b4f8ffba'],[.36,'#23436ccc'],[.76,'#111f46cf'],[1,'#79d8ecd9']])glass.addColorStop(t,col);
+     const neck=.476;
+     for(const sign of [-1,1]){
+       shell([[.049,neck],[.206,neck+sign*.165],[.243,neck+sign*.237],[.225,neck+sign*.303]],glass,'#c6faff');
+     }
+     // The top chamber drains one fifth of its volume per effective turn.
+     const level=Math.cbrt((remaining||5)/5),surface=neck+.232*level;
+     const sand=ctx.createLinearGradient(x-.21*scale,y,x+.21*scale,y);
+     for(const [t,col] of [[0,'#ff9f1d'],[.3,'#fff18c'],[.68,'#ffb12a'],[1,'#e96216']])sand.addColorStop(t,col);
+     const pile=.20+.145*(1-(remaining||5)/5);
+     if(remaining && remaining<5) shell([[.19,.194],[.18,pile],[.01,pile+.078]],sand);
+     else poly(ring(.134,.197),sand);
+     if(remaining&&remaining<5)line(at(0,0,neck),at(0,0,pile+.072),'#ffe88e',Math.max(1,scale*.037));
+     shell([[.025,neck],[.194*level,surface]],sand);
+     poly(ring(.194*level,surface),'#fff09a');
+     for(const sign of [-1,1]){
+       const a=ring(.207,neck+sign*.219)[9],b=ring(.129,neck+sign*.127)[9];
+       line(a,b,'#f1ffff',stroke*1.32);
+     }
+     rim(.78);
+     const top=.857;
+     poly(orbit(.223,top),'#281e38',ink,stroke*.85);
+     const mark=(a,b)=>[x+scale*a,y-U*top+scale*f*b];
+     for(const sign of [-1,1]){
+       poly([mark(-.118,.125*sign),mark(.118,.125*sign),mark(0,0)],'#ffe581');
+       line(mark(-.118,.132*sign),mark(.118,.132*sign),'#fff2b1',stroke);
+     }
+     if(remaining)label(x+scale*.37,y-U*.66,String(remaining),ink,Math.max(10,scale*.29));
+   }
    function mechanism(p,j){
      const ch=g.cells[p],gate=g.gates[p],sw=g.switches[p],bit=gate||sw;
      const [x,y]=pos(p),{at,square,box,ring,drum,shine}=solid(p,x,y);
      const busy=s[0]===p||s[1]===p||s.includes(p,CRATES)||proj.some(o=>o.pos===p)||j>=0;
-     if(bit){
+     if(ch==='A'||SPINS.includes(ch)){
+       const z=SPINS.indexOf(ch),who=[0,1].find(i=>anchorTTL(s,i)&&anchorCell(s,i)===p);
+       const ink=z>=0?turnColors[z]:who===undefined?'#ffad5a':colors[colorAt(s,who)];
+       drum(.428,.095,0,'#152544','#30204c',ink);
+       if(!busy){
+         const cy=y-U*.24,unit=scale/32;
+         shine(ink,()=>poly(ring(.36,.11),ink+'45',ink,stroke*1.2));
+         if(z<0){
+           hourglass(p,x,y,ink,who===undefined?0:anchorTTL(s,who));
+         }else{
+           const r=scale*.284;
+           ctx.beginPath();ctx.arc(x,cy,r,.92,5.71);ctx.strokeStyle=ink;ctx.lineWidth=unit*2.5;ctx.stroke();
+           poly([[x+r*.38,cy-r*.66],[x+r*1.26,cy-r*.94],[x+r,cy-r*.03]],ink);
+           label(x,cy,String(z+1),'#ffffff',Math.max(10,scale*.37));
+           hit(p,[[x-r,cy-r],[x+r,cy-r],[x+r,cy+r],[x-r,cy+r]]);
+         }
+       }
+     }else if(bit){
        const idx=Math.log2(bit),tint=circuitColors[idx],on=!!(s[2]&bit);
        if(gate&&!on){
          // A striped shutter with four guide posts, lowered flush on opening.
@@ -3088,7 +3452,7 @@ const Tower=(()=>{
    }
    // All floors are cross sections of the same n × n × n volume.
    const corners=[[0,0],[n,0],[n,n],[0,n]];
-   const rim=z=>corners.map(([x,y])=>point(z,x,y));
+   const rim=z=>corners.map(([x,y])=>point(z,x,y,0,normal));
    function glass(front){
      const top=rim(0),bot=rim(L-1);
      for(let j=0;j<4;j++){
@@ -3103,9 +3467,9 @@ const Tower=(()=>{
        if(!front){
          for(let a=1;a<n;a++){
            const [x,y]=corners[j].map((b,i)=>b+(corners[k][i]-b)*a/n);
-           line(point(0,x,y),point(L-1,x,y),'#a9dafa21',.8);
+           line(point(0,x,y,0,normal),point(L-1,x,y,0,normal),'#a9dafa21',.8);
            const u=(L-1)*a/n;
-           line(point(u,...corners[j]),point(u,...corners[k]),'#a9dafa21',.8);
+           line(point(u,...corners[j],0,normal),point(u,...corners[k],0,normal),'#a9dafa21',.8);
          }
        }
      }
@@ -3114,7 +3478,7 @@ const Tower=(()=>{
        if(back===front)continue;
        line(top[j],bot[j],back?'#93c9ff80':'#95dbffb0',back?1:1.6,back?[3,3]:[]);
        if(front)for(let z=0;z<L;z++){
-         const [x,y]=point(z,...corners[j]);
+         const [x,y]=point(z,...corners[j],0,normal);
          ctx.fillStyle=palette[z];ctx.fillRect(x-2,y-2,4,4);
        }
      }
@@ -3125,6 +3489,7 @@ const Tower=(()=>{
      const z=g.depth-1-step;
      if(!visible(z))continue;
      ctx.save();
+     useLayer(z);
      const floorAlpha=z<g.depth-1?1-overlap*.65:1;
      const accent=palette[z],[cx,cy]=center(z);
      const outer=rim(z);
@@ -3140,7 +3505,8 @@ const Tower=(()=>{
        const on=split&&(pinned<0?autoFloor:pinned)===z;
        ctx.save();ctx.beginPath();ctx.roundRect(capX-21,capY-13,42,26,6);
        ctx.fillStyle=on?accent+'35':'#101c39';ctx.fill();ctx.strokeStyle=accent+(on?'ff':'72');ctx.stroke();ctx.restore();
-       label(capX,capY,(z+1)+' 层',accent,13);caps.push([z,capX,capY]);
+       label(capX,capY,(z+1)+' 层',accent,13);
+       if(g.spinning&&g.cells.includes(SPINS[z]))label(capX,capY+24,'↻ '+angleAt(s[ANGLE],z)*90+'°',turnColors[z],11);caps.push([z,capX,capY]);
      }else if(!flat)label(capX,capY,(z+1)+' 层',accent,14);
      else if(!detail)label(cx,Math.max(9,top-12),(z+1)+' 层',accent,13);
      const props=[];
@@ -3154,7 +3520,7 @@ const Tower=(()=>{
          line(base[j],base[k],accent+'99',1.5);
        }
        poly(topFace,'#121933');
-       const raised=!flat&&(ch==='J'||PORTS.includes(ch)||ch==='H'||ch==='C'||ch==='~'||g.gates[p]||g.switches[p]||(ch==='F'&&!(s[USED]&g.crystals[p]))||(ch==='*'&&!(s[3]&g.pickups.get(p))));
+       const raised=!flat&&(ch==='A'||SPINS.includes(ch)||ch==='J'||PORTS.includes(ch)||ch==='H'||ch==='C'||ch==='~'||g.gates[p]||g.switches[p]||(ch==='F'&&!(s[USED]&g.crystals[p]))||(ch==='*'&&!(s[3]&g.pickups.get(p))));
        if(raised)poly(face(p,0,.03),'#232d4b','#101a32',stroke);
        else drawTile(grid,p,h);
        const j=parts.indexOf(p);
@@ -3162,16 +3528,16 @@ const Tower=(()=>{
        if(raised||(!flat&&j>=0))props.push([p,j]);
        (detail?planTiles:tiles).push([p,topFace]);
      }
+     if(stacked){
+       for(let j=0;j<4;j++)line(outer[j],outer[(j+1)%4],accent+'d5',1.15);
+     }
      // Draw the props after the floor so nearby tiles cannot clip tall faces.
      for(const [p,j] of props)mechanism(p,j);
      ctx.globalAlpha=1;
      if(!flat){
-       const arrow=point(z,n/2,-.4,stacked?scale*.12:0),angle=Math.atan2(-vy,-vx);
+       const arrow=point(z,n/2,-.4,stacked?scale*.12:0,normal),angle=Math.atan2(-normal[3],-normal[2]);
        ctx.save();ctx.translate(...arrow);ctx.rotate(angle);
        poly([[6,0],[-4,-5],[-2,0],[-4,5]],accent);ctx.restore();
-     }
-     if(stacked){
-       for(let j=0;j<4;j++)line(outer[j],outer[(j+1)%4],accent+'d5',1.15);
      }
      ctx.restore();
    }
@@ -3193,7 +3559,6 @@ const Tower=(()=>{
       let q=p;while(g.cells[q]==='H')q+=A;
       edge(p,q,'#ffc55c');
    }
-   const t=anim?Math.max(0,Math.min(1,(now-anim.start)/anim.ms)):1;
    for(const o of proj)if(inspected===o.center||(marks&&inspected<0)){
      const m=o.center;
      if(!visible(floorAt(g,m)))continue;
@@ -3211,7 +3576,12 @@ const Tower=(()=>{
      let [x,y]=pos(p),alpha=1;
      if(anim&&t<1&&!reflected&&!visible(floorAt(g,anim.from[i])))alpha=Math.min(1,t*2);
      if(anim&&t<1&&anim.from[i]!==p&&(reflected||visible(floorAt(g,anim.from[i])))){
-       const old=anim.from[i],a=pos(old),hole=anim.holes.get(i);
+       const old=anim.from[i],a=point(floorAt(g,old),old%n+.5,layerY(g,old)+.5,0,normal),hole=anim.holes.get(i);
+       if(i<2&&anchorTTL(anim.from,i)===1)return t<.45?[a[0],a[1],1-t/.45]:[x,y,(t-.45)/.55];
+       if(turning){
+         const k=Math.min(1,t/.22);
+         return [a[0]+(x-a[0])*k,a[1]+(y-a[1])*k,1];
+       }
        if(hole!=null){
          const b=pos(hole),k=t<.3?t/.3:Math.pow((t-.3)/.7,1.65);
          [x,y]=t<.3?[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]:[b[0]+(x-b[0])*k,b[1]+(y-b[1])*k];
@@ -3224,6 +3594,7 @@ const Tower=(()=>{
    // Project a glass cube from the same world axes as the board.
    // The two visible sides, the top and the footprint rotate with the camera.
    function drawEcho(p,mask,x,y,alpha){
+     useLayer(floorAt(g,p));
      const half=.315,foot=v*scale*.07,rise=v*scale*.61;
      const corners=[[-half,-half],[half,-half],[half,half],[-half,half]];
      const base=corners.map(([i,j])=>[x+i*ux+j*vx,y+i*uy+j*vy-foot]);
@@ -3278,7 +3649,7 @@ const Tower=(()=>{
      if(!visible(floorAt(g,o.pos)))continue;
      let [x,y]=pos(o.pos),alpha=1;
      if(anim&&t<1){
-       const old=reflection(g,anim.from,o.center,o.i);
+       const old=turning?o.pos:reflection(g,anim.from,o.center,o.i);
        if(old<0||!visible(floorAt(g,old)))alpha=t;
        else{
          const [cx,cy]=pos(o.center),[px,py,a]=motion(s[o.i],o.i,true);
@@ -3294,6 +3665,7 @@ const Tower=(()=>{
    for(let [p,i] of items){
      if(!visible(floorAt(g,p)))continue;
      const piece=i<2,clr=piece?colors[colorAt(s,i)]:'#ffa43f',size=Math.min(scale*(piece ? .79 : .82),92);
+     useLayer(floorAt(g,p));
      const [x,y,alpha]=motion(p,i);
      ctx.save();ctx.globalAlpha=alpha;
      ctx.beginPath();ctx.ellipse(x,y+size*.12,size*.42,size*.19,0,0,Math.PI*2);ctx.fillStyle='#0307179e';ctx.fill();
@@ -3302,6 +3674,7 @@ const Tower=(()=>{
      if(!piece&&!flat)crate(p,x,y,sprite);
      else if(piece&&!flat)player(p,x,y,colorAt(s,i));
      else ctx.drawImage(sprite,x-size/2,y-size*(.5+v*.24),size,size);
+     if(piece&&anchorTTL(s,i))label(x+size*.39,y-size*.6,String(anchorTTL(s,i)),'#ffdd8c',Math.max(11,Math.min(19,size*.43)));
      if(piece&&s[8+i])label(x,y-size*.5,String(s[8+i]),'#fff');
      if(piece&&((s[6]&(1<<i))||crushedPiece(g,s)===i))label(x,y-size*.12,'×','#fff',Math.max(20,size*.74));
      ctx.restore();
@@ -3319,6 +3692,11 @@ const Tower=(()=>{
        let q=p;while(g.cells[q]==='H')q+=A;
        txt=coord(p)+' → '+coord(q)+((s.includes(q,CRATES)||g.gates[q]&~s[2]||'#-'.includes(g.cells[q]))?'（被挡）':'');
      }
+     if(g.cells[p]==='A'){
+       const who=[0,1].find(i=>anchorTTL(s,i)&&anchorCell(s,i)===p);
+       txt=coord(p)+' · 时间锚 · '+(who===undefined?'空闲':pieceLabel(s,who)+'剩 '+anchorTTL(s,who)+' 步');
+     }
+     if(SPINS.includes(g.cells[p]))txt=coord(p)+' · 第 '+(1+SPINS.indexOf(g.cells[p]))+' 层顺时针转 90°';
      if(g.cells[p]==='J')txt='镜心在第 '+(floorAt(g,p)+1)+' 层 · 三个方向均以镜心对称';
      const bit=g.gates[p]||g.switches[p];
      if(bit)txt=coord(p)+' · '+(Math.log2(bit)+1)+' 号'+(g.gates[p]?((s[2]&bit)?'门已打开':'门已关闭'):((s[2]&bit)?'开关 · 门已打开':'开关 · 门已关闭'));
@@ -3342,9 +3720,9 @@ const Tower=(()=>{
        if(i>=2&&i<CRATES)continue;
        if(floorAt(stage,prev[i])>=floorAt(stage,current()[i]))continue;
        const shaft=floorAt(stage,prev[i])*stage.area+current()[i]%stage.area;
-       if(stage.cells[shaft]==='H')holes.set(i,shaft);
+       if(layoutFor(stage,prev).cells[shaft]==='H')holes.set(i,shaft);
      }
-     anim={start:performance.now(),from:prev,action,holes,ms:holes.size?375:190};
+     anim={start:performance.now(),from:prev,action,holes,ms:prev[ANGLE]!==s[ANGLE]?450:holes.size?375:190};
    }
    tick(performance.now());
  }
@@ -3377,7 +3755,7 @@ const Tower=(()=>{
 })();
 const Studio=(()=>{
 const $=element, panel=$('studio'), canvas=$('wCanvas'), pen=canvas.getContext('2d');
-const alphabet='.-#RB~O*XCF1234abcdPQSTUVWJH',actions=['up','down','left','right','swap'];
+const alphabet='.-#RB~O*XCF1234abcdPQSTUVWJHAijk',actions=['up','down','left','right','swap'];
 const symbols=[
  ['.','地面','点击或拖动铺设地面，也可以擦除已放置的物件。'],
  ['#','墙','墙挡住移动。右键可以把格子恢复为地面。'],
@@ -3394,12 +3772,14 @@ const symbols=[
  ['1','门','同号的门一起开关。每组都要有开关，通关时所有门都要打开。'],
  ['J','镜子','以镜子为中心对称成像。虚影能进同色框、踩开关、捡道具和推箱。'],
  ['H','落穴','向下落到同一坐标，可连续掉落。先增加楼层，再在上层放置。'],
+ ['A','时间锚','本体踩上后计时 5 步。每个锚同时只绑定一个方块，虚影不会激活。'],
+ ['i','旋转层','选定要旋转的楼层，再放置旋转格。本体踩上后，编号对应的楼层顺时针旋转 90°。'],
  ['M','活动块','点击起点。可以继续点相邻格拼出形状，然后按「画轨道」。'],
  ['D','删轨道','点击一条轨道或其活动块，移除整组。']
 ];
 const check=(b,s)=>{if(!b)throw new Error(s)};
 const adjacent=(a,b,w)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
-let layer=0;
+let layer=0,turnTarget=0;
 const depthOf=d=>d.depth??1;
 const zOf=(d,i)=>Math.floor(i/(d.w*d.h));
 function basic(d) {
@@ -3447,6 +3827,7 @@ function validate(d) {
   for (const [j,t] of [...PORTS].entries()) check([0,2].includes(count(t)), portalNames[j]+'传送门缺少另一端，请补齐或擦除');
   check(count('*')<=30&&count('F')<=30,'晶格和互换器各最多 30 格');
   for(let i=0;i<4;i++)check(!!count('abcd'[i])===!!count(String(i+1)),(i+1)+' 号门和开关需要配套');
+  for(const t of c)check(SPINS.indexOf(t)<depthOf(d),'旋转格指向不存在的楼层，请更换编号');
   check(!c.slice(-w*h).includes('H'),'最底层不能放置落穴');
   for(let i=0;i<c.length;i++)if(c[i]==='~'){
     const x=i%w,y=Math.floor(i/w)%h;
@@ -3664,12 +4045,20 @@ function renderEditor(){
  canvas.style.height='auto';
  $('wRun').hidden=!building;
  $('wNext').textContent=railMode?'完成轨道':'画轨道';
- $('wGroup').hidden=!(brush==='1'||brush==='a');
+ const rotating=brush==='i';
+ turnTarget=Math.min(turnTarget,depthOf(draft)-1);
+ $('wGroup').hidden=!(rotating||brush==='1'||brush==='a');
+ $('wGroup').firstElementChild.textContent=rotating?'转动楼层':'门组';
  for(const el of $('wPaint').children)el.classList.toggle('sel',el.dataset.tool===brush);
- for(const el of $('wNums').children)el.classList.toggle('sel',+el.dataset.n===group);
+ for(const el of $('wNums').children){
+  const j=+el.dataset.n;
+  el.hidden=rotating&&j>=depthOf(draft);
+  el.style.color=rotating?turnColors[j]||'':circuitColors[j];
+  el.classList.toggle('sel',j===(rotating?turnTarget:group));
+ }
  const o=nextPortal(draft);
  const paintIcon=(tool,key)=>paintBoard({name:'',w:1,h:1,c:[key],rails:[]},$('wPaint').querySelector('[data-tool="'+tool+'"] canvas'));
- paintIcon('O',o||'O');paintIcon('a','abcd'[group]);paintIcon('1',String(1+group));
+ paintIcon('i',SPINS[turnTarget]);paintIcon('O',o||'O');paintIcon('a','abcd'[group]);paintIcon('1',String(1+group));
  note(building ? (railMode?'从亮点继续点选轨道，可转弯。完成后活动块沿原路往返。':'点击相邻地面扩展活动块，单格可直接按「画轨道」。')
  : symbols.find(x=>x[0]===brush)[2]+(brush==='O'?(o?' 下一端为'+portalNames[PORTS.indexOf(o)]+'。':' 已用满八组。'):''));
  info();
@@ -3691,7 +4080,7 @@ for(const [tool,title] of [...symbols.filter(x=>x[0]!=='H'),symbols.find(x=>x[0]
 for(let i=0;i<4;i++){
  const b=document.createElement('button');b.textContent=i+1;b.dataset.n=i;
  b.style.color=circuitColors[i];
- b.onclick=()=>{group=i;renderEditor()};$('wNums').append(b);
+ b.onclick=()=>{if(brush==='i')turnTarget=i;else group=i;renderEditor()};$('wNums').append(b);
 }
 function locate(e){
  const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)/rect.width*draft.w),y=Math.floor((e.clientY-rect.top)/rect.height*draft.h);
@@ -3739,7 +4128,7 @@ function drawAt(i){
    d.rails=d.rails.filter((r,j)=>!footprint(d,r).has(i));
  }else{
    if(kind==='H'&&layer===depthOf(draft)-1){note('请先增加楼层，最底层不能放落穴');return}
-   let v=kind==='a'?'abcd'[group]:kind==='1'?String(1+group):kind;
+   let v=kind==='i'?SPINS[turnTarget]:kind==='a'?'abcd'[group]:kind==='1'?String(1+group):kind;
    if(v==='O'){
      if(PORTS.includes(d.c[i]))return;
      v=nextPortal(d);
@@ -3896,7 +4285,7 @@ $('wRules').innerHTML=`
 <h3>一个回合如何结算</h3>
 <p>先按当前颜色同时移动，红色同向，蓝色反向。空洞与边界都挡路。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
 <p>开关按新占用的格子计，每个翻转一次。箱子移开后人立即补位不重复触发。进入门格看移动前的门，结算后门夹人会死亡，门夹箱时这步无效。</p>
-<h3>冰道、传送门与木箱</h3>
+<h3>时间锚</h3><p>${anchorRule}</p><h3>旋转层</h3><p>${spinRule} 长方形地图会居中补空，整层绕方形棋盘中心旋转。</p><h3>冰道、传送门与木箱</h3>
 <p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色传送门互通，离开后重新进入才传送。</p>
 <p>木箱能压开关、滑冰、传送，不会变色、拾取或冻结。传送出口被占时无法推入。不能连推，不能把箱子推上活动块轨道。</p>
 <h3>变色、互换和晶格</h3>

@@ -2,9 +2,9 @@
 
 按一下 `→`，红方往右，蓝方往左。如果蓝方左边恰好有堵墙，你就能让红方单独走一步。
 
-**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [创意工坊](#创意工坊)
+**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [立体沙漏](https://baihua0716-debug.github.io/mirror-steps/?level=83) · [第 100 关](https://baihua0716-debug.github.io/mirror-steps/?level=100) · [创意工坊](#创意工坊)
 
-一款单人双控的像素解谜游戏。共 **75 关**，支持键盘、鼠标和触屏，也可以自己画地图，用分享码邀请朋友挑战。
+一款单人双控的像素解谜游戏。共 **100 关**，支持键盘、鼠标和触屏，也可以自己画地图，用分享码邀请朋友挑战。
 
 [![第 66 关「隔墙相望」，红蓝虚影分别出现在镜子另一侧，虚线连接本体与虚影](docs/mirror.png)](https://baihua0716-debug.github.io/mirror-steps/?level=66)
 
@@ -44,6 +44,11 @@
 | [61–65](https://baihua0716-debug.github.io/mirror-steps/?level=61) | 晶格 | 每格只触发一次。冻结后五步内不能主动移动，但能被另一方或活动块推走。 |
 | [66–70](https://baihua0716-debug.github.io/mirror-steps/?level=66) | 镜子 | 镜子是本体与虚影的中点。虚影能踩开关、捡道具、推箱子，也能替本体进入同色框。 |
 | [71–75](https://baihua0716-debug.github.io/mirror-steps/?level=71) | 楼层 | 踩进黄色落穴会直落到下一层，连续掉落只算一步。同色传送门可以跨层。 |
+| [76–80](https://baihua0716-debug.github.io/mirror-steps/?level=76) | 重楼 | 在楼层之间滑冰、推箱、互换，利用镜子从另一层抵达目标。 |
+| [81–85](https://baihua0716-debug.github.io/mirror-steps/?level=81) | 时间锚 | 本体踩上沙漏后再走五步，回到锚点。开过的门和推过的箱子保留当前状态。 |
+| [86–90](https://baihua0716-debug.github.io/mirror-steps/?level=86) | 旋转层 | 本体走进旋转格，该格数字指定的楼层在回合末顺时针转 90°。 |
+| [91–95](https://baihua0716-debug.github.io/mirror-steps/?level=91) | 挑战Ⅲ | 用时间锚或旋转层配合变色格、木箱与镜子。 |
+| [96–100](https://baihua0716-debug.github.io/mirror-steps/?level=96) | 挑战Ⅳ | 预判旋转后的落点、回返时机和虚影的位置。最后一关是「回到原点」。 |
 
 镜子只看对称位置，隔着墙也能成像。落点被挡住时，虚影会消失，本体仍能移动。虚影踩到冰道或传送门时，始终留在本体的对称位置。
 
@@ -56,6 +61,16 @@
 - **观察楼层**　拖动立方体旋转，点格子对照各层位置，点楼层编号放大。旋转视角不会改变按键方向。想从正上方看，点「平铺」。
 - **判断落点**　下方有墙、空洞、关闭的门或木箱时，不能进入落穴。木箱也会掉落，方块被砸中后按 Z 撤销。
 - **跨层联动**　所有楼层同时运行。开关可以控制另一层的同号门，互换会连同楼层一起交换。
+
+## 时间锚与旋转层
+
+[![第 83 关「楼下借道」，一层的沙漏绑定了二层的蓝方，还剩三步回返](docs/hourglass.jpg)](https://baihua0716-debug.github.io/mirror-steps/?level=83)
+
+[第 83 关「楼下借道」](https://baihua0716-debug.github.io/mirror-steps/?level=83)里，蓝方已经下楼，沙漏旁的蓝色数字 3 表示再走三步，蓝方就会回到一层。最后一步的行动先结算，所以你可以赶在回返前踩下开关。
+
+- **绑定**　每个本体同时只能绑定一个时间锚。倒计时中，另一方经过不会重新绑定或刷新步数。虚影和木箱都不能激活时间锚。
+- **回返**　互换也算一步。回返时锚点被占会死亡，可以按 Z 撤销。
+- **转层**　目标、时间锚和方块都随楼层一起转，回返时认准沙漏的新位置。拖动视角不会触发机关。
 
 ## 创意工坊
 
@@ -79,7 +94,7 @@ FX1-BwcM5LiJ6Imy5Zue5buKIQIAE0EUYAEiAAIgAgMIBkAEAhQAAgAiARNgQQAGAiEAAAxTUVJTaxlJ
 ![创意工坊示例「三色回廊」，左侧是挖去四角的地图，右侧是地形与机关笔刷](docs/workshop.png)
 
 1. 在「编辑」里给关卡命名，宽和高各可设为 2–16 格。选择 1–3 层，点楼层编号切换画布。用「挖空」画出边界，用「落穴」连接上下层。
-2. 放置红蓝起点各一个，再添加机关。传送门自动配色，门和开关按编号配对。不知道从哪开始时，可以点「示例」查看上图。
+2. 放置红蓝起点各一个，再添加机关。传送门自动配色，门和开关按编号配对。可放置时间锚，使用「旋转层」笔刷时先选要转动的楼层。不知道从哪开始时，可以点「示例」查看上图。
 3. 点击「验证试玩」。可以撤销和重置，验证时没有提示。**亲自通关当前地图后，才能生成分享码。**
 4. 把分享码发给朋友。导入时游戏会重放通关记录，挑战中的提示来自作者的路线。修改地图或另存为草稿后，需要重新通关才能分享。
 

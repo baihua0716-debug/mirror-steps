@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c102a">
-<title>反向同行 · 创意工坊</title>
+<title>反向同行 · 镜子篇</title>
 <link rel="icon" href="data:,">
 <style>
 * {box-sizing:border-box}
@@ -359,6 +359,21 @@ body.custom .actions {justify-content:center}
 }
 @media(min-height:580px) {#wFoot {position:sticky;bottom:0;z-index:3}}
 
+
+#mirrorGoal {margin:6px 0 9px;font-size:clamp(13px,2vw,16px);color:#ebe7ff}
+#guideMirror {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.defeated #mirrorGoal {display:none}
+@media(min-width:741px) {
+ #wPaint{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #studio #wPaint button {font-size:13px;padding:0 4px;gap:4px}
+ #studio #wPaint canvas {width:clamp(18px,2.5vw,26px);height:auto}
+}
+@media(max-width:740px){
+ #wPaint{grid-template-columns:repeat(4,1fr)}
+ #studio #wPaint button{height:45px}
+ #wCanvas {--canvas-h:clamp(190px,calc(96svh - 513px),40svh)}
+}
+
 </style>
 </head>
 <body>
@@ -411,6 +426,7 @@ body.custom .actions {justify-content:center}
     <h1 aria-label="反向同行"><canvas id="title" width="105" height="20" aria-hidden="true"></canvas></h1>
     <p id="goal">让 <span class="red">红色</span> 和 <span class="blue">蓝色</span> 方块交换位置</p>
     <p id="rule">打开所有门，让<span class="red">红</span><span class="blue">蓝</span>方块交换位置</p>
+    <p id="mirrorGoal" hidden><span id="mirrorDoors">打开所有门，</span>本体或虚影 · <span class="red">红进红框</span>，<span class="blue">蓝进蓝框</span></p>
     <p id="dyeGoal" hidden><span id="dyeDoors">打开所有门，</span><span class="red">红进红框</span>，<span class="blue">蓝进蓝框</span></p>
     <p id="death" role="alert"></p>
     <div id="recover">撤销上一步（Z）或重置本关（R）</div>
@@ -431,6 +447,7 @@ body.custom .actions {justify-content:center}
         <canvas width="160" height="160" id="grid"></canvas>
         <div id="movers" aria-hidden="true"></div>
         <div id="crates"></div>
+        <canvas id="guideMirror" hidden aria-hidden="true"></canvas>
         <div id="trail"></div>
         <div class="piece" id="coral"><canvas width="20" height="20"></canvas></div>
         <div class="piece" id="ice"><canvas width="20" height="20"></canvas></div>
@@ -786,9 +803,48 @@ function paintMechanism(ctx, index, gate, open) {
   });
 }
 
+function silverMirror(box){
+  // Silver frame, faceted lavender glass and two specular glints.
+  const rim=(x,y,w,h,c)=>{box(x+3,y,w-6,h,c);box(x+1,y+2,w-2,h-4,c);box(x,y+5,w,h-10,c)};
+  box(12,21,8,7,'#7464ad');box(14,23,4,5,'#ffeec6');
+  box(7,28,18,2,'#8265b1');box(9,26,14,2,'#fff1c8');
+  rim(4,1,24,24,'#34295e');rim(5,2,22,22,'#ba9ce9');
+  rim(6,2,20,20,'#fff1ca');rim(8,4,16,17,'#514588');
+  rim(9,5,14,15,'#9483ea');
+  for(let i=0;i<9;i++){box(10+i,15-i,3,2,'#d4dcff');box(14+i,17-i,1,1,'#eeeaff')}
+  box(16,6,4,1,'#fff');box(10,9,1,4,'#fff');
+  box(23,3,2,9,'#fffde9');box(20,6,8,2,'#fffde9');
+  box(6,18,1,6,'#fff');box(4,20,5,1,'#fff');
+}
+function paintImages(ctx,map,state) {
+  const grouped=new Map();
+  for(const {pos,color} of images(map,state))grouped.set(pos,(grouped.get(pos)||0)|(1<<color));
+  for(const [pos,mask] of grouped){
+    ctx.save();
+    ctx.translate(pos%map.size*32,Math.floor(pos/map.size)*32);
+    function pix(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+    for(let i=0;i<2;i++)if(mask&(1<<i)){
+      ctx.save();
+      const c=colors[i];
+      if(mask===3){ctx.beginPath();ctx.rect(i*16,0,16,32);ctx.clip()}
+      const inner=c+'58',bright=i?'#a5f5ff':'#ffacbb';
+      pix(7,10,18,12,'#11162d99');pix(9,8,14,2,inner);
+      pix(7,10,18,10,inner);pix(9,20,14,3,inner);
+      for(let y=11;y<=23;y+=3)pix(8,y,16,1,c+'70');
+      pix(9,7,14,1,bright);pix(7,8,3,2,c);pix(22,8,3,2,c);
+      pix(6,10,2,10,c);pix(24,10,2,10,c);
+      for(const x of [11,18]){pix(x,13,3,5,'#202042');pix(x,13,2,4,'#fff')}
+      for(const x of [8,15,22]){pix(x,21,2,3,c);pix(x-1,25,2,1,bright)}
+      pix(24,4,1,5,bright);pix(22,6,5,1,bright);pix(5,22,1,1,bright);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
 function paintTile(ctx, map, cell, state, box) {
   const tile = map.cells[cell];
-  if (tile === 'F' && !(state[USED] & map.crystals[cell])) {
+  if (tile === 'J')silverMirror(box);
+  else if (tile === 'F' && !(state[USED] & map.crystals[cell])) {
     // Octagonal prism with a cyan edge, deep facets and a white core.
     for (let y=2; y<30; y++) {
       const inset=Math.max(2,10-Math.min(y,31-y));
@@ -1013,6 +1069,7 @@ function drawBoard(map, state, grid=element('grid')) {
     ctx.restore();
   }
   if (map.frames.length) drawRails(ctx,map,state);
+  if(map.mirrors.length)paintImages(ctx,map,state);
 }
 
 </script>
@@ -1067,13 +1124,73 @@ function level(name, optimal, rows, rails=[]) {
   const railCells = new Set(frames.flat());
   // Positions, gates, collected items, charges, rail phase, impact mask, blue bits, two freeze timers, spent crystals, crates.
   const start = [cells.indexOf('R'),cells.indexOf('B'),0,0,0,0,0,2,0,0,0,...boxes];
-  return {name,optimal,size,cells,crystals,crystalCount,dyes:cells.includes("C"),start,rails,frames,railCells,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
+  const mirrors=Array.from(cells,(c,i)=>c==="J"?i:-1).filter(i=>i>=0);
+  const map={mirrors,name,optimal,size,cells,crystals,crystalCount,dyes:cells.includes("C"),start,rails,frames,railCells,gates,switches,allOpen,portals,pickups,steps,actions,history:[start]};
+  if(mirrors.length)mirrorEffects(map,null,start,null);
+  return map;
+}
+// A mirror maps a cell (x,y) to (2*cx-x, 2*cy-y). Never wrap an edge.
+function mirrorCell(size,center,pos){
+  if(pos<0)return -1;
+  const x=2*(center%size)-pos%size;
+  const y=2*Math.floor(center/size)-Math.floor(pos/size);
+  return x<0||x>=size||y<0||y>=size?-1:y*size+x;
+}
+function reflection(map,state,center,i,allowBox=false){
+  const p=mirrorCell(map.size,center,state[i]);
+  if(p<0||'#-'.includes(map.cells[p])||(map.gates[p]&~state[2])||
+     p===state[0]||p===state[1]||map.frames[state[5]]?.includes(p)||
+     (!allowBox&&state.includes(p,CRATES)))return -1;
+  return p;
+}
+function images(map,state) {
+  const list=[];
+  for(const center of map.mirrors)for(let i=0;i<2;i++){
+    const pos=reflection(map,state,center,i);
+    if(pos>=0)list.push({center,i,pos,color:colorAt(state,i)});
+  }
+  return list;
+}
+// Only a visible image crossing a single edge may push a stationary crate.
+// Resolve competing pushes simultaneously, with ordinary crate physics.
+function pushByImages(map,before,next,action) {
+  const plans=[];
+  for(const {center,i,pos} of images(map,before)){
+    const hit=reflection(map,next,center,i,true);
+    const box=next.indexOf(hit,CRATES);
+    if(box<0||before[box]!==hit||map.portals.has(next[i])&&neighbor(map,before[i],stepFor(before,i,map.steps[action]),before[2])!==next[i])continue;
+    const delta=hit-pos;
+    if(Math.abs(hit%map.size-pos%map.size)+Math.abs(Math.floor(hit/map.size)-Math.floor(pos/map.size))!==1)continue;
+    const plan=track(map,next,pos,delta);
+    if(plan.crate!==box)continue;
+    if(!plans.some(p=>p.crate===box&&p.delta===delta))plans.push({...plan,delta});
+  }
+  for(const p of plans){
+    if(plans.some(q=>p!==q&&(q.crate===p.crate||collide(p.route,q.route))))continue;
+    next[p.crate]=p.dest;
+  }
+}
+function mirrorEffects(map,before,next,action){
+  if(before&&next.length>CRATES&&action!=='swap')pushByImages(map,before,next,action);
+  const occupied=s=>new Set([s[0],s[1],...s.slice(CRATES),...images(map,s).map(v=>v.pos)]);
+  const prior=before?occupied(before):new Set();
+  const shadows=images(map,next);
+  for(const {pos} of shadows){
+    const bit=map.pickups.get(pos);
+    if(bit&&!(next[3]&bit)){next[3]|=bit;next[4]++}
+  }
+  if(map.allOpen)for(const pos of occupied(next)){
+    if(!prior.has(pos))next[2]^=map.switches[pos];
+  }
+  return next;
 }
 function atGoal(map,state,i) {
-  return state[i] === map.start[1-colorAt(state,i)];
+  const target=map.start[1-colorAt(state,i)];
+  if(state[i]===target)return true;
+  return !!map.mirrors.length&&map.mirrors.some(m=>reflection(map,state,m,i)===target);
 }
 function complete(map, state) {
-  return !state[6] && atGoal(map,state,0) && atGoal(map,state,1) && state[2] === map.allOpen;
+  return !state[6] && colorAt(state,0)!==colorAt(state,1) && atGoal(map,state,0) && atGoal(map,state,1) && state[2] === map.allOpen;
 }
 // A turn ends after both pieces move and every switch has settled.
 function crushedPiece(map, state) {
@@ -1167,7 +1284,7 @@ function land(map,before,next) {
     const bit=map.pickups.get(next[i]);
     if(bit && !(next[3]&bit)){next[3]|=bit;next[4]++}
   }
-  if (!map.allOpen) return;
+  if (!map.allOpen || map.mirrors.length) return;
   for(let i=0;i<next.length;i++){
     if(i>=2 && i<CRATES)continue;
     const pos=next[i];
@@ -1184,7 +1301,10 @@ function transition(map, state, action) {
     next[1] = firstPos;
     next[4]--;
     for(let i=0;i<2;i++) if(next[FROST+i])next[FROST+i]--;
-    return advanceRails(map,state,next);
+    advanceRails(map,state,next);
+    if(map.mirrors.length)mirrorEffects(map,state,next,action);
+    for(let i=CRATES;i<next.length;i++)if(map.gates[next[i]] & ~next[2])return null;
+    return next;
   }
   // Resolve both moves against a single snapshot, then toggle any newly occupied plates.
   const firstStep = stepFor(state,0,map.steps[action]);
@@ -1221,6 +1341,7 @@ function transition(map, state, action) {
   if (next[0] === firstPos && next[1] === secondPos && !(state[FROST] && state[FROST+1])) return null;
   land(map,state,next);
   advanceRails(map,state,next);
+  if(map.mirrors.length)mirrorEffects(map,state,next,action);
   for(let i=CRATES;i<next.length;i++)if(map.gates[next[i]] & ~next[2])return null;
   return next;
 }
@@ -1960,10 +2081,62 @@ const levels = [
     '...##..#',
     '...#.#F#',
     '#B#.R..#'
-  ], [{"path":[62,54,46,38],"shape":[0],"offset":3}])
+  ], [{"path":[62,54,46,38],"shape":[0],"offset":3}]),
+  level('隔墙相望', 17, [
+    '..R#..B',
+    '...#...',
+    '#..#...',
+    '..#J#..',
+    '#.###..',
+    '..#...#',
+    '...#.#.'
+  ]),
+  level('双镜折光', 22, [
+    '#.#....#.',
+    '###R.....',
+    '.#.##...#',
+    '#.##...##',
+    '##J###J##',
+    '#..#..##B',
+    '......##.',
+    '....#....',
+    '#.#.#....'
+  ]),
+  level('无门之室', 28, [
+    '.###.B..',
+    '.R#.....',
+    '1#a#..#.',
+    '..#..###',
+    '#.#J.#..',
+    '...#....',
+    '#....#..',
+    '#..#...#'
+  ]),
+  level('镜中取物', 34, [
+    '.#..#####',
+    '....#*#.O',
+    '#.#..##.#',
+    '...#.#...',
+    '..##JB#.#',
+    '....#.##.',
+    '.#..###.#',
+    '.#...#.#O',
+    '.....#..R'
+  ]),
+  level('隔空搬运', 40, [
+    '....##...',
+    '.X.a#.B.1',
+    '....#....',
+    '########.',
+    '#.#.J..##',
+    '.....#..#',
+    '.####.#..',
+    '.#...#...',
+    'R..####.#'
+  ])
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -2003,6 +2176,7 @@ const current = () => turns.at(-1);
 const finished = state => complete(stage,state);
 const advance = (state,action) => transition(stage,state,action);
 const lessons = [
+  ['J','镜子 · 虚影也能到达目标','红蓝方块各自在镜子另一侧生成同色虚影。镜子正好在本体和虚影的中点，隔墙也能成像。点镜子查看连线。落点被挡时虚影消失，本体照常走。虚影能踩开关、拾取互换器、推箱子和进入目标框。它不会滑行、传送、变色或冻结。'],
   ['F','晶格 · 冻结 5 步','每个晶格只生效一次。踏入后冻结，接下来的 5 个有效回合不能主动移动，数字归零就解冻。另一方能把冰封方块往前推一格，前方要有空位。'],
   ['C','踩双色格变色 · 再踩变回','进入双色格，红变蓝、蓝变红。下一步起按新颜色移动，红色跟按键同向，蓝色反向。同色时一起往同一方向走。留在格上不会重复变色。'],
   ['~','冰道一滑到底 · 1 步','从冰道一端沿箭头滑到另一端，整段只算一步。途中无法穿过另一方。'],
@@ -2064,25 +2238,30 @@ function selectLevel(index,custom=null) {
   const topics = lessons.filter(([symbol]) => (symbol==='O'?stage.portals.size:stage.cells.includes(symbol)));
   let prompt = topics.length ? topics[0][1] : '踩圆钮切换同号门';
   if (topics.length > 1) {
-    const names = {'~':'冰道', O:'传送门', '*':'互换器', X:'箱子', C:'变色格', F:'晶格'};
+    const names = {'~':'冰道', O:'传送门', '*':'互换器', X:'箱子', C:'变色格', F:'晶格',J:'镜子'};
     prompt = topics.reverse().map(([symbol]) => names[symbol]).join(' + ');
   }
   element('lesson').textContent = stage.frames.length ? '活动块每步前进一格 · 橙框预告落点' : prompt;
   if (index >= 40 || custom) {
-    const types = {'~':'冰道',O:'传送门','*':'互换器',X:'箱子',C:'变色格',F:'晶格'};
+    const types = {'~':'冰道',O:'传送门','*':'互换器',X:'箱子',C:'变色格',F:'晶格',J:'镜子'};
     const names = topics.map(([symbol]) => types[symbol]);
     if (stage.frames.length) names.push('活动块');
     if (stage.allOpen) names.push('开关');
     element('lesson').textContent = names.join(' · ');
+  }
+  if(stage.mirrors.length && !custom){
+    element('lesson').textContent=['镜子是中点 · 轻点镜子查看连线','每面镜子都会投影 · 轻点查看','虚影可以踩开关','虚影能捡道具 · 不会被传送','虚影也能推箱子'][index-65] || '镜子 · 轻点镜子查看连线';
   }
   element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
   tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
   element('levelName').textContent = custom?stage.name:tabs[index].textContent + ' · ' + stage.name;
   element('optimal').textContent = stage.optimal;
-  element('goal').hidden = !!stage.allOpen || stage.dyes;
-  element('rule').hidden = !stage.allOpen || stage.dyes;
-  element('dyeGoal').hidden = !stage.dyes;
+  element('goal').hidden = !!stage.allOpen || stage.dyes || !!stage.mirrors.length;
+  element('rule').hidden = !stage.allOpen || stage.dyes || !!stage.mirrors.length;
+  element('dyeGoal').hidden = !stage.dyes || !!stage.mirrors.length;
+  element('mirrorGoal').hidden = !stage.mirrors.length;
+  element('mirrorDoors').hidden = !stage.allOpen;
   element('dyeDoors').hidden = !stage.allOpen;
   element('normalGuide').hidden = stage.dyes;
   element('dyeGuide').hidden = !stage.dyes;
@@ -2144,7 +2323,8 @@ function render(previous, action) {
     : '';
   for (const id of ['choose','hint','help',...Object.keys(labels)]) element(id).disabled = dead;
   if (!previous) element('trail').replaceChildren();
-  if (!previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
+  element('guideMirror').hidden=true;
+  if (stage.mirrors.length || !previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
     drawBoard(stage, current());
     updateLights(stage.allOpen, mask);
   }
@@ -2239,7 +2419,8 @@ function render(previous, action) {
     }
   });
   const coord = cell => (1 + Math.floor(cell/size)) + '行' + (1 + cell%size) + '列';
-  board.setAttribute('aria-label',positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)+(current()[FROST+i]?'，冻结剩余'+current()[FROST+i]+'步':'')).join('，') +
+  const mirrorInfo=images(stage,current()).map(s=>(s.color?'蓝':'红')+'色虚影在第'+coord(s.pos)).join('，');
+  board.setAttribute('aria-label',(mirrorInfo?mirrorInfo+'，':'')+positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)+(current()[FROST+i]?'，冻结剩余'+current()[FROST+i]+'步':'')).join('，') +
     (now ? '，活动块在' + now.map(coord).join('、') + '，下一步到' + upcoming.map(coord).join('、') : ''));
 }
 function dialog(title, content, button) {
@@ -2257,7 +2438,7 @@ function victory() {
   if (stage.custom) return Studio.win();
   tabs[active].classList.add('solved');
   const extra = steps - stage.optimal;
-  dialog(extra === 0 ? '完美通关！' : stage.dyes ? '配色成功！' : '交换成功！',
+  dialog(extra === 0 ? '完美通关！' : stage.mirrors.length ? '镜像通关！' : stage.dyes ? '配色成功！' : '交换成功！',
     stage.name + ' · ' + (extra === 0 ? '达成最优解' : '比最优解多 ' + extra + ' 步') +
     '<div class="results"><span>步数<b class="gold">' + steps + '</b></span>' +
     '<span>通关用时<b class="gold" id="elapsed">' + formatTime(stage.elapsed) + '</b></span></div>',
@@ -2299,7 +2480,7 @@ function move(direction) {
   } else {
     chime(atGoal(stage,next,0) || atGoal(stage,next,1) ? 784 : 440);
   }
-  if (atGoal(stage,next,0) && atGoal(stage,next,1) && !finished(next)) {
+  if (colorAt(next,0)!==colorAt(next,1) && atGoal(stage,next,0) && atGoal(stage,next,1) && !finished(next)) {
     message('已到达同色目标，还需要打开所有门');
   }
   if (finished(next)) victoryTimer = setTimeout(victory, 260);
@@ -2344,7 +2525,7 @@ element('help').onclick = () => {
     '<p>撞墙的一方停下，另一方照常移动。双方不能重叠或迎面穿过。</p>' +
     (stage.allOpen ? '<p>踩上带数字的圆钮，同号门会切换一次。站着不动不会重复触发。两人先移动，再同时结算开关。</p>' +
       '<p class="red">关门时仍在门格上的方块会死亡，包括这一步刚进入门格的方块。按 Z 撤销或 R 重来。</p>' +
-      '<p>所有门都打开，两个方块同时到达同色目标框，才算过关。</p>' :
+      '<p>所有门都打开，红蓝双方同时到达同色目标框，才算过关。</p>' :
       '<p>两方要同时站到各自同色的目标框里。到达目标后仍可移动。</p>') +
     (stage.custom?'<p>Z 撤销，R 重来。左上角返回工坊。'+(Studio.playing.author?'验证时没有提示，亲自通关后解锁分享。':'提示来自作者的通关记录。')+'</p>':'<p>Z 撤销一步，R 重置本关。在左上角切换关卡，本次试玩会保留各关进度。</p>'), '继续游戏');
 };
@@ -2397,6 +2578,38 @@ for (const button of document.querySelectorAll('main button')) {
     activate();
   };
 }
+let guideTimer;
+function showMirror(event){
+  const bounds=board.getBoundingClientRect(),n=stage.size;
+  const x=Math.floor((event.clientX-bounds.left)*n/bounds.width),y=Math.floor((event.clientY-bounds.top)*n/bounds.height);
+  const center=y*n+x;
+  if(!stage.mirrors.includes(center))return;
+  const layer=element('guideMirror');layer.hidden=false;
+  layer.width=layer.height=n*64;
+  const ctx=layer.getContext('2d');
+  for(let i=0;i<2;i++){
+    const pos=current()[i],to=mirrorCell(n,center,pos);
+    const color=colors[colorAt(current(),i)];
+    const px=a=>(a%n+.5)*64,py=a=>(Math.floor(a/n)+.5)*64;
+    const line=(a,b)=>{
+      if(a===b)return;
+      const angle=Math.atan2(py(b)-py(a),px(b)-px(a));
+      ctx.beginPath();ctx.moveTo(px(a)+Math.cos(angle)*23,py(a)+Math.sin(angle)*23);
+      ctx.lineTo(px(b)-Math.cos(angle)*23,py(b)-Math.sin(angle)*23);
+      ctx.setLineDash([]);ctx.strokeStyle='#0b0f23a8';ctx.lineWidth=6;ctx.stroke();
+      ctx.setLineDash([7,5]);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+    };
+    line(pos,center);
+    if(to<0)continue;
+    line(center,to);
+    if(reflection(stage,current(),center,i)<0&&to!==pos){
+      ctx.setLineDash([]);ctx.beginPath();
+      for(const d of [-1,1]){ctx.moveTo(px(to)-8,py(to)+8*d);ctx.lineTo(px(to)+8,py(to)-8*d)}
+      ctx.strokeStyle=color;ctx.lineWidth=4;ctx.stroke();
+    }
+  }
+  clearTimeout(guideTimer);guideTimer=setTimeout(()=>layer.hidden=true,2600);
+}
 let drag;
 board.onpointerdown = event => {
   if (!event.isPrimary || event.button !== 0) return;
@@ -2409,13 +2622,13 @@ board.onpointerup = event => {
   const dx = event.clientX - drag.x;
   const dy = event.clientY - drag.y;
   drag = null;
-  if (Math.max(Math.abs(dx),Math.abs(dy)) < 14) return;
+  if (Math.max(Math.abs(dx),Math.abs(dy)) < 14) return showMirror(event);
   if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
   else move(dy > 0 ? 'down' : 'up');
 };
 const Studio=(()=>{
 const $=element, panel=$('studio'), canvas=$('wCanvas'), pen=canvas.getContext('2d');
-const alphabet='.-#RB~O*XCF1234abcdPQSTUVW',actions=['up','down','left','right','swap'];
+const alphabet='.-#RB~O*XCF1234abcdPQSTUVWJ',actions=['up','down','left','right','swap'];
 const symbols=[
  ['.','地面','点击或拖动铺设地面，也可以擦除已放置的物件。'],
  ['#','墙','墙挡住移动。右键可以把格子恢复为地面。'],
@@ -2430,6 +2643,7 @@ const symbols=[
  ['F','晶格','每格一次。冻结后 5 步内可以被另一方或活动块推动。'],
  ['a','开关','先选编号。同一回合每新压住一个开关，同号门切换一次。'],
  ['1','门','同号的门一起开关。每组都要有开关，通关时所有门都要打开。'],
+ ['J','镜子','以镜子为中心对称成像。虚影能进同色框、踩开关、捡道具和推箱。'],
  ['M','活动块','点击起点。可以继续点相邻格拼出形状，然后按「画轨道」。'],
  ['D','删轨道','点击一条轨道或其活动块，移除整组。']
 ];
@@ -2626,7 +2840,9 @@ function info(){
 const surface=document.createElement('canvas');
 function paintBoard(d,target,preview=false){
  const {g,dx,dy,at}=gridOf(d);g.custom=true;
- drawBoard(g,g.start,surface);
+ // Keep pickups visible under initial reflections while editing.
+ const previewState=g.start.slice();previewState[3]=0;
+ drawBoard(g,previewState,surface);
  const ctx=target.getContext('2d');
  ctx.imageSmoothingEnabled=false;
  function sprite(v,img,k=32){
@@ -2911,6 +3127,10 @@ $('wRules').innerHTML=`
 <h3>变色、互换和晶格</h3>
 <p>进入变色格后下一步按新颜色移动。按 F 消耗一次互换，只换位置，不重复触发脚下机关。冻结跟着方块，互换也扣一个冻结回合。</p>
 <p>每个晶格只用一次。踩入当步显示 5，之后五步不能主动移动，能被另一方或活动块推动。被推到机关上仍触发。双方都冻结时，按任意方向推进一回合。</p>
+<h3>镜子</h3>
+<p>每面镜子都为两个本体各生成一个同色虚影。比如本体在镜子左边两格、上方一格，虚影就在右边两格、下方一格。点镜子可查看连线。虚影不会再成像。</p>
+<p>只看落点，不看中间的墙。越界、空洞、墙、关着的门、本体、活动块或推不动的箱子会挡住虚影。本体的行动不受影响。虚影不会被滑动、传送或冻结，也不会独立变色。</p>
+<p>虚影可以代替本体进入同色框，也能压开关和拾取互换器，开局就生效。同格同时被踩只算一次。虚影从相邻格走来可推箱，跳跃、互换或刚出现时不能隔空推。两个虚影可重叠，推同一箱的方向冲突时箱子不动。</p>
 <h3>活动块</h3>
 <p>点击选择起点和相连的块，点「画轨道」后逐段点选锚点路线，可以拐弯。整组从首格出发、平移往返。每组轨迹须相互错开，起始位置必须是地面。</p>
 <p>每个有效回合移动一格，橙框表示下一步。允许跟进刚空出的格子。迎面穿过或被撞会死亡。冰封状态能顺势被推走，推不动则撞碎。按 Z 撤销或 R 重置。</p>`;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c102a">
-<title>反向同行 · 百关篇</title>
+<title>反向同行 · 120 关</title>
 <link rel="icon" href="data:,">
 <style>
 * {box-sizing:border-box}
@@ -405,6 +405,12 @@ body.tower #message{z-index:10}
 #studio #wLayers{display:flex;gap:5px}
 #studio .zbar label{display:flex;align-items:center;gap:5px}
 #studio .zbar select{height:30px}
+#studio #wTwist[hidden]{display:none}
+#studio #wTwist{justify-content:center;flex-wrap:wrap;color:#ffda83}
+#studio #wTwist select{max-width:175px}
+#studio #wTurn[aria-pressed=true]{color:#ffdb75;border-color:#ffdb75}
+#studio #wTurn{font-size:13px;padding:0 7px}
+#studio #wCanvas.turning{pointer-events:none}
 #studio #wCanvas{--canvas-h:46svh}
 @media(max-width:760px){
  body.tower{padding-top:57px;align-items:start}
@@ -415,8 +421,8 @@ body.tower #message{z-index:10}
  #loft button{height:29px;padding:0 8px;font-size:12px}
  #deckTools,#cams,#camActions{gap:4px}
  #deckTools{padding:8px 7px 0}
- #space{height:clamp(365px,calc(100svh - 367px),670px)}
- body.tower.triple #space{height:clamp(440px,calc(100svh - 363px),750px)}
+ body.tower #space{height:clamp(265px,calc(100svh - 393px),750px)}
+ body.tower #mirrorGoal{font-size:clamp(11px,3.6vw,13px)}
  #deckInfo{font-size:12px;padding:0 3px 6px}
  body.tower .directions{margin-top:10px;gap:6px;flex-wrap:wrap}
  body.tower .keys button{height:37px}
@@ -466,6 +472,9 @@ body.tower #message{z-index:10}
 @media(min-width:761px) and (max-width:1000px){#loft.split button{padding:0 7px;font-size:13px}}
 
 
+.chapter:nth-child(21) span{color:#d4b2ff}
+.chapter:nth-child(22) span{color:#ffcf7d}
+.chapter:nth-child(n+20) button{padding-inline:0;min-width:0}
 .chapter:nth-child(17) span{color:#ffca81}
 .chapter:nth-child(18) span{color:#7fffe9}
 .chapter:nth-child(19) span,.chapter:nth-child(20) span{color:#ff9aad}
@@ -490,6 +499,53 @@ body.tower #message{z-index:10}
  body.tower #switchHelp:not([hidden]){font-size:12px}
  body.tower #switchHelp:has(#swap:not([hidden])){font-size:11px}
 }
+.chapter:nth-child(23) span{color:#a5eeff}
+#shellPanel[hidden]{display:none}
+#shellPanel{border-radius:15px;border:1px solid #51628c;background:radial-gradient(ellipse at 27% 43%,#2639689e,transparent 52%),linear-gradient(155deg,#0a1126ec,#142145d9);box-shadow:inset 0 1px 0 #ffffff15,0 5px #0a1229}
+#shellBar,.viewSwitch{display:flex;align-items:center;gap:6px;justify-content:center}
+#shellBar{justify-content:space-between;padding:10px 14px;flex-wrap:wrap}
+#shellBar button{height:32px;padding:0 12px;background:#192644;border:1px solid #48587d;box-shadow:0 2px 0 #070c20;border-radius:8px;font-size:14px;color:var(--pc,#e6eeff);white-space:nowrap}
+#shellBar button:hover{background:#344666}
+#shellBar button[aria-pressed=true]{border-color:#64dfcf;background:#163f48;color:#8affec}
+#shellCanvas{width:100%;height:clamp(308px,calc(100svh - 350px),560px);touch-action:none;cursor:grab;display:block;image-rendering:auto}
+#shellCanvas:active{cursor:grabbing}
+#shellNote{font-size:13px;color:#afc4ed;padding:4px 4px 11px}
+#shellNote strong{color:#ffe39c}
+body.onShell main{width:min(96vw,1030px)}
+body.onShell #switchHelp{font-size:13px}
+body.onShell .directions{margin-top:12px}
+@media(max-width:760px){
+ #shellBar{justify-content:center;gap:5px 10px;padding:7px 4px 1px}
+ #shellBar button{height:27px;font-size:12px;padding:0 8px}
+ #shellCanvas{height:clamp(285px,calc(100svh - 407px),690px)}
+ #shellPanel[data-mode=both] #shellCanvas{height:clamp(374px,calc(100svh - 408px),690px)}
+ #shellNote{font-size:11px;padding:1px 2px 6px}
+ body.onShell .directions{margin-top:8px}
+ body.onShell #switchHelp:not([hidden]){font-size:12px}
+}
+@media(max-width:460px){
+ #shellBar .viewSwitch:first-child{width:100%}
+ #shellBar .viewSwitch:first-child button{min-width:62px}
+ body.onShell #normalGuide{font-size:11px}
+}
+#studio .zbar:has(#wLayers button:nth-child(6)){flex-wrap:wrap;gap:5px}
+#studio #wLayers:has(button:nth-child(6)){display:flex;gap:4px}
+#studio #wLayers:has(button:nth-child(6)) button{padding:0 7px}
+#studio #wPaint button[hidden]{display:none!important}
+#wFaceEdges{font-size:12px;color:#a4eaf3;text-align:center;margin-top:6px}
+
+@media(max-width:760px) and (max-height:785px){
+ body.onShell h1{display:none}
+ body.onShell #switchHelp:not([hidden]){margin:1px 0 4px}
+ body.onShell header p{margin:0 0 3px}
+ body.onShell .hud{margin-bottom:5px}
+ body.onShell .directions{gap:3px}
+ body.onShell #shellPanel[data-mode=both] #shellCanvas{height:clamp(265px,calc(100svh - 358px),435px)}
+ body.onShell #shellBar{padding-top:4px}
+ body.onShell #shellNote{font-size:10px;padding-bottom:3px}
+}
+@media(max-width:360px){#shellNote{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -513,7 +569,7 @@ body.tower #message{z-index:10}
  <div id="wMap">
   <div class="wsLeft">
    <div class="wBar"><input id="wName" maxlength="16" aria-label="关卡名称" placeholder="给关卡起个名字"><button id="wUndo" title="撤销编辑 (Ctrl+Z)">撤销</button><button id="wRedo">重做</button></div>
-   <div class="zbar"><label>层数<select id="wDepth"><option>1</option><option>2</option><option>3</option></select></label><div id="wLayers"></div></div><div id="wBoard"><canvas id="wCanvas" aria-label="关卡编辑区"></canvas></div>
+   <div class="zbar"><label>地图<select id="wDepth"><option value="1">1 层</option><option value="2">2 层</option><option value="3">3 层</option><option value="6">立方体</option></select></label><div id="wLayers"></div></div><div id="wFaceEdges" hidden></div><div id="wTwist" class="zbar" hidden><label>切片<select id="wSlice"></select></label><button id="wTurn" type="button">预览 ↻</button></div><div id="wBoard"><canvas id="wCanvas" aria-label="关卡编辑区"></canvas></div>
    <div class="wBar sizes"><label>宽 <select id="wWidth"></select></label> × <label>高 <select id="wHeight"></select></label><button id="wClear">清空</button><button id="wDemo">示例</button></div>
   </div>
   <div class="wsRight">
@@ -527,7 +583,7 @@ body.tower #message{z-index:10}
  <div id="wFoot"><div id="wState" role="status"></div><div class="wBar"><button id="wShare" disabled>生成分享码</button><button id="wPlay" class="primary">验证试玩 →</button></div></div>
  <div id="wCodes" hidden>
   <h3>挑战好友的关卡</h3>
-  <label for="wPaste">粘贴以 FX1- 或 FX3- 开头的分享码，校验通过后即可游玩。</label>
+  <label for="wPaste">粘贴以 FX1-、FX3-、FX6- 或 FX7- 开头的分享码，校验通过后即可游玩。</label>
   <textarea id="wPaste" spellcheck="false" maxlength="24000" placeholder="FX1-…"></textarea>
   <div id="wError" role="alert"></div>
   <div class="wBar"><button id="wRemix">另存为草稿</button><button class="primary" id="wImport">开始挑战 →</button></div>
@@ -558,6 +614,14 @@ body.tower #message{z-index:10}
       <span>步数 <b id="count">00</b></span>
       <span id="record"><i id="trophy"></i>最优 <b class="gold" id="optimal"></b></span>
     </div>
+<div id="shellPanel" hidden>
+ <div id="shellBar">
+  <div class="viewSwitch"><button data-show="both">双视图</button><button data-show="solid">立体</button><button data-show="net">展开</button></div>
+  <div class="viewSwitch"><button id="shellFollow">跟随</button><button id="shellP0"></button><button id="shellP1"></button></div>
+ </div>
+ <canvas id="shellCanvas" role="img"></canvas>
+ <div id="shellNote">拖动旋转 · 点展开图定位 · <strong>面板箭头表示按 ↑ 时的方向</strong></div>
+</div>
     <div id="loft" hidden>
   <div id="deckTools" aria-label="视角">
     <div id="cams"></div>
@@ -973,6 +1037,14 @@ const portTints=['#bf88ff','#53efba','#ffd165','#ff7399','#4bd6ff','#ffa058','#c
 const turnColors=['#73f6ec','#cba1ff','#ffcd76'];
 function paintTile(ctx, map, cell, state, box) {
   const tile = map.cells[cell];
+  if(tile==='i'&&map.shell){
+    ctx.save();
+    for(const [r,c] of [[13,'#ffe493'],[11,'#99561d'],[10,'#532a17']]){
+      ctx.fillStyle=c;ctx.beginPath();ctx.arc(16,16,r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.strokeStyle='#ffed93';ctx.lineWidth=3;ctx.beginPath();ctx.arc(16,16,6,.32,5.38);ctx.stroke();
+    ctx.fillStyle='#ffed93';ctx.beginPath();ctx.moveTo(23,8);ctx.lineTo(23,16);ctx.lineTo(16,13);ctx.fill();ctx.restore();return
+  }
   if(tile==='A'||SPINS.includes(tile)){
     const z=SPINS.indexOf(tile),owner=[0,1].find(i=>anchorTTL(state,i)&&anchorCell(state,i)===cell);
     const tint=z>=0?turnColors[z]:owner===undefined?'#ffb258':colors[colorAt(state,owner)];
@@ -1558,6 +1630,7 @@ function turnCell(map,p,word){
   }
 }
 function layoutFor(base,s){
+  if(base.twist)return base.versions[s[ANGLE]];
   const word=s[ANGLE];
   if(!word||base.word===word)return base;
   if(base.orientations?.has(word))return base.orientations.get(word);
@@ -1576,6 +1649,7 @@ function layoutFor(base,s){
 }
 function spinDelta(prev,s,z){return (angleAt(s[ANGLE],z)-angleAt(prev[ANGLE],z)+4)%4}
 function transition(base,state,action){
+  if(base.shell)return cubeMove(base,state,action);
   const map=layoutFor(base,state);
   const next=walk(map,state,action);
   if(!next||(!map.anchored&&!map.spinning)||crushedPiece(map,next)!==-1)return next;
@@ -1671,6 +1745,136 @@ function safeHint(map,state) {
   });
 }
 
+// Local right, down and outward normal. Same frames for movement, net and projection.
+const cubeNames=['前','右','后','左','顶','底'],cubeKeys=['up','right','down','left'];
+const cubeAxes=[
+  [[1,0,0],[0,-1,0],[0,0,1]], [[0,0,-1],[0,-1,0],[1,0,0]],
+  [[-1,0,0],[0,-1,0],[0,0,-1]], [[0,0,1],[0,-1,0],[-1,0,0]],
+  [[1,0,0],[0,0,1],[0,1,0]], [[1,0,0],[0,0,-1],[0,-1,0]]
+];
+const cubeDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cubeDir=(f,d)=>cubeAxes[f][(d&1)?0:1].map(x=>(d===0||d===3)?-x:x);
+const cubeHeading=(s,i)=>((s[5]>>(i*2))+(colorAt(s,i)?2:0))&3;
+const cubeTools='i.-#RB1234abcdC*'+PORTS;
+const cubeRule='每个方块都有自己的方向。面板上的红蓝箭头表示按 ↑ 时各自在展开图中的去向，蓝方反向已计入。按 → 就把箭头顺时针转 90° 来看，↓ 取反，← 逆时针。跨棱只算一步，方向跟着方块一起翻转，撞墙时保留原方向。连续按同一键能沿立方体绕行。旋转视角不影响控制。';
+function cubeEdge(n,p,d){
+ const a=n*n,f=Math.floor(p/a),x=p%n,y=Math.floor(p%a/n);
+ const nx=x+[0,1,0,-1][d],ny=y+[-1,0,1,0][d];
+ if(nx>=0&&nx<n&&ny>=0&&ny<n)return {to:f*a+ny*n+nx,turn:0};
+ // Across a hinge, forward becomes the negative normal of the old face.
+ const outward=cubeDir(f,d),g=cubeAxes.findIndex(b=>cubeDot(b[2],outward)===1);
+ const forward=cubeKeys.findIndex((_,j)=>cubeDot(cubeDir(g,j),cubeAxes[f][2])===-1);
+ const offset=(d%2?y:x)*2+1-n,along=cubeAxes[f][d%2?1:0];
+ const index=v=>((n-1)*(1+cubeDot(cubeAxes[f][2],v))+offset*cubeDot(along,v))/2;
+ return {to:g*a+index(cubeAxes[g][1])*n+index(cubeAxes[g][0]),turn:(forward-d+4)&3};
+}
+const twistRule='走上金色旋钮，金边范围沿标示方向转 90°。方块、朝向、墙、机关和目标一起转。两个方块同时触发只转一次。停留或互换不触发。';
+const twistFaces=[4,0,1];
+function twistName(n,id){
+ const z=Math.floor(id/n),k=id%n;
+ const side=['顶','前','右'][z],end=['底','后','左'][z];
+ return (k===0?side+'层':k===n-1?end+'层':k*2===n-1?'中层':'第 '+(k+1)+' 层')+'（从'+side+'面看 ↻）';
+}
+function cubeSlice(g,id){
+ const n=g.size,a=g.area,axis=cubeAxes[twistFaces[Math.floor(id/n)]][2],k=id%n;
+ const turn=v=>{const [x,y,z]=v,[u,w,h]=axis,d=cubeDot(v,axis);return [u*d+h*y-w*z,w*d+u*z-h*x,h*d+w*x-u*y]};
+ const on=[],to=[],delta=[],from=[];
+ for(let p=0;p<6*a;p++){
+   const f=Math.floor(p/a),[r,b,m]=cubeAxes[f],x=p%n,y=Math.floor(p%a/n);
+   const v=m.map((c,j)=>n*c+(2*x+1-n)*r[j]+(2*y+1-n)*b[j]);
+   on[p]=Math.max(1-n,Math.min(n-1,cubeDot(v,axis)))===n-1-2*k;
+   if(on[p]){
+     const q=turn(v),normal=turn(m),up=turn(cubeDir(f,0));
+     const dest=cubeAxes.findIndex(b=>cubeDot(b[2],normal)===1);
+     const coord=i=>(cubeDot(q,cubeAxes[dest][i])+n-1)/2;
+     to[p]=dest*a+coord(1)*n+coord(0);
+     delta[p]=cubeKeys.findIndex((_,d)=>cubeDot(cubeDir(dest,d),up)===1);
+   }else{to[p]=p;delta[p]=0}
+   from[to[p]]=p;
+ }
+ return {id,axis,on,to,delta,from,name:twistName(n,id)};
+}
+function cubeLevel(name,optimal,faces,id=0){
+ const g=towerLevel(name,optimal,faces);
+ g.shell=true;g.spinning=false;
+ g.edges=Array.from(g.cells,(_,p)=>cubeKeys.map((_,d)=>cubeEdge(g.size,p,d)));
+ if(g.cells.includes('i')){
+   g.twist=cubeSlice(g,id);g.versions=[g];
+   const {to,from}=g.twist;
+   for(let word=1;word<4;word++){
+     const m=g.versions[word-1],reorder=arr=>from.map(p=>arr[p]);
+     g.versions.push({...g,word,cells:reorder(m.cells).join(''),gates:reorder(m.gates),switches:reorder(m.switches),
+        start:m.start.map((p,j)=>j<2?to[p]:p),
+        portals:new Map([...m.portals].map(([p,q])=>[to[p],to[q]])),
+        pickups:new Map([...m.pickups].map(([p,b])=>[to[p],b]))});
+   }
+ }
+ return g;
+}
+function twistPieces(g,t){
+ for(let i=0;i<2;i++){
+   const p=t[i],b=2*i;
+   t[5]=(t[5]&~(3<<b))|((((t[5]>>b)+g.twist.delta[p])&3)<<b);
+   t[i]=g.twist.to[p];
+ }
+ t[ANGLE]=(t[ANGLE]+1)&3;
+}
+function cubeMove(g,s,action){
+ g=layoutFor(g,s);
+ if(crushedPiece(g,s)!==-1||complete(g,s))return null;
+ const t=s.slice();
+ if(action==='swap'){
+   if(!s[4])return null;
+   t[0]=s[1];t[1]=s[0];t[4]--;return t;
+ }
+ const key=cubeKeys.indexOf(action);
+ if(key<0)return null;
+ const paths=[];
+ for(let i=0;i<2;i++){
+   const p=s[i],{to,turn}=g.edges[p][(key+cubeHeading(s,i))&3];
+   if('#-'.includes(g.cells[to])||(g.gates[to]&~s[2])){paths.push([p]);continue}
+   const end=g.portals.get(to)??to;
+   paths.push(end===to?[p,to]:[p,to,end]);t[i]=end;
+   const shift=i*2;
+   t[5]=(t[5]&~(3<<shift))|((((s[5]>>shift)+turn)&3)<<shift);
+ }
+ if(collide(paths[0],paths[1])||(s[0]===t[0]&&s[1]===t[1]&&s[5]===t[5]))return null;
+ land(g,s,t);
+ if(g.twist && ((s[0]!==t[0]&&g.cells[t[0]]==='i')||(s[1]!==t[1]&&g.cells[t[1]]==='i'))&&crushedPiece(g,t)===-1)twistPieces(g,t);
+ return t;
+}
+
+// Search from the current pose and remember the shortest suffix at each step.
+// A failed search also proves that none of its visited poses can reach the goal.
+function shellHint(g,history){
+ const cache=g.shellHints??=new Map();
+ function route(start){
+   const k=start.join();
+   if(cache.has(k))return cache.get(k);
+   const states=[start],via=[null],parents=[-1],seen=new Set([k]);
+   for(let j=0;j<states.length;j++){
+     const s=states[j];
+     if(complete(g,s)){
+       for(let i=j;i>0;i=parents[i])cache.set(states[parents[i]].join(),via[i]);
+       return cache.get(k);
+     }
+     for(const a of g.actions){
+       const t=cubeMove(g,s,a);
+       if(!t||crushedPiece(g,t)!==-1)continue;
+       const key=t.join();
+       if(seen.has(key)||cache.get(key)===null)continue;
+       seen.add(key);parents.push(j);via.push(a);states.push(t);
+     }
+   }
+   for(const key of seen)cache.set(key,null);
+   return null;
+ }
+ for(let i=history.length-1;i>=0;i--){
+   const a=route(history[i]);
+   if(a)return i<history.length-1?'撤销 '+(history.length-1-i)+' 步':a==='swap'?'互换 F':'向'+labels[a];
+ }
+ return '重置 R';
+}
 </script>
 <script>
 const anchorRule='本体踩上时间锚，从下一步起倒数 5 个有效回合，互换也计步。第五步先结算行动，再把方块送回原锚，其他机关和物品状态保留。每个方块只能绑定一个锚，已激活的锚不能再绑定另一方，经过不刷新。虚影和木箱不能激活。回返位置被占会死亡，按 Z 撤销。离开后可再次踩锚。';
@@ -2547,10 +2751,134 @@ const levels = [
     [".....","###2A","O.i#.",".##..","...RH"],
     ["#...#","....b","..J..",".....","1.H.."],
     ["..O..","..##.",".#..#","#a#.B",".#..."]
-  ])
+  ]),
+  towerLevel('双镜合璧', 50, [
+    ["..#.....",".#c#.3#.","b.#.21#.",".#J..#a.","....####","#B.#J#..","...#R.#.","..##...."]
+  ]),
+  towerLevel('异色同归', 53, [
+    ["......","..#R..","..a###","..#...",".##C#1","....#."],
+    ["------","---.--","--.J.-","---.--","------","------"],
+    [".b####","##....",".#..C.","..2.#.",".....#","...B.."]
+  ]),
+  towerLevel('悬空货梯', 84, [
+    ["-------","----..H","-----X-","-----.-","-------","-------","-------"],
+    ["------.","-----.a","---.--.","--.J.--","---.---","-------","-------"],
+    ["..B##b.",".##..#.","2#.#.#.","1......","..##...",".3...R#",".c#...."]
+  ]),
+  towerLevel('镜后换位', 75, [
+    ["...#..","2R....",".1###.","..#.#.","#.#...","#j.#.#"],
+    ["##...#","##b..#","..J##.",".#.#..",".##B#.",".....#"],
+    [".-----","a..---","..*.--","--.---","------","------"]
+  ]),
+  towerLevel('偏心镜', 55, [
+    [".H.R.","#####","O1.#j",".....","..#.."],
+    ["..#..","..#a2",".##J#","##...","#.#H."],
+    ["B..#.","##.#b","...##",".####","..O.."]
+  ]),
+  towerLevel('两座孤岛', 56, [
+    ["##...R.","##...##","H.1#..#","A.#####","2#.##.#","...A..#",".##H..B"],
+    ["-------","-------","..-----","-b-----","-------","--a----","--..---"]
+  ]),
+  towerLevel('第五步', 48, [
+    [".b.#..",".#.A.#",".#.H..","..#.#1","#.2#..","BR##.."],
+    ["--..--","--#.--","--#.Xa","--##-.","------","------"]
+  ]),
+  towerLevel('借时换位', 43, [
+    [".1...","#.#.b","#..#.",".#.B2","##AHR"],
+    [".#...","*..#.","###..","a...#","#...."]
+  ]),
+  towerLevel('归途偏转', 48, [
+    [".B#2.",".#.AH","1#.#.","Rb.##","####-"],
+    ["a....","###..",".#.i#",".....",".#.##"]
+  ]),
+  towerLevel('镜里钟声', 49, [
+    ["#R3.#","..#..","2A##.","H###B","A..1."],
+    ["..#..",".b##.","..J.#",".....","...#."],
+    ["---.c","----.","---a.","--...","---.-"]
+  ]),
+  cubeLevel('初越棱边', 9, [
+    ["B..","##R",".##"],
+    ["#..","...","..#"],
+    ["...","...","..#"],
+    ["###","...","#.."],
+    [".#.","...",".#."],
+    ["...","...","..."]
+  ]),
+  cubeLevel('绕角同行', 12, [
+    ["...","#R#","#.."],
+    ["#.#","#B.","#.."],
+    ["..#","...","#.."],
+    ["...","...","#.#"],
+    ["##.","...","..."],
+    [".##","#..",".#."]
+  ]),
+  cubeLevel('门在另一面', 15, [
+    ["....",".1.#",".R..","...."],
+    ["..#.","...#","..#.","..#."],
+    ["...#","....","..##","...#"],
+    ["...#","..#.","#.##","#.#."],
+    ["##B.","..#.","...a","..##"],
+    ["####","..#.","..##","...."]
+  ]),
+  cubeLevel('异色回转', 18, [
+    ["#...",".#C.",".R##","#..#"],
+    ["#CB#",".###","....","..##"],
+    ["#...",".#..","...#",".#.#"],
+    ["#..#","...#",".#..","#..."],
+    ["#..#","..#.","#.#.",".###"],
+    ["....","....","..##","##.."]
+  ]),
+  cubeLevel('两极之锁', 23, [
+    ["#..1","#...",".#R#","###."],
+    [".2#.","#.#B","....","...#"],
+    ["..#.","##.#","#.##",".#.#"],
+    ["#...","#.#.","###.",".##."],
+    ["..#.","a.##","#...","#.#."],
+    ["#.##","#..#","..#b","..#."]
+  ]),
+  cubeLevel('轻拨一格', 6, [
+    [".##","Ri.","###"],
+    ["B..","#..","#.."],
+    ["...","##.","..#"],
+    ["#..",".#.","##."],
+    ["###","##.","##."],
+    ["#..",".#.","..."]
+  ], 0),
+  cubeLevel('拦腰一转', 11, [
+    ["#R#",".i#","###"],
+    ["##.",".B#",".##"],
+    [".#.",".##","..#"],
+    ["..#",".#.","##."],
+    ["...","..#","###"],
+    ["..#","...","#.."]
+  ], 1),
+  cubeLevel('天旋地转', 15, [
+    [".##","..R",".##"],
+    [".#i","#.B","#.#"],
+    ["###",".#.",".##"],
+    [".#.",".##",".#."],
+    [".#.","#..","#.#"],
+    ["..#","###",".#."]
+  ], 3),
+  cubeLevel('门随轴转', 18, [
+    ["#.#",".R.","###"],
+    ["###","##.","#B."],
+    ["#.#","###","..#"],
+    ["##.","#.#","i#."],
+    [".##","#.#",".a."],
+    ["..#","..#",".1."]
+  ], 7),
+  cubeLevel('最后一拧', 94, [
+    [".R.#","#.##","##.#",".#.#"],
+    ["B##i",".##.",".#..","..##"],
+    ["1.2#","####","#.##",".###"],
+    ["..##","....",".##.","...."],
+    ["..##","....","##.#","..##"],
+    ["#.##","....","b#.#",".#.a"]
+  ], 8)
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ','镜之境','时之境','折面','魔方'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -2636,6 +2964,7 @@ function selectLevel(index,custom=null) {
   if (stage) stage.distances = null;
   active = index;
   stage = custom || levels[index];
+  ShellView.setup();
   Tower.setup();
   document.body.classList.toggle('custom',!!custom);
   element('choose').hidden=!!custom;
@@ -2668,22 +2997,25 @@ function selectLevel(index,custom=null) {
     element('lesson').textContent=['镜子是中点 · 轻点镜子查看连线','每面镜子都会投影 · 轻点查看','虚影可以踩开关','虚影能捡道具 · 不会被传送','虚影也能推箱子'][index-65] || '镜子 · 轻点镜子查看连线';
   }
   if(stage.depth>1)element('lesson').textContent=custom?'多层地图 · 落穴向下，同色门互通':['黄色落穴向下 · 紫色漩涡跨层往返','上下两个落穴相连 · 一步落到底','同号开关和门跨层联动','木箱可以掉落 · 小心被砸中','二层镜心 · 一层与三层互相成像','落穴 · 冰道 · 跨层传送','变色格 · 双重开关','晶格 · 双轨活动块','镜子 · 互换器 · 双重开关','镜子 · 木箱 · 双重开关'][index-70];
-  if(!custom&&index>=80)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子"][index-80];
+  if(!custom&&index>=80)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子","双镜 · 三重开关","镜子 · 变色格 · 双重开关","镜子 · 木箱 · 三重开关","镜子 · 互换器 · 旋转层","镜子 · 旋转层 · 双重开关","双时间锚 · 双重开关","时间锚 · 木箱 · 双重开关","时间锚 · 互换器 · 双重开关","时间锚 · 旋转层 · 双重开关","双时间锚 · 镜子 · 三重开关"][index-80];
   if(custom&&(stage.anchored||stage.spinning))element('lesson').textContent=[stage.anchored?'时间锚 · 5 步回返':'',stage.spinning?'旋转格 · 按编号转层':''].filter(Boolean).join(' · ');
+  if(stage.shell)element('lesson').textContent=custom?(stage.twist?'魔方 · 踩旋钮转动金边区域':'折面 · 方向随方块翻转'):['跨过棱边只算一步，方向跟着翻转','绕过拐角后，留意面板上的方向','跨面开门 · 先看对面的开关','变色后方向反转，目标仍按颜色判定','双门 · 开关分居顶面与底面','踩金色旋钮，顶层和目标一起转','中层会带着旋钮一起转','前层转动，方块朝向也会跟着变','竖着转中层，门和开关也会换面','四阶终局 · 双门回环'][index-110];
   element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
   tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
   element('levelName').textContent = custom?stage.name:tabs[index].textContent + ' · ' + stage.name;
   element('optimal').textContent = stage.optimal;
-  element('goal').hidden = !!stage.allOpen || stage.dyes || !!stage.mirrors.length;
-  element('rule').hidden = !stage.allOpen || stage.dyes || !!stage.mirrors.length;
-  element('dyeGoal').hidden = !stage.dyes || !!stage.mirrors.length;
+  element('goal').hidden = !!stage.twist || !!stage.allOpen || stage.dyes || !!stage.mirrors.length;
+  element('rule').hidden = !!stage.twist || !stage.allOpen || stage.dyes || !!stage.mirrors.length;
+  element('dyeGoal').hidden = (!stage.dyes && !stage.twist) || !!stage.mirrors.length;
   element('mirrorGoal').hidden = !stage.mirrors.length;
   element('mirrorDoors').hidden = !stage.allOpen;
   element('dyeDoors').hidden = !stage.allOpen;
   element('normalGuide').hidden = stage.dyes;
+  element('normalGuide').innerHTML=stage.shell?'按 ↑ 沿面板箭头走，按 → 向其右侧走':'<span class="touch">滑动棋盘或</span>按方向键移动<span class="red">红方</span>，<span class="blue">蓝方</span>反向移动';
   element('dyeGuide').hidden = !stage.dyes;
   element('switchHelp').hidden = !stage.anchored && !stage.spinning && stage.depth===1 && !stage.allOpen && !topics.length && !stage.frames.length;
+  if(stage.shell)element('switchHelp').hidden=false;
   element('trail').replaceChildren();
   element('crates').replaceChildren(...turns[0].slice(CRATES).map(makeCrate));
   element('movers').replaceChildren(...(stage.frames[0]||[]).map(makeMover));
@@ -2701,6 +3033,7 @@ function pieceLabel(state,i) {
   return (sameRow ? (pos<other?'左侧':'右侧') : (pos<other?'上方':'下方')) + color;
 }
 function hintText() {
+  if(stage.shell)return shellHint(stage,turns);
   const dir = safeHint(stage,current());
   if (dir === 'swap') return '互换 F';
   if (dir) return '向' + labels[dir];
@@ -2743,7 +3076,7 @@ function render(previous, action) {
   for (const id of ['choose','hint','help',...Object.keys(labels)]) element(id).disabled = dead;
   if (!previous) element('trail').replaceChildren();
   element('guideMirror').hidden=true;
-  if (scene.anchored || scene.spinning || scene.mirrors.length || !previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
+  if (scene.anchored || scene.spinning || (scene.twist && previous?.[ANGLE]!==current()[ANGLE]) || scene.mirrors.length || !previous || previous[2] !== mask || previous[3] !== current()[3] || previous[5] !== current()[5] || previous[USED] !== current()[USED]) {
     drawBoard(scene, current());
     updateLights(scene.allOpen, mask);
   }
@@ -2799,6 +3132,7 @@ function render(previous, action) {
       : current()[7]===3 ? '<span class="blue">双蓝 · 都跟按键反向</span>'
       : '<span class="red">红色跟按键同向</span>，<span class="blue">蓝色反向</span>';
   }
+  if(scene.shell&&scene.dyes)element('dyeGuide').textContent='变色会反转方向 · 按 ↑ 沿面板箭头走';
   if (scene.crystalCount) {
     const ice = current().slice(FROST,USED);
     const extra = scene.frames.length ? '活动块' : scene.dyes ? '变色格' : scene.allOpen ? '开关' : '';
@@ -2849,6 +3183,7 @@ function render(previous, action) {
       piece.animate(path.map(cell=>({transform:transform(cell)})),{duration:225,easing:'ease-out'});
     }
   });
+  if(scene.shell){ShellView.update(previous,action);return}
   if(scene.depth>1){Tower.update(previous,action);return}
   const coord = cell => (1 + Math.floor(cell/size)) + '行' + (1 + cell%size) + '列';
   const mirrorInfo=images(scene,current()).map(s=>(s.color?'蓝':'红')+'色虚影在第'+coord(s.pos)).join('，');
@@ -2870,7 +3205,7 @@ function victory() {
   if (stage.custom) return Studio.win();
   tabs[active].classList.add('solved');
   const extra = steps - stage.optimal;
-  dialog(extra === 0 ? '完美通关！' : stage.mirrors.length ? '镜像通关！' : stage.dyes ? '配色成功！' : '交换成功！',
+  dialog(extra === 0 ? '完美通关！' : stage.mirrors.length ? '镜像通关！' : stage.twist ? '魔方通关！' : stage.dyes ? '配色成功！' : '交换成功！',
     stage.name + ' · ' + (extra === 0 ? '达成最优解' : '比最优解多 ' + extra + ' 步') +
     '<div class="results"><span>步数<b class="gold">' + steps + '</b></span>' +
     '<span>通关用时<b class="gold" id="elapsed">' + formatTime(stage.elapsed) + '</b></span></div>',
@@ -2949,14 +3284,14 @@ element('hint').onclick = () => {
 element('help').onclick = () => {
   if (finished(current())) return;
   dialog('玩法说明',
-    (stage.depth>1?'<p>'+guide3+'</p><p class="gold">'+interaction+'</p>'+(stage.mirrors.length?'<p>'+mir3+'</p>':''):'')+
+    (stage.shell?'<p class="gold">'+cubeRule+'</p>'+(stage.twist?'<p class="gold">魔方 · '+stage.twist.name+'。'+twistRule+'</p>':'')+'<p>点击展开图上的面或红蓝按钮来定位。按「跟随」恢复自动视角。传送和互换保留在展开图中的相对方向。变色会使箭头转 180°。</p>':stage.depth>1?'<p>'+guide3+'</p><p class="gold">'+interaction+'</p>'+(stage.mirrors.length?'<p>'+mir3+'</p>':''):'')+
     (stage.anchored?'<p class="gold">时间锚 · '+anchorRule+'</p>':'')+
     (stage.spinning?'<p class="gold">旋转层 · '+spinRule+'</p>':'')+
     (stage.crystalCount>1 ? '<p>两个方块都被冻结时，按任一方向键可推进一回合。</p>' : '') +
     (stage.crystalCount && stage.frames.length ? '<p class="gold">活动块沿虚线往返，橙框预告落点。它能沿运动方向推动冰封方块。推不动会撞碎，未冻结的方块被撞也会死亡。按 Z 撤销或 R 重来。</p>' : stage.frames.length ? '<p class="gold">每走一步，橙色活动块沿虚线前进一格，到端点折返。同组的块一起移动，箭头指向下一步，橙框标出落点。</p><p>可以跟进刚空出的格子。停在落点或迎面穿过会被撞，按 Z 撤销或 R 重来。没走成的操作不计步。</p>' : '') +
     lessons.filter(([symbol])=>(symbol==='O'?stage.portals.size:stage.cells.includes(symbol))).map(([, ,help])=>'<p class="gold">'+help+'</p>').join('') +
     (stage.allOpen && stage.cells.includes('X') ? '<p>木箱压上圆钮也会触发开关。</p>' : '') +
-    '<p>用方向键、WASD 或在棋盘上滑动。<span class="red">红色方块</span>跟着指令走，<span class="blue">蓝色方块</span>往反方向走。</p>' +
+    (stage.shell?'<p>用方向键、WASD 或屏幕方向键移动。</p>':'<p>用方向键、WASD 或在棋盘上滑动。<span class="red">红色方块</span>跟着指令走，<span class="blue">蓝色方块</span>往反方向走。</p>') +
     '<p>撞墙的一方停下，另一方照常移动。双方不能重叠或迎面穿过。</p>' +
     (stage.allOpen ? '<p>踩上带数字的圆钮，同号门会切换一次。站着不动不会重复触发。两人先移动，再同时结算开关。</p>' +
       '<p class="red">关门时仍在门格上的方块会死亡，包括这一步刚进入门格的方块。按 Z 撤销或 R 重来。</p>' +
@@ -3004,6 +3339,7 @@ document.addEventListener('keydown', event => {
 for (const dir of Object.keys(labels)) element(dir).onclick = () => move(dir);
 // Browsers can suppress a tap's click immediately after a swipe.
 for (const button of document.querySelectorAll('main button')) {
+  if(button.closest('#shellPanel'))continue;
   const activate = button.onclick;
   let touchTime = -Infinity;
   button.onpointerup = event => {
@@ -3082,7 +3418,8 @@ const Tower=(()=>{
    document.body.classList.toggle('tower',stage.depth>1);
    document.body.classList.toggle('triple',stage.depth===3);
    element('loft').hidden=stage.depth===1;
-   if(stage.depth===1)return;
+   if(stage.shell)element('loft').hidden=true;
+   if(stage.shell||stage.depth===1)return;
    buttons=[];element('cams').replaceChildren();element('floors').replaceChildren();element('camActions').replaceChildren();
    button('cams','立方体',()=>{focus=-1;mode='3d'},()=>focus<0&&mode==='3d');
    button('cams','双视图',()=>{mode='dual';focus=-1},()=>mode==='dual'&&focus<0,'立方体与俯视图同步显示');
@@ -3100,7 +3437,7 @@ const Tower=(()=>{
  }
  const coord=p=>(floorAt(stage,p)+1)+'层 '+(layerY(stage,p)+1)+'行'+(p%stage.size+1)+'列';
  function renderView(now=performance.now()){
-   if(!stage||stage.depth===1)return;
+   if(!stage||stage.shell||stage.depth===1)return;
    const wide=element('loft').clientWidth>=800;
    if(!wide&&mode==='dual')mode='3d';
    element('loft').classList.toggle('compact',!wide);
@@ -3758,6 +4095,448 @@ const Tower=(()=>{
  new ResizeObserver(()=>renderView()).observe(cv);
  return {setup,update};
 })();
+const ShellView=(()=>{
+ const cv=element('shellCanvas'),ctx=cv.getContext('2d'),panel=element('shellPanel');
+ const add=(a,b,m=1)=>a.map((v,i)=>v+b[i]*m),mul=(a,m)=>a.map(v=>v*m);
+ const pos=(p)=>{const g=stage,f=Math.floor(p/g.area);return [f,p%g.size,Math.floor(p%g.area/g.size)]};
+ const axis=(f,x,y,z)=>{const [r,d,n]=cubeAxes[f];return add(add(mul(n,z),r,x),d,y)};
+ const faceInk=['#78edec','#ae9aff','#f29dbb','#87adff','#ffd282','#9ee9b9'];
+ const places=[[1,1],[2,1],[3,1],[0,1],[1,0],[1,2]];
+ let yaw=.64,pitch=.52,mode='both',drag,hit=[],motion=null,cam=null,raf=0,follow=true,hover='',layout=null;
+ let scene;
+ const oldNote=element('shellNote').innerHTML;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+ function look(f,h=-1){
+   const n=cubeAxes[f][2],b=h>=0?cubeAxes[h][2]:n;
+   let v=add(n,b),a=yaw,u=pitch;
+   if(!v.some(Boolean))v=n;
+   if(v[0]||v[2]){
+     a=Math.atan2(v[0],v[2]);if(!v[0]||!v[2])a+=.29;
+     u=v[1]?Math.sign(v[1])*.78:.34;
+   }else{u=Math.sign(v[1])*1.25;a=0}
+   cam={a:yaw,b:pitch,x:wrap(a-yaw),y:u-pitch,t:performance.now()};
+   if(reduced()){yaw+=cam.x;pitch=u;cam=null}
+   paint();
+ }
+ function setMode(next){
+   mode=next;panel.dataset.mode=mode;
+   for(let b of panel.querySelectorAll('[data-show]'))b.setAttribute('aria-pressed',String(b.dataset.show===mode));
+   paint();
+ }
+ function setFollow(x){
+   follow=x;element('shellFollow').setAttribute('aria-pressed',String(x));
+ }
+ function target(i){return pos(current()[i])[0]}
+ function setup(){
+   cancelAnimationFrame(raf);cam=motion=drag=null;hover='';
+   panel.hidden=!stage.shell;
+   document.body.classList.toggle('onShell',!!stage.shell);
+   if(!stage.shell)return;
+   yaw=.65;pitch=.5;mode='both';setFollow(true);
+   panel.dataset.mode=mode;
+   for(const b of panel.querySelectorAll('[data-show]'))b.setAttribute('aria-pressed',String(b.dataset.show===mode));
+ }
+ function update(prev,action){
+   const s=current();
+   for(let i=0;i<2;i++){
+     const b=element('shellP'+i),f=target(i),color=colorAt(s,i);
+     b.style.setProperty('--pc',colors[color]);b.textContent=(color?'蓝':'红')+(stage.dyes?'①②'[i]:'')+' · '+cubeNames[f]+'面 '+'↑→↓←'[cubeHeading(s,i)];
+     b.title='定位'+pieceLabel(s,i)+'，箭头按展开图标示';
+   }
+   const slice=stage.twist;
+   element('shellNote').innerHTML=slice?'<strong>金边 · '+slice.name+' '+s[ANGLE]*90+'°</strong>　踩旋钮转 90° · 箭头对应 ↑':oldNote;
+   motion=prev&&!reduced()?{s:prev,a:action,t:performance.now(),turn:slice&&prev[ANGLE]!==s[ANGLE]&&!reduced()}:null;
+   if(follow&&(!prev||[0,1].some(i=>target(i)!==pos(prev[i])[0]))){
+     const a=target(0),b=target(1);
+     if(cubeDot(cubeAxes[a][2],cubeAxes[b][2])===-1&&prev&&a===pos(prev[0])[0])look(b);
+     else if(!prev&&a===0&&b===0){yaw=.65;pitch=.5;cam=null}
+     else look(a,b);
+   }
+   cv.setAttribute('aria-label',[0,1].map(i=>element('shellP'+i).textContent).join('，')+'，面板箭头表示按上键的方向');
+   paint();
+ }
+ function poly(q,fill,line,w=1){
+   ctx.beginPath();for(const pt of q)ctx.lineTo(...pt);ctx.closePath();
+   if(fill){ctx.fillStyle=fill;ctx.fill()}if(line){ctx.lineWidth=w;ctx.strokeStyle=line;ctx.stroke()}
+ }
+ function label(x,y,txt,col,sz=12){
+   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+sz+'px "Microsoft YaHei",sans-serif';
+   ctx.fillStyle=col;ctx.fillText(txt,x,y);ctx.restore()
+ }
+ const quad=(pt,r,h=0)=>[pt(-r,-r,h),pt(r,-r,h),pt(r,r,h),pt(-r,r,h)];
+ function tile(q,p){
+   const [[x,y],[a,b],,[c,d]]=q;
+   ctx.save();ctx.transform((a-x)/32,(b-y)/32,(c-x)/32,(d-y)/32,x,y);
+   ctx.imageSmoothingEnabled=false;
+   ctx.drawImage(element('grid'),p%stage.size*32,Math.floor(p/stage.size)*32,32,32,0,0,32,32);
+   ctx.restore()
+ }
+ // All heights are in cell units along the current face's outward normal.
+ function platformHeight(p,map=scene){
+   const ch=map.cells[p];
+   return ch==='i'?.18:map.switches[p] ? .105 : map.gates[p] ? .044 : ch==='C' ? .12:
+     PORTS.includes(ch) ? .10:ch==='R'||ch==='B' ? .045:0;
+ }
+ function mechanism(at,p,s,U,depth,t){
+   const ch=scene.cells[p],bit=scene.gates[p]||scene.switches[p],busy=s[0]===p||s[1]===p;
+   const stroke=Math.max(.7,Math.min(1.7,U*.025)),edge='#101931';
+   const rect=(x,y,w,h)=>[[x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h]];
+   const square=r=>rect(0,0,r,r);
+   const ring=r=>Array.from({length:24},(_,i)=>[r*Math.cos(i*Math.PI/12),r*Math.sin(i*Math.PI/12)]);
+   const plane=(shape,z)=>shape.map(([a,b])=>at(a,b,z));
+   const area=([a,b,,d])=>(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);
+   function prism(shape,base,high,roof,side,line){
+     const lo=plane(shape,base),hi=plane(shape,high),walls=[];
+     for(let j=0;j<lo.length;j++){
+       const k=(j+1)%lo.length,wall=[lo[j],lo[k],hi[k],hi[j]];
+       if(area(wall)<=0)continue;
+       const fill=typeof side==='string'?side:side[j%side.length];
+       poly(wall,fill,shape.length>6?fill:line,shape.length>6 ? .55:stroke);
+       if(shape.length>6)poly(wall,'rgba(7,12,38,'+(.25+.19*Math.cos(j*Math.PI/12))+')');
+       walls.push(wall);
+     }
+     poly(hi,roof,line,stroke);
+     return {hi,walls};
+   }
+   function glow(color,fn){
+     ctx.save();ctx.shadowColor=color;ctx.shadowBlur=Math.min(11,U*.17);fn();ctx.restore()
+   }
+   function line(pts,color,size){
+     ctx.beginPath();for(const q of pts)ctx.lineTo(...q);ctx.strokeStyle=color;ctx.lineWidth=size;
+     ctx.lineCap='round';ctx.stroke();ctx.lineCap='butt'
+   }
+   function number(center,col,k){
+     const u=Math.max(1.45,U*k);
+     ctx.save();ctx.fillStyle=col;
+     digits[Math.log2(bit)].forEach((row,y)=>{for(let x=0;x<3;x++)if(row[x]==='1')
+       ctx.fillRect(center[0]+(x-1.5)*u,center[1]+(y-2.5)*u,u+.18,u+.18)});
+     ctx.restore()
+   }
+   const posts=[[-.35,-.35],[.35,-.35],[.35,.35],[-.35,.35]].sort((a,b)=>depth(...a)-depth(...b));
+   const on=!!(s[2]&bit),gold=circuitColors[Math.log2(bit)],green='#74ffd3';
+   if(scene.gates[p]){
+     const before=motion?!!(motion.s[2]&bit):on;
+     const rise=before===on?Number(!on):before?t:1-t;
+     const closed=rise>.01;
+     const height=.045+.481*rise;
+     const post=([a,b])=>prism(rect(a,b,.057,.057),0,.139+.454*rise,closed?'#fff5cd':green,'#303b5c',closed?gold:'#4eb899');
+     prism(square(.43),0,.044,closed?'#1e263d':'#17443e','#18223d',closed?gold:green);
+     if(closed){
+       posts.slice(0,2).forEach(post);
+       const {hi,walls}=prism(square(.352),.045,height,'#151f37',['#273753','#1b2944'],gold);
+       for(const wall of walls){
+         const [a,b,,d]=wall,pt=(x,y)=>[a[0]+x*(b[0]-a[0])+y*(d[0]-a[0]),a[1]+x*(b[1]-a[1])+y*(d[1]-a[1])];
+         for(let j=0;j<4;j++){
+           const v=.05+j*.24;
+           poly([pt(.04,v),pt(.96,v),pt(.96,v+.15),pt(.04,v+.15)],gold+'d0');
+         }
+       }
+       for(let j=-2;j<=2;j++)poly(plane(rect(0,j*.132,.33,.046),height+.004),gold);
+       const front=[hi,...walls].sort((a,b)=>area(b)-area(a))[0];
+       posts.slice(2).forEach(post);
+       // The numbered lock stays legible even when a gate is nearly edge-on.
+       const x=front.reduce((sum,pt)=>sum+pt[0],0)/4,y=front.reduce((sum,pt)=>sum+pt[1],0)/4;
+       const unit=Math.max(17,U);
+       ctx.save();ctx.translate(x,y);ctx.scale(unit,unit);
+       ctx.beginPath();ctx.arc(0,-.096,.095,Math.PI,2*Math.PI);ctx.lineWidth=.049;ctx.strokeStyle=edge;ctx.stroke();
+       ctx.fillStyle=edge;ctx.fillRect(-.16,-.105,.32,.31);
+       ctx.restore();
+       number([x,y+.05*unit],gold,.046);
+     }else{
+       posts.forEach(post);
+       if(!busy){
+         const [x,y]=at(0,0,.086);
+         const mark=[[x-.18*U,y],[x-.07*U,y+.115*U],[x+.18*U,y-.15*U]];
+         line(mark,edge,U*.13);glow(green,()=>line(mark,green,U*.075));
+         number(at(-.24,-.20,.065),gold,.032)
+       }
+     }
+   }else if(bit){
+     const wasBusy=motion?(motion.s[0]===p||motion.s[1]===p):busy;
+     const h=.247-.142*((wasBusy?1-t:0)+(busy?t:0));
+     prism(ring(.417),0,.07,'#151e38','#394264',gold);
+     prism(ring(.341),.07,h-.029,gold,gold,edge);
+     glow(gold,()=>prism(ring(.326),h-.029,h,on?gold:'#192137',gold,on?green:gold));
+     if(!busy){
+       const center=at(0,0,h+.012);
+       ctx.save();ctx.translate(...center);ctx.fillStyle=on?gold:'#192137';
+       ctx.fillRect(-U*.128,-U*.162,U*.256,U*.324);ctx.restore();
+       number(center,on?edge:gold,.056);
+     }
+     else poly(quad(at,.458,.02),null,on?green:gold,stroke*1.5)
+   }else if(ch==='C'){
+     prism(square(.414),0,.068,'#172036','#242d4d','#a6b3ef');
+     const z=busy ? .12:.195;
+     for(const sign of [1,-1]){
+       const a=sign===1?0:1;
+       const tri=[[-.378,-.378],[.33,-.378],[-.378,.33]].map(q=>q.map(v=>sign*v));
+       prism(tri,.07,z,a?'#19639c':'#a3345a',a?'#1d5385':'#882442',colors[a]);
+       poly(plane(tri.map(([x,y])=>[x*.77-sign*.045,y*.77-sign*.045]),z+.002),colors[a]+'a0')
+     }
+     if(!busy){
+       const arrow=[[-.235,.235],[-.22,.022],[-.15,.091],[.091,-.15],[.022,-.22],[.235,-.235],[.22,-.022],[.15,-.091],[-.091,.15],[-.022,.22]];
+       prism(arrow,.197,.235,'#fffadc','#8295be','#ffeac5')
+     }
+   }else if(PORTS.includes(ch)){
+     const col=portTints[PORTS.indexOf(ch)];
+     prism(ring(.406),0,.10,'#160f35',col,col);
+     poly(plane(ring(.33),.105),'#20173c',col,stroke*1.45);
+     if(!busy){
+       const rim=plane(ring(.33),.35),low=plane(ring(.33),.11);
+       for(let i=0;i<24;i+=6)line([low[i],rim[i]],col+'bc',stroke);
+       glow(col,()=>poly(rim,col+'22',col,stroke*1.5));
+       const spiral=Array.from({length:42},(_,j)=>at(.0067*j*Math.cos(j*.26),.0067*j*Math.sin(j*.26),.32-j*.004));
+       line(spiral,col,stroke*1.5);line(spiral.slice(0,8),'#fff',stroke);
+       for(const i of [3,15]){
+         const [x,y]=rim[i],v=.053*U;
+         line([[x-v,y],[x+v,y]],'#fff',stroke);line([[x,y-v],[x,y+v]],'#fff',stroke)
+       }
+     }
+   }else if(ch==='i'){
+     prism(ring(.406),0,.078,'#ffd56e','#b66817','#fff2af');
+     prism(ring(.336),.078,.18,'#522d1c','#d5842a','#ffe597');
+     glow('#ffb323',()=>{
+       const arc=Array.from({length:26},(_,j)=>at(.206*Math.cos(.43+j*.197),.206*Math.sin(.43+j*.197),.19));
+       line(arc,'#fff2a3',Math.max(1.65,U*.066));
+       poly(plane([[.221,-.026],[.232,-.235],[.035,-.09]],.195),'#fff2a3');
+     });
+   }else if(ch==='*'){
+     const mid=plane([[0,-.30],[.30,0],[0,.30],[-.30,0]],.39),top=at(0,0,.73),base=at(0,0,.072);
+     prism(ring(.315),0,.067,'#421f4f','#702f58','#fd93c5');
+     glow('#ff73bf',()=>{
+       for(let j=0;j<4;j++){
+         const a=mid[j],b=mid[(j+1)%4];
+         for(const [q,col] of [[[a,b,top],j%2?'#ff76c1':'#ffbfeb'],[[b,a,base],j%2?'#bc338d':'#f15e9a']]){
+           if(area([q[0],q[1],null,q[2]])>0)poly(q,col,'#ffe0f6',stroke)
+         }
+       }
+     })
+   }else if(ch==='R'||ch==='B'){
+     const col=colors[ch==='R'?1:0];
+     prism(square(.405),0,.045,col+'25','#19223e',col+'88');
+     for(const [a,b] of posts){
+       prism(rect(a*.81,b,.096,.026),.045,.09,col,col,col);
+       prism(rect(a,b*.81,.026,.096),.045,.09,col,col,col)
+     }
+     if(!busy)glow(col,()=>prism([[0,-.145],[.145,0],[0,.145],[-.145,0]],.046,.105,col,col,col))
+   }
+ }
+ function pawn(pt,i){
+   const s=current(),color=colorAt(s,i),ink=colors[color];
+   const dark=color?'#168ac1':'#c92f55',light=color?'#b4faff':'#ffc8ca';
+   const area=([p,q,,r])=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+   function block(at,r,low,high){
+     const top=quad(at,r,high),base=quad(at,r,low);
+     let front=top;
+     for(let j=0;j<4;j++){
+       const k=(j+1)%4,side=[base[j],base[k],top[k],top[j]];
+       if(area(side)<=0)continue;
+       poly(side,dark,ink,.85);
+       if(area(side)>area(front))front=side;
+     }
+     poly(top,ink,light,.95);
+     if(front!==top)poly(top,light+'90');
+     poly(front,ink,light,.9);
+     return front;
+   }
+   const mid=pt(0,0),alongX=Math.abs(pt(1,0)[0]-mid[0])>=Math.abs(pt(0,1)[0]-mid[0]);
+   for(const foot of [-.18,.18])block((x,y,h)=>pt(x+(alongX?foot:0),y+(alongX?0:foot),h),.082,0,.155);
+   ctx.save();ctx.shadowColor=ink;ctx.shadowBlur=8;
+   const face=block(pt,.297,.106,.643);
+   ctx.restore();
+   // Keep the eyes upright on the most visible face as the camera orbits.
+   let j=0;
+   for(let k=1;k<4;k++)if(face[(k+1)%4][0]-face[k][0]>face[(j+1)%4][0]-face[j][0])j=k;
+   const origin=face[j],right=face[(j+1)%4],down=face[(j+3)%4];
+   ctx.save();
+   ctx.transform((right[0]-origin[0])/20,(right[1]-origin[1])/20,(down[0]-origin[0])/20,(down[1]-origin[1])/20,...origin);
+   for(const x of [5,12]){
+     ctx.fillStyle='#111531';ctx.fillRect(x,7,3,6);
+     ctx.fillStyle='#fff';ctx.fillRect(x,7,1.2,1.5);
+     ctx.fillStyle=light;ctx.fillRect(x-1,14,3.5,1);
+   }
+   ctx.restore();
+   if(crushedPiece(stage,s)===i)label(...pt(0,0,.65),'×','#12142b',21)
+ }
+ function outline(at,p,width){
+   if(!stage.twist?.on[p])return;
+   const corners=quad(at,.47,.018);
+   poly(corners,'#ffb82a17');
+   ctx.beginPath();
+   for(let d=0;d<4;d++){
+     const q=stage.edges[p][d].to;
+     if(stage.twist.on[q]&&Math.floor(p/stage.area)===Math.floor(q/stage.area))continue;
+     ctx.moveTo(...corners[d]);ctx.lineTo(...corners[(d+1)%4]);
+   }
+   ctx.strokeStyle='#ffce62';ctx.lineWidth=width;ctx.stroke();
+ }
+ function net(x,y,w,h,next){
+   const n=stage.size,s=current(),gap=Math.max(4,Math.min(8,w*.015)),side=Math.floor(Math.min((w-gap*3-12)/4,(h-gap*2-8)/3)),u=side/n;
+   const ox=x+(w-side*4-gap*3)/2,oy=y+(h-side*3-gap*2)/2;
+   for(let f=0;f<6;f++){
+     const [col,row]=places[f],a=ox+col*(side+gap),b=oy+row*(side+gap),accent=faceInk[f];
+     hit.push([a,b,side,f]);
+     ctx.fillStyle='#090f24';ctx.fillRect(a,b,side,side);
+     for(let j=0;j<n*n;j++){
+       const p=f*n*n+j,cx=a+(j%n+.5)*u,cy=b+(Math.floor(j/n)+.5)*u;
+       const at=(x,y)=>[cx+u*x,cy+u*y];
+       tile(quad(at,.5),p);outline(at,p,Math.max(1,u*.062));
+       for(let i=0;i<2;i++){
+         if(s[i]===p){
+           const side=u*.88;
+           ctx.save();ctx.imageSmoothingEnabled=false;
+           ctx.drawImage(pieces[i].firstElementChild,cx-side/2,cy-side/2,side,side);
+           ctx.restore();
+           if(crushedPiece(stage,s)===i)label(cx,cy,'×','#12142b',Math.max(12,u*.6));
+         }
+         if(next&&next[i]===p&&s[i]!==p)poly(quad(at,.434),colors[colorAt(s,i)]+'45',colors[colorAt(s,i)],2);
+       }
+     }
+     ctx.strokeStyle=accent;ctx.lineWidth=1.35;ctx.strokeRect(a-.5,b-.5,side+1,side+1);
+     const labelX=f===4||f===5?a-20:a+side/2,labelY=f===4||f===5?b+side/2:b+(f===0?side+gap*.5:-12);
+     if(f!==0)label(labelX,labelY,cubeNames[f],accent,Math.min(13,side*.17));
+   }
+   // The center face has no exposed edge. Point to its bottom-left corner.
+   const a=ox+side+gap,b=oy+2*side+gap;
+   label(a-22,b+14,'前 ↗',faceInk[0],Math.min(12,side*.16));
+   if(side>72){
+     label(ox+3.05*side,oy+.31*side,'↑ 键方向','#b2c8ee',12);
+     for(let i=0;i<2;i++)label(ox+3.05*side,oy+side*(.54+i*.23),element('shellP'+i).textContent,colors[colorAt(s,i)],Math.min(14,side*.16));
+   }
+ }
+ function solid(x,y,w,h,t,next){
+   const n=stage.size,N=n/2,U=Math.min(w,h)/((n+.64)*1.70);
+   const a=Math.sin(yaw),b=Math.cos(yaw),c=Math.sin(pitch),d=Math.cos(pitch);
+   const eye=[a*d,c,b*d],right=[b,0,-a],down=[a*c,-d,b*c];
+   const project=p=>[x+w/2+U*cubeDot(right,p),y+h/2+U*cubeDot(down,p)];
+   const point=(f,u,v,h=0)=>project(axis(f,u-N,v-N,N+h));
+   const slice=stage.twist,rolling=motion?.turn,walk=rolling?Math.min(1,t/.32):t;
+   const angle=rolling?Math.PI/2*Math.min(1,(1-t)/.68):0;
+   function turn(v){
+     const a=slice.axis,[r,u,b]=a,[i,j,k]=v,c=Math.cos(angle);
+     return add(add(mul(v,c),a,(1-c)*cubeDot(v,a)),[u*k-b*j,b*i-r*k,r*j-u*i],Math.sin(angle));
+   }
+   const faces=cubeAxes.map((frame,f)=>[f,cubeDot(eye,frame[2])]).filter(o=>rolling||o[1]>.0001).sort((p,q)=>p[1]-q[1]);
+   const decorations=[],s=current();
+   for(const [f,sun] of faces){
+     const at=(u,v)=>point(f,u+N,v+N),rim=quad(at,N);
+     if(sun>.0001)poly(rim,'#090f24');
+   }
+   for(const [f,sun] of faces){
+     const rim=quad((u,v)=>point(f,u+N,v+N),N);
+     for(let j=0;j<n*n;j++){
+       const p=f*n*n+j,X=j%n+.5,Y=Math.floor(j/n)+.5,rot=rolling&&slice.on[p];
+       if((rot?cubeDot(eye,turn(cubeAxes[f][2])):sun)<=.0001)continue;
+       const world=(dx=0,dy=0,h=0)=>{const v=axis(f,X+dx-N,Y+dy-N,N+h);return rot?turn(v):v};
+       const pt=(...v)=>project(world(...v)),q=quad(pt,.5);
+       if(scene.cells[p]==='-'){poly(q,'#080f20','#283044');outline(pt,p,1.6);continue}
+       const ch=scene.cells[p],activeItem=ch==='*'&&!(s[3]&scene.pickups.get(p));
+       const raised=activeItem||scene.gates[p]||scene.switches[p]||PORTS.includes(ch)||'CRBi'.includes(ch);
+       const depth=(...v)=>cubeDot(world(...v),eye);
+       if(raised){
+         poly(q,'#11162d');poly(quad(pt,.458),'#222d4b');
+         const lift=scene.gates[p]&&!(s[2]&scene.gates[p]) ? .24 : .025;
+         decorations.push([depth(0,0,lift),()=>mechanism(pt,p,s,U,depth,t)]);
+       }else tile(q,p);
+       outline(pt,p,Math.max(1.3,U*.038));
+       if(scene.cells[p]==='#'){
+         const roof=quad(pt,.45,.084),base=quad(pt,.45);
+         decorations.push([depth(),()=>{
+           for(let i=0;i<4;i++){const k=(i+1)%4;poly([base[i],base[k],roof[k],roof[i]],i%2?'#394471':'#42527c')}
+           poly(roof,'#778cbd',slice?.on[p]?'#ffd26b':'#acbfe5',1);
+           poly(quad(pt,.365,.086),'#8196c2','#99add6',.65)
+         }])
+       }
+       if(next)for(let i=0;i<2;i++)if(next[i]===p&&s[i]!==p){
+         const col=colors[colorAt(s,i)];
+         decorations.push([depth()+.045,()=>poly(quad(pt,.45,platformHeight(p)),col+'42',col,2.5)])
+       }
+     }
+     if(rolling)continue;
+     poly(rim,'rgba(7,10,39,'+(.31*(1-sun))+')',faceInk[f],1.6);
+     if(sun>.21){
+       const tag=point(f,n/2,.045);
+       decorations.push([100,()=>{ctx.fillStyle='#0b1533ef';ctx.beginPath();ctx.roundRect(tag[0]-12,tag[1]-8,24,16,4);ctx.fill();label(...tag,cubeNames[f],faceInk[f],11)}])
+     }
+   }
+   for(let i=0;i<2;i++){
+     const pre=rolling&&walk<1,p=pre?slice.from[s[i]]:s[i];
+     const [f,X,Y]=pos(p),dir=(cubeHeading(s,i)-(pre?slice.delta[p]:0)+4)%4,t=walk;
+     let center=axis(f,X+.5-N,Y+.5-N,N),normal=cubeAxes[f][2],up=cubeDir(f,dir),side=cubeDir(f,(dir+1)%4),scale=1;
+     if(rolling&&!pre&&slice.on[p]){
+       center=turn(center);normal=turn(normal);up=turn(up);side=turn(side);
+     }
+     if(motion&&t<1&&motion.s[i]!==p){
+       const old=motion.s,[g,u,v]=pos(old[i]),start=axis(g,u+.5-N,v+.5-N,N);
+       const mix=(a,b,k)=>add(mul(a,1-k),b,k);
+       if(motion.a==='swap'||scene.portals.has(s[i])){
+         scale=Math.abs(1-2*t);
+         if(t<.5){center=start;normal=cubeAxes[g][2];up=cubeDir(g,cubeHeading(old,i));side=cubeDir(g,(cubeHeading(old,i)+1)%4)}
+       }else if(g===f)center=mix(start,center,t);
+       else{
+         const oldN=cubeAxes[g][2],edge=add(start,normal,.5),angle=Math.PI/2*Math.max(0,Math.min(1,(t-.25)*2));
+         center=t<.25?mix(start,edge,t*4):t>.75?mix(edge,center,(t-.75)*4):edge;
+         const rotate=v=>{
+           const a=cubeDot(v,oldN),b=cubeDot(v,normal);
+           return add(add(v,oldN,a*(Math.cos(angle)-1)-b*Math.sin(angle)),normal,b*(Math.cos(angle)-1)+a*Math.sin(angle))
+         };
+         up=rotate(cubeDir(g,cubeHeading(old,i)));side=rotate(cubeDir(g,(cubeHeading(old,i)+1)%4));normal=rotate(oldN);
+       }
+     }
+     if(cubeDot(normal,eye)<.005)continue;
+     const lift=platformHeight(s[i]),from=motion?platformHeight(motion.s[i],layoutFor(stage,motion.s)):lift;
+     const offset=from+(lift-from)*t;
+     const pt=(a,b,h=0)=>project(add(add(add(center,side,a*scale),up,-b*scale),normal,h*scale+offset));
+     decorations.push([cubeDot(center,eye)+.25+offset,()=>pawn(pt,i)])
+   }
+   decorations.sort((a,b)=>a[0]-b[0]);for(const [,draw] of decorations)draw();
+ }
+ function paint(){
+   cancelAnimationFrame(raf);
+   if(!stage?.shell||panel.hidden)return;
+   scene=layoutFor(stage,current());
+   const now=performance.now(),W=cv.clientWidth,H=cv.clientHeight,D=Math.min(2,window.devicePixelRatio||1);
+   if(!W||!H)return;
+   if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+   ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';hit=[];
+   const ease=t=>t*t*(3-2*t);
+   if(cam){const k=ease(Math.min(1,(now-cam.t)/320));yaw=cam.a+cam.x*k;pitch=cam.b+cam.y*k;if(k>=1)cam=null}
+   const t=motion?ease(Math.min(1,(now-motion.t)/(motion.turn?470:250))):1;if(t===1)motion=null;
+   const next=hover?cubeMove(stage,current(),hover):null;
+   const wide=W>=680,both=mode==='both',a=both&&wide?W*.485:W,b=both&&!wide?H*.47:H;
+   if(mode!=='net')solid(0,0,a,b,t,next);
+   if(both){ctx.fillStyle='#8194ce48';if(wide)ctx.fillRect(a,H*.07,1,H*.86);else ctx.fillRect(W*.07,b,W*.86,1)}
+   if(mode!=='solid')net(both&&wide?a:0,both&&!wide?b:0,both&&wide?W-a:W,both&&!wide?H-b:H,next);
+   if(motion||cam)raf=requestAnimationFrame(paint)
+ }
+ for(const b of panel.querySelectorAll('[data-show]'))b.onclick=()=>setMode(b.dataset.show);
+ for(let i=0;i<2;i++)element('shellP'+i).onclick=()=>{setFollow(false);if(mode==='net')setMode('both');look(target(i))};
+ element('shellFollow').onclick=()=>{setFollow(!follow);if(follow){if(mode==='net')setMode('both');look(target(0),target(1))}};
+ cv.onpointerdown=e=>{if(!e.isPrimary)return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch,id:e.pointerId}};
+ cv.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId||mode==='net')return;
+   const x=e.clientX-drag.x,y=e.clientY-drag.y;
+   if(Math.abs(x)+Math.abs(y)<5)return;
+   drag.moved=true;cam=null;setFollow(false);yaw=drag.a-x*.012;pitch=Math.max(-1.53,Math.min(1.53,drag.b+y*.011));paint()
+ };
+ cv.onpointercancel=()=>drag=null;
+ cv.onpointerup=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+   const which=hit.find(([a,b,s])=>x>=a&&x<a+s&&y>=b&&y<b+s);
+   if(!drag.moved&&which){setFollow(false);if(mode==='net')setMode('both');look(which[3])}
+   drag=null;
+ };
+ for(const k of cubeKeys){
+   const b=element(k);
+   b.addEventListener('pointerenter',e=>{if(stage.shell&&e.pointerType==='mouse'){hover=k;paint()}});
+   b.addEventListener('pointerleave',()=>{if(hover){hover='';paint()}})
+ }
+ new ResizeObserver(paint).observe(cv);
+ return {setup,update}
+})();
+
 const Studio=(()=>{
 const $=element, panel=$('studio'), canvas=$('wCanvas'), pen=canvas.getContext('2d');
 const alphabet='.-#RB~O*XCF1234abcdPQSTUVWJHAijk',actions=['up','down','left','right','swap'];
@@ -3784,15 +4563,22 @@ const symbols=[
 ];
 const check=(b,s)=>{if(!b)throw new Error(s)};
 const adjacent=(a,b,w)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
-let layer=0,turnTarget=0;
+let layer=0,turnTarget=0,showTurn=false;
+$('wSlice').onchange=()=>{showTurn=false;commit({...draft,twist:+$('wSlice').value})};
+$('wTurn').onclick=()=>{showTurn=!showTurn;renderEditor()};
 const depthOf=d=>d.depth??1;
 const zOf=(d,i)=>Math.floor(i/(d.w*d.h));
 function basic(d) {
-  check(d&&[1,2,3].includes(depthOf(d)),'允许 1 至 3 层');
+  check(d&&[1,2,3,6].includes(depthOf(d)),'请选择楼层或立方体');
   check(d && [d.w,d.h].every(n=>Number.isInteger(n)&&n>=2&&n<=16),'宽和高须为 2 到 16 格');
   check(typeof d.name==='string'&&d.name.length<=16&&!/[\u0000-\u001f<>]/.test(d.name),'关卡名最多 16 个字符，不含尖括号');
   check(Array.isArray(d.c)&&d.c.length===d.w*d.h*depthOf(d)&&d.c.every(c=>typeof c==='string'&&c.length===1&&alphabet.includes(c)),'地图格子有误');
   check(Array.isArray(d.rails)&&d.rails.length<=8,'最多 8 组活动块');
+  if(depthOf(d)===6){
+    check(Number.isInteger(d.twist??0)&&(d.twist??0)>=0&&(d.twist??0)<3*d.w,'切片编号超出魔方范围');
+    check(d.w===d.h,'立方体每个面须为正方形');
+    check(!d.rails.length&&d.c.every(v=>cubeTools.includes(v)),'立方体暂不支持该机关');
+  }
 }
 function footprint(d,r) {
   const {w,h,c}=d;
@@ -3848,6 +4634,10 @@ function gridOf(d) {
   const at=i=>zOf(d,i)*n*n+(Math.floor(i/d.w)%d.h+dy)*n+i%d.w+dx;
   d.c.forEach((c,i)=>cells[at(i)]=c);
   const rails=d.rails.map(r=>({path:r.path.map(at),shape:r.body.map(i=>at(i)-at(r.body[0]))}));
+  if(depthOf(d)===6){
+    const faces=Array.from({length:6},(_,i)=>cells.slice(i*n*n,(i+1)*n*n).join('').match(new RegExp('.{'+n+'}','g')));
+    return {g:cubeLevel(d.name,0,faces,d.twist??0),dx,dy,at};
+  }
   const g=level(d.name,0,cells.join('').match(new RegExp('.{'+n+'}','g')),rails,depthOf(d));
   return {g,dx,dy,at};
 }
@@ -3871,6 +4661,7 @@ function encode(d,proof) {
   replay(d,proof);
   const name=new TextEncoder().encode(d.name),buf=[d.w,d.h,name.length,...name];
   const multi=depthOf(d)>1;if(multi)buf.push(d.depth);
+  const twist=depthOf(d)===6&&d.c.includes('i');if(twist)buf.push(d.twist??0);
   for(let i=0;i<d.c.length;){
     let j=i+1;while(j<d.c.length&&d.c[j]===d.c[i]&&j<i+8)j++;
     buf.push((j-i-1)*32+alphabet.indexOf(d.c[i]));i=j;
@@ -3885,11 +4676,11 @@ function encode(d,proof) {
   }
   const hash=digest(buf);
   for(let j=0;j<4;j++)buf.push((hash>>>(8*j))&255);
-  return (multi?'FX3-':'FX1-')+btoa(String.fromCharCode(...buf)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  return (twist?'FX7-':depthOf(d)===6?'FX6-':multi?'FX3-':'FX1-')+btoa(String.fromCharCode(...buf)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
 function decode(raw){
  const code=raw.replace(/\s+/g,'');
- check(/^FX[13]-[a-zA-Z0-9_-]{12,18000}$/.test(code),'请粘贴完整的 FX1- 或 FX3- 分享码');
+ check(/^FX[1367]-[a-zA-Z0-9_-]{12,18000}$/.test(code),'请粘贴完整的 FX1-、FX3-、FX6- 或 FX7- 分享码');
  let bytes;
  try{bytes=Uint8Array.from(atob(code.slice(4).replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))}catch{throw Error('分享码不完整')}
  const end=bytes.length-4;
@@ -3899,7 +4690,8 @@ function decode(raw){
  const w=take(),h=take(),size=take();
  check(w>=2&&h>=2&&w<=16&&h<=16&&size<=64,'尺寸或名称有误');
  const name=new TextDecoder('utf-8',{fatal:true}).decode(bytes.slice(p,p+size));p+=size;
- const multi=code.startsWith("FX3-"),depth=multi?take():1;check(!multi||[2,3].includes(depth),"层数有误");
+ const multi=!code.startsWith("FX1-"),depth=multi?take():1;const rubik=code.startsWith("FX7-");check((rubik||code.startsWith("FX6-"))?depth===6:!multi||[2,3].includes(depth),"地图类型有误");
+ const twist=rubik?take():0;
  const c=[],rails=[];
  while(c.length<w*h*depth){
    const v=take();for(let j=0;j<=(v>>5);j++)c.push(alphabet[v&31]);
@@ -3913,7 +4705,7 @@ function decode(raw){
    let v=take();check(v<125,'通关记录有误');
    for(const factor of [25,5,1])if(proof.length<n)proof.push(actions[Math.floor(v/factor)%5]);
  }
- const d={name,w,h,c,rails};if(multi)d.depth=depth;
+ const d={name,w,h,c,rails};if(multi)d.depth=depth;if(rubik)d.twist=twist;
  replay(d,proof);
  check(encode(d,proof)===code,'分享码格式不正确');
  return {d,proof};
@@ -3952,6 +4744,7 @@ function invalidate(){
  $('wOutput').value='';$('wOutput').hidden=$('wCopy').hidden=true;
 }
 function commit(d,previous=draft){
+ showTurn=false;
  if(JSON.stringify(d)===JSON.stringify(previous)){renderEditor();return}
  editUndo.push(previous);if(editUndo.length>100)editUndo.shift();editRedo=[];
  draft=d;invalidate();save();renderEditor();
@@ -3982,7 +4775,13 @@ function info(){
 }
 const surface=document.createElement('canvas');
 function paintBoard(d,target,preview=false){
+ let slice;
+ if(preview&&depthOf(d)===6&&(brush==='i'||d.c.includes('i'))){
+   slice=cubeSlice({size:d.w,area:d.w*d.h},d.twist??0);
+   if(showTurn)d={...d,c:slice.from.map(p=>d.c[p])};
+ }
  const {g,dx,dy,at}=gridOf(d);g.custom=true;
+ if(d.twistIcon)g.shell=true;
  // Keep pickups visible under initial reflections while editing.
  const previewState=g.start.slice();previewState[3]=0;
  drawBoard(g,previewState,surface);
@@ -4010,6 +4809,13 @@ function paintBoard(d,target,preview=false){
    for(let j=0;j<8;j++){ctx.fillRect(x+j*4,y,2,1);ctx.fillRect(x,y+j*4,1,2)}
    ctx.fillRect(x+15,y+15,2,2);
  });
+ if(slice){
+   ctx.strokeStyle='#ffce62';ctx.lineWidth=2;
+   for(let i=0;i<g.area;i++)if(slice.on[z*g.area+i]){
+     const x=i%d.w*32,y=Math.floor(i/d.w)*32;
+     ctx.fillStyle='#ffb82a1f';ctx.fillRect(x,y,32,32);ctx.strokeRect(x+1,y+1,30,30)
+   }
+ }
  if(preview&&building){
    const xy=i=>[i%d.w*32+16,(Math.floor(i/d.w)%d.h)*32+16];
    ctx.lineWidth=3;ctx.strokeStyle='#ffb15b';ctx.beginPath();
@@ -4026,7 +4832,22 @@ for(const [i,c] of [redArt,blueArt].entries()){
  c.width=c.height=20;c.getContext('2d').drawImage(pieces[i].firstElementChild,0,0);
 }
 $('wDepth').onchange=()=>{
- const depth=+$('wDepth').value,d=copy(draft),end=depth*d.w*d.h;
+ const depth=+$('wDepth').value,d=copy(draft);
+ if(depth===6){
+   const n=Math.max(d.w,d.h),cells=Array(6*n*n).fill('.');
+   if(!d.name&&!d.c.some(ch=>ch!=='.')){layer=0;commit({name:'',w:3,h:3,depth:6,c:Array(54).fill('.'),rails:[]});return}
+   if(d.rails.length||d.c.includes('i')||d.c.some(ch=>!cubeTools.includes(ch))){
+     $('wDepth').value=depthOf(draft);
+     note('这张图含有折面不支持的机关。可先清空画布，或撤销后继续编辑。');return
+   }
+   d.c.forEach((ch,i)=>{cells[zOf(d,i)*n*n+Math.floor(i%(d.w*d.h)/d.w)*n+i%d.w]=ch});
+   layer=0;commit({...d,depth,w:n,h:n,c:cells});return;
+ }
+ if(depthOf(d)===6&&d.c.includes('i')){
+    $('wDepth').value=6;note('请先擦除魔方旋钮，再切换到楼层地图。');return
+ }
+ delete d.twist;
+ const end=depth*d.w*d.h;
  d.c=d.c.slice(0,end);while(d.c.length<end)d.c.push('.');
  d.rails=d.rails.filter(r=>r.body[0]<end);
  if(depth===1)delete d.depth;else d.depth=depth;
@@ -4035,23 +4856,47 @@ $('wDepth').onchange=()=>{
 function renderEditor(){
  layer=Math.min(layer,depthOf(draft)-1);
  $('wDepth').value=depthOf(draft);$('wDepth').disabled=!!building;
+ const folded=depthOf(draft)===6;
+ if(folded&&!cubeTools.includes(brush))brush='.';
+ for(const b of $('wPaint').children)b.hidden=folded&&!cubeTools.includes(b.dataset.tool);
+ const edges=$('wFaceEdges');edges.hidden=!folded;
+ if(folded)edges.textContent=['↑','→','↓','←'].map((arrow,j)=>{
+   const n=draft.w,p=layer*n*n+[0,n-1,n*n-1,0][j];
+   const {to}=cubeEdge(n,p,j);
+   return arrow+' '+cubeNames[Math.floor(to/(n*n))]+'面'
+ }).join('　');
  $('wLayers').replaceChildren();
  for(let i=0;i<depthOf(draft);i++){
    const b=document.createElement('button');
-   b.textContent='第 '+(i+1)+' 层';b.classList.toggle('sel',i===layer);
+   b.textContent=folded?cubeNames[i]:'第 '+(i+1)+' 层';b.classList.toggle('sel',i===layer);
    b.disabled=!!building;b.dataset.layer=i;b.onclick=()=>{layer=i;renderEditor()};
    $('wLayers').append(b);
  }
  $('wName').value=draft.name;
  $('wWidth').value=draft.w;$('wHeight').value=draft.h;
  for(const k of ['wWidth','wHeight','wClear','wDemo'])$(k).disabled=!!building;
+ $('wHeight').disabled=!!building||folded;
+ $('wDemo').title=folded?(brush==='i'?'载入「轻拨一格」':'载入「初越棱边」'):'载入「三色回廊」';
+ const rotary=$('wPaint').querySelector('[data-tool="i"]');
+ rotary.lastChild.textContent=rotary.title=folded?'魔方':'旋转层';
+ const visible=folded&&(brush==='i'||draft.c.includes('i'));
+ $('wTwist').hidden=!visible;
+ if(!visible)showTurn=false;
+ if(visible){
+   $('wSlice').replaceChildren();
+   for(let i=0;i<3*draft.w;i++)$('wSlice').add(new Option(twistName(draft.w,i),i));
+   $('wSlice').value=draft.twist??0;
+   $('wTurn').textContent=showTurn?'返回编辑':'预览 ↻';
+   $('wTurn').setAttribute('aria-pressed',String(showTurn));
+ }
+ canvas.classList.toggle('turning',showTurn);
  paintBoard(draft,canvas,true);
  canvas.style.width='min(100%, calc(var(--canvas-h) * '+(draft.w/draft.h)+'))';
  canvas.style.height='auto';
  $('wRun').hidden=!building;
  $('wNext').textContent=railMode?'完成轨道':'画轨道';
- const rotating=brush==='i';
- turnTarget=Math.min(turnTarget,depthOf(draft)-1);
+ const rotating=!folded&&brush==='i';
+ turnTarget=folded?0:Math.min(turnTarget,depthOf(draft)-1);
  $('wGroup').hidden=!(rotating||brush==='1'||brush==='a');
  $('wGroup').firstElementChild.textContent=rotating?'转动楼层':'门组';
  for(const el of $('wPaint').children)el.classList.toggle('sel',el.dataset.tool===brush);
@@ -4062,10 +4907,10 @@ function renderEditor(){
   el.classList.toggle('sel',j===(rotating?turnTarget:group));
  }
  const o=nextPortal(draft);
- const paintIcon=(tool,key)=>paintBoard({name:'',w:1,h:1,c:[key],rails:[]},$('wPaint').querySelector('[data-tool="'+tool+'"] canvas'));
+ const paintIcon=(tool,key)=>paintBoard({name:'',w:1,h:1,c:[key],rails:[],twistIcon:folded&&tool==='i'},$('wPaint').querySelector('[data-tool="'+tool+'"] canvas'));
  paintIcon('i',SPINS[turnTarget]);paintIcon('O',o||'O');paintIcon('a','abcd'[group]);paintIcon('1',String(1+group));
  note(building ? (railMode?'从亮点继续点选轨道，可转弯。完成后活动块沿原路往返。':'点击相邻地面扩展活动块，单格可直接按「画轨道」。')
- : symbols.find(x=>x[0]===brush)[2]+(brush==='O'?(o?' 下一端为'+portalNames[PORTS.indexOf(o)]+'。':' 已用满八组。'):''));
+ : showTurn?'预览中 · 可切换六个面查看转动后的布局，点「返回编辑」继续绘制。':folded&&brush==='i'?'全图共用一个切片。走上任一旋钮，金边区域连同方块和目标一起转 90°。': (folded&&brush==='.'?'选择六个面分别绘制。调宽度会同步改变各面的边长。':symbols.find(x=>x[0]===brush)[2])+(brush==='O'?(o?' 下一端为'+portalNames[PORTS.indexOf(o)]+'。':' 已用满八组。'):''));
  info();
 }
 for(const [tool,title] of [...symbols.filter(x=>x[0]!=='H'),symbols.find(x=>x[0]==='H')]){
@@ -4079,7 +4924,7 @@ for(const [tool,title] of [...symbols.filter(x=>x[0]!=='H'),symbols.find(x=>x[0]
    else {ctx.fillStyle='#ff985b';ctx.font='bold 29px monospace';ctx.fillText('×',8,25)}
  }else paintBoard({name:'',w:1,h:1,c:[tool],rails:[]},icon);
  b.append(icon,document.createTextNode(title));
- b.onclick=()=>{if(building){note('请先完成或取消这条轨道');return}brush=tool;renderEditor()};
+ b.onclick=()=>{if(building){note('请先完成或取消这条轨道');return}brush=tool;showTurn=false;renderEditor()};
  $('wPaint').append(b);
 }
 for(let i=0;i<4;i++){
@@ -4171,11 +5016,19 @@ $('wUndo').onclick=()=>historyStep(editUndo,editRedo);
 $('wRedo').onclick=()=>historyStep(editRedo,editUndo);
 $('wName').oninput=e=>{draft.name=e.target.value;invalidate();info();save()};
 $('wClear').onclick=()=>commit({...draft,c:draft.c.map(()=>'.'),rails:[]});
-$('wDemo').onclick=()=>commit(sample());
+$('wDemo').onclick=()=>{
+ layer=0;
+ if(depthOf(draft)!==6)return commit(sample());
+ const g=levels.find(v=>brush==='i'?v.twist:v.shell);
+ commit({name:g.name,w:g.size,h:g.size,depth:6,c:[...g.cells],rails:[]});
+};
 for(const id of ['wWidth','wHeight']){
  for(let i=2;i<=16;i++)$(id).add(new Option(i,i));
  $(id).onchange=()=>{
-   const w=+$('wWidth').value,h=+$('wHeight').value,d={...draft,w,h,c:Array(w*h*depthOf(draft)).fill('.'),rails:[]};
+   const w=+$('wWidth').value,h=depthOf(draft)===6?w:+$('wHeight').value,d={...draft,w,h,c:Array(w*h*depthOf(draft)).fill('.'),rails:[]};
+   if(depthOf(draft)===6&&draft.twist!==undefined){
+     d.twist=Math.floor(draft.twist/draft.w)*w+Math.min(w-1,draft.twist%draft.w);
+   }
    const map=i=>i%draft.w+(zOf(draft,i)*h+Math.floor(i/draft.w)%draft.h)*w,inside=i=>i%draft.w<w&&Math.floor(i/draft.w)%draft.h<h;
    draft.c.forEach((v,i)=>{if(inside(i))d.c[map(i)]=v});
    for(const r of draft.rails)if([...footprint(draft,r)].every(inside))d.rails.push({body:r.body.map(map),path:r.path.map(map)});
@@ -4192,6 +5045,7 @@ function showView(v){
 }
 for (const t of $('wTabs').children)t.onclick=()=>showView(t.dataset.view);
 function open(v='map'){
+ showTurn=false;
  if(modal.open)modal.close();
  if(!test && isSample(draft)){
   building=null;editUndo=[];editRedo=[];invalidate();restoreDraft();
@@ -4287,8 +5141,12 @@ $('wRules').innerHTML=`
 <p>选择笔刷后点击格子，地面、墙、挖空和冰道也可以拖画。电脑上右键擦除。调整尺寸时保留左上角，裁掉的部分可撤销。</p>
 <p>红蓝起点互为目标，允许不相连的岛和镂空。验证试玩不提供提示，可以撤销、重来。亲自通关后才能生成分享码，改动后需要重新通关。</p>
 <p>分享码包含地图和通关记录，导入时会校验并重放。挑战中的提示按作者路线给出，偏离时会提示撤销。复制为草稿不会继承验证。</p>
+<h3>立方体 · 折面</h3>
+<p>地图选「立方体」，按前、右、后、左、顶、底切换绘制面。改宽度会同时改变六面的边长。可用墙、挖空、开关、门、变色格、互换器和传送门。挖空处无法进入。普通折面使用 FX6- 分享码。</p>
+<p>魔方 · 选中魔方工具，指定一个切片，再摆放旋钮。可预览一次转动，切换面查看结果。选中魔方工具时点「示例」可载入第 116 关。含旋钮的地图使用 FX7- 分享码。${twistRule}</p>
+<p>${cubeRule} 互换和传送保留各自相对展开图的方向。变色使箭头反转。默认示例为第一张折面关。</p>
 <h3>一个回合如何结算</h3>
-<p>先按当前颜色同时移动，红色同向，蓝色反向。空洞与边界都挡路。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
+<p>先按当前颜色同时移动，红色同向，蓝色反向。空洞和普通地图的边界挡路，立方体棱边可跨越。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
 <p>开关按新占用的格子计，每个翻转一次。箱子移开后人立即补位不重复触发。进入门格看移动前的门，结算后门夹人会死亡，门夹箱时这步无效。</p>
 <h3>时间锚</h3><p>${anchorRule}</p><h3>旋转层</h3><p>${spinRule} 长方形地图会居中补空，整层绕方形棋盘中心旋转。</p><h3>冰道、传送门与木箱</h3>
 <p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色传送门互通，离开后重新进入才传送。</p>

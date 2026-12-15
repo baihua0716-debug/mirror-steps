@@ -2,9 +2,9 @@
 
 按一下 `→`，红方往右，蓝方往左。如果蓝方左边恰好有堵墙，你就能让红方单独走一步。
 
-**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [立体沙漏](https://baihua0716-debug.github.io/mirror-steps/?level=83) · [第 100 关](https://baihua0716-debug.github.io/mirror-steps/?level=100) · [折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=111) · [四阶终局](https://baihua0716-debug.github.io/mirror-steps/?level=120) · [创意工坊](#创意工坊)
+**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [立体沙漏](https://baihua0716-debug.github.io/mirror-steps/?level=83) · [第 100 关](https://baihua0716-debug.github.io/mirror-steps/?level=100) · [折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=111) · [四阶终局](https://baihua0716-debug.github.io/mirror-steps/?level=120) · [小寒](https://baihua0716-debug.github.io/mirror-steps/?level=129) · [创意工坊](#创意工坊)
 
-一款单人双控的像素解谜游戏。共 **120 关**，支持键盘、鼠标和触屏，也可以自己画地图，用分享码邀请朋友挑战。
+一款单人双控的像素解谜游戏。共 **130 关**，支持键盘、鼠标和触屏，也可以自己画地图，用分享码邀请朋友挑战。
 
 [![第 66 关「隔墙相望」，红蓝虚影分别出现在镜子另一侧，虚线连接本体与虚影](docs/mirror.png)](https://baihua0716-debug.github.io/mirror-steps/?level=66)
 
@@ -54,6 +54,8 @@
 | [106–110](https://baihua0716-debug.github.io/mirror-steps/?level=106) | 时之境 | 在回返前改变另一层的布局，留出安全的落点。 |
 | [111–115](https://baihua0716-debug.github.io/mirror-steps/?level=111) | 折面 | 沿六个面移动。跨棱后，每个方块都有自己的朝向。 |
 | [116–120](https://baihua0716-debug.github.io/mirror-steps/?level=116) | 魔方 | 踩下旋钮，转动金边标出的切片。第 120 关升级为四阶魔方。 |
+| [121–125](https://baihua0716-debug.github.io/mirror-steps/?level=121) | 门之境 | 从一扇门到三层楼，安排红蓝、箱子和虚影开门的先后顺序。 |
+| [126–130](https://baihua0716-debug.github.io/mirror-steps/?level=126) | 晶之境 | 每枚晶格只生效一次。利用冻结的五步，让另一方或活动块帮忙推行。 |
 
 镜子只看对称位置，隔着墙也能成像。落点被挡住时，虚影会消失，本体仍能移动。虚影踩到冰道或传送门时，始终留在本体的对称位置。
 

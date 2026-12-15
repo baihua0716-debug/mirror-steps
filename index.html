@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c102a">
-<title>反向同行 · 120 关</title>
+<title>反向同行 · 130 关</title>
 <link rel="icon" href="data:,">
 <style>
 * {box-sizing:border-box}
@@ -500,6 +500,8 @@ body.tower #message{z-index:10}
  body.tower #switchHelp:has(#swap:not([hidden])){font-size:11px}
 }
 .chapter:nth-child(23) span{color:#a5eeff}
+.chapter:nth-child(25) span{color:#ffe299}
+.chapter:nth-child(26) span{color:#a5eeff}
 #shellPanel[hidden]{display:none}
 #shellPanel{border-radius:15px;border:1px solid #51628c;background:radial-gradient(ellipse at 27% 43%,#2639689e,transparent 52%),linear-gradient(155deg,#0a1126ec,#142145d9);box-shadow:inset 0 1px 0 #ffffff15,0 5px #0a1229}
 #shellBar,.viewSwitch{display:flex;align-items:center;gap:6px;justify-content:center}
@@ -545,6 +547,62 @@ body.onShell .directions{margin-top:12px}
  body.onShell #shellNote{font-size:10px;padding-bottom:3px}
 }
 @media(max-width:360px){#shellNote{font-size:10px}}
+
+/* Quick reference: keep the return button reachable, even with details expanded. */
+#modal.gHelp[open]{width:min(94vw,508px);padding:0;display:flex;flex-direction:column;max-height:91svh;background:#111b36;border:2px solid #536692;text-align:left;overflow:hidden}
+#modal.gHelp h2{font-size:19px;padding:15px 21px;line-height:1.4;letter-spacing:1px;margin:0;background:#1b294b;border-bottom:1px solid #34496d;display:flex;align-items:center;gap:10px}
+#modal.gHelp h2:before{content:'';width:8px;height:8px;background:#ff8398;box-shadow:10px 0 #72dcff,0 10px #72dcff,10px 10px #ff8398;margin:-10px 11px 0 0}
+#modal.gHelp h2:after{content:attr(data-level);margin-left:auto;font-size:13px;font-weight:500;letter-spacing:0;color:#b5c9f1}
+.gHelp #info{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#516595 transparent;padding:0 21px}
+.gHelp form{padding:13px 21px 18px;border-top:1px solid #354668;margin:0}
+.gHelp #confirm{margin:0;background:#75efd6;color:#123140;border:1px solid #acfff1;box-shadow:0 3px #2c9e97,0 5px #090e23;text-shadow:none;font-weight:700}
+.gHelp #confirm:hover{background:#a1f8ea}
+.gIntro{padding:18px 0 14px}
+.gIntro strong{font-size:17px;line-height:1.55}
+.gIntro p{font-size:14px;color:#c3d0ed;margin:5px 0 0;line-height:1.55}
+.gCaption{color:#86f2df;font-weight:700;display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:3px 0 6px}
+.gCaption small{font-size:12px;font-weight:500;color:#adbcdb}
+.gRow,.gMore{border-top:1px solid #2c3c60}
+:is(.gRow,.gMore) summary{list-style:none;cursor:pointer;display:flex;gap:11px;align-items:center;position:relative;min-height:50px;padding:9px 22px 9px 1px;font-size:14px;line-height:1.5}
+:is(.gRow,.gMore) summary::-webkit-details-marker{display:none}
+:is(.gRow,.gMore) summary:after{content:'';position:absolute;right:6px;top:calc(50% - 6px);width:7px;height:7px;border:solid #9fb4dc;border-width:0 2px 2px 0;transform:rotate(45deg)}
+:is(.gRow,.gMore)[open] summary:after{transform:rotate(225deg);top:calc(50% - 2px);border-color:#71e6d4}
+:is(.gRow,.gMore) summary:focus-visible{outline:2px solid #79e7ff;outline-offset:-2px}
+.gRow canvas{flex:none;width:29px;height:29px;border-radius:4px}
+.gRow strong{flex:0 0 3.1em;color:#f5f7ff;font-size:15px}
+.gRow summary span{color:#c3d2ee}
+.gMore summary{color:#c1cfeb;font-weight:bold}
+.gMore summary>span{display:flex;margin-left:auto;gap:13px;font-weight:500;font-size:13px;color:#aac0e4}
+:is(.gRow,.gMore)[open] summary,.gRow[open] strong{color:#89f6df}
+:is(.gRow,.gMore) summary:hover{background:#26375d66}
+.gNotes{padding:9px 14px;margin-bottom:11px;border-left:2px solid #5bcabb;border-radius:0 6px 6px 0;background:#0b142b}
+.gNotes p,#studio .gNotes p{font-size:14px;line-height:1.65;margin:0;color:#d4e0f8}
+.gNotes p+p,#studio .gNotes p+p{margin-top:7px}
+#studio #wRules{max-width:680px;padding-top:0}
+.gNav{display:flex;gap:8px;padding:14px 0}
+#studio .gNav button{flex:1;padding:0 4px}
+.gSteps{list-style:none;counter-reset:steps;padding:0;margin:0}
+.gSteps li{position:relative;padding:6px 0 12px 44px}
+.gSteps li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:7px;font:bold 15px/29px monospace;width:29px;text-align:center;color:#84f6db;background:#153c48;border:1px solid #36757c;border-radius:7px}
+.gSteps strong{font-size:16px}
+@media(max-width:520px){
+ .gHelp #info{padding:0 14px}
+ #modal.gHelp h2{padding:12px 15px;font-size:17px}
+ .gHelp form{padding:11px 14px 15px}
+ .gIntro{padding:12px 0}
+ .gIntro strong{font-size:15px}
+ :is(.gRow,.gMore) summary{padding:8px 20px 8px 0;gap:8px;min-height:47px}
+ .gRow canvas{width:25px;height:25px}
+ .gRow strong{font-size:14px}
+ .gMore summary>span{gap:8px;font-size:12px;margin-right:6px}
+}
+@media(max-height:480px){
+ #modal.gHelp h2{padding:7px 15px;font-size:16px}
+ .gHelp form{padding:7px 14px 11px}
+ .gHelp #confirm{height:33px}
+}
+
+@media(max-width:360px){.gMore summary>span{gap:6px;font-size:11px}.gRow summary span{font-size:13px}.gHelp #info{padding:0 11px}.gIntro strong{font-size:14px}}
 
 </style>
 </head>
@@ -1877,9 +1935,7 @@ function shellHint(g,history){
 }
 </script>
 <script>
-const anchorRule='本体踩上时间锚，从下一步起倒数 5 个有效回合，互换也计步。第五步先结算行动，再把方块送回原锚，其他机关和物品状态保留。每个方块只能绑定一个锚，已激活的锚不能再绑定另一方，经过不刷新。虚影和木箱不能激活。回返位置被占会死亡，按 Z 撤销。离开后可再次踩锚。';
-const spinRule='本体走入旋转格，数字对应的楼层在回合末顺时针转 90°。两方同时触发时各转一次。方块、目标、时间锚、木箱、轨道和机关随层旋转，方向键仍按地图上方计算。虚影重新成像。互换、回返和随层转动不触发旋转格。';
-const guide3="所有楼层同时运行。上层是第 1 层。同色传送门可以跨层，开关按编号联动，互换时连楼层一起交换。方向始终按地图计算。拖动棋盘旋转，点格子对照，点「平铺」回到正上方。",interaction="黄色双箭头是落穴。踩入后落到下一层相同位置，遇到落穴会继续下落，整次只算一步。下方有墙、空洞、关闭的门或木箱时不能进入。木箱也能掉落，砸中方块会死亡。落到传送门或冰道后继续触发它们。",mir3="镜子也对称楼层。第 2 层的镜子将第 1 层映到第 3 层，第 3 层映到第 1 层，第 2 层映在本层。虚影不掉落，落点越界或被挡时消失。";
+const guide3="所有楼层同时运行。上层是第 1 层。同色传送门可以跨层，开关按编号联动，互换时连楼层一起交换。方向始终按地图计算。拖动棋盘旋转，点格子对照，点「平铺」回到正上方。",mir3="镜子也对称楼层。第 2 层的镜子将第 1 层映到第 3 层，第 3 层映到第 1 层，第 2 层映在本层。虚影不掉落，落点越界或被挡时消失。";
 const levels = [
   level('初见', 19, [
     'R....',
@@ -2875,10 +2931,104 @@ const levels = [
     ["..##","....",".##.","...."],
     ["..##","....","##.#","..##"],
     ["#.##","....","b#.#",".#.a"]
-  ], 8)
+  ], 8),
+  level('一重门', 79, [
+    "#..##B.",
+    ".#.#..#",
+    "...#..#",
+    "#a.1.a.",
+    "#X###.#",
+    "Ra###.#",
+    ".####.."
+  ]),
+  level('三重门', 71, [
+    "....#....",
+    "..#.1.#..",
+    "#.####..#",
+    "Rc..##.c.",
+    "########2",
+    "B.#.##...",
+    "..#.3.##.",
+    ".bab#..#.",
+    ".#..#...."
+  ]),
+  level('门重门', 85, [
+    "#.#..###B",
+    "...#..2..",
+    "Rc###.#..",
+    "#A###a##.",
+    "..314..#.",
+    "#.#####..",
+    ".##.###b#",
+    ".d2.#.13.",
+    "#.#a..#.."
+  ]),
+  level('镜重门', 77, [
+    "#.#.#....",
+    ".3..#..#.",
+    ".#.a..#.#",
+    "..##.#.B.",
+    "#.J#.#J##",
+    ".2#.#...a",
+    "b1.#..#..",
+    ".#c.#2###",
+    ".##..R#.#"
+  ]),
+  towerLevel('门重楼', 72, [
+    [".Ob##","1H###",".A##.","#..#R","##..."],
+    ["..##.","H....","2.###",".##.c","...4#"],
+    [".B...","....a","...#.","###d3","O...#"]
+  ]),
+  level('寒露', 85, [
+    "a.#......",
+    "#..#...#.",
+    ".#..#F.#.",
+    "..#...#..",
+    "...###..#",
+    "aF##.....",
+    "1...#.##.",
+    ".~~..#...",
+    ".R.B....."
+  ]),
+  level('霜降', 88, [
+    "...#...##",
+    ".#...####",
+    ".#..###B.",
+    ".#.F.F...",
+    ".#.###1#.",
+    "..#.##.##",
+    ".#...#...",
+    "...#.a#R.",
+    "##....#.."
+  ], [{"path":[29,30,31,32,33]}]),
+  level('冬至', 79, [
+    ".....#b..",
+    "F..####..",
+    "...1F..#.",
+    "...#.....",
+    "R.#...###",
+    "##.#J....",
+    "a#..###.#",
+    ".#.2.....",
+    "...#....B"
+  ]),
+  level('小寒', 71, [
+    ".#...#.",
+    ".F.#...",
+    "#1####X",
+    "##BR#..",
+    "###a..F",
+    "###.F..",
+    "####.##"
+  ]),
+  towerLevel('大寒', 81, [
+    ["#H...","#O##.","..#..","2#...",".FR.B"],
+    [".F#..","#.#..","..#b.",".#.1H","....."],
+    [".....","...#.","..#..",".###F",".a##O"]
+  ])
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ','镜之境','时之境','折面','魔方'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ','镜之境','时之境','折面','魔方','门之境','晶之境'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -2918,13 +3068,13 @@ const current = () => turns.at(-1);
 const finished = state => complete(stage,state);
 const advance = (state,action) => transition(stage,state,action);
 const lessons = [
-  ['J','镜子 · 虚影也能到达目标','红蓝方块各自在镜子另一侧生成同色虚影。镜子正好在本体和虚影的中点，隔墙也能成像。点镜子查看连线。落点被挡时虚影消失，本体照常走。虚影能踩开关、拾取互换器、推箱子和进入目标框。它不会滑行、传送、变色或冻结。'],
-  ['F','晶格 · 冻结 5 步','每个晶格只生效一次。踏入后冻结，接下来的 5 个有效回合不能主动移动，数字归零就解冻。另一方能把冰封方块往前推一格，前方要有空位。'],
-  ['C','踩双色格变色 · 再踩变回','进入双色格，红变蓝、蓝变红。下一步起按新颜色移动，红色跟按键同向，蓝色反向。同色时一起往同一方向走。留在格上不会重复变色。'],
-  ['~','冰道一滑到底 · 1 步','从冰道一端沿箭头滑到另一端，整段只算一步。途中无法穿过另一方。'],
-  ['O','漩涡传送 · 1 步','进入漩涡会从同色的另一端出现，只算一步。木箱也能传送。出口被挡时无法推入。'],
-  ['*','捡菱形获互换','任一方拾起粉色菱形可获得一次互换。按 F 或点互换，消耗一次并交换位置，计一步，门的状态保持。'],
-  ['X','顶住木箱向前推','两方都能推箱子。箱后要有空间，不能连推两箱。木箱也会滑冰、穿过传送门。']
+  ['J','镜子 · 虚影也能到达目标'],
+  ['F','晶格 · 冻结 5 步'],
+  ['C','踩双色格变色 · 再踩变回'],
+  ['~','冰道一滑到底 · 1 步'],
+  ['O','漩涡传送 · 1 步'],
+  ['*','捡菱形获互换'],
+  ['X','顶住木箱向前推']
 ];
 let sound = true;
 let audioContext;
@@ -2997,9 +3147,10 @@ function selectLevel(index,custom=null) {
     element('lesson').textContent=['镜子是中点 · 轻点镜子查看连线','每面镜子都会投影 · 轻点查看','虚影可以踩开关','虚影能捡道具 · 不会被传送','虚影也能推箱子'][index-65] || '镜子 · 轻点镜子查看连线';
   }
   if(stage.depth>1)element('lesson').textContent=custom?'多层地图 · 落穴向下，同色门互通':['黄色落穴向下 · 紫色漩涡跨层往返','上下两个落穴相连 · 一步落到底','同号开关和门跨层联动','木箱可以掉落 · 小心被砸中','二层镜心 · 一层与三层互相成像','落穴 · 冰道 · 跨层传送','变色格 · 双重开关','晶格 · 双轨活动块','镜子 · 互换器 · 双重开关','镜子 · 木箱 · 双重开关'][index-70];
-  if(!custom&&index>=80)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子","双镜 · 三重开关","镜子 · 变色格 · 双重开关","镜子 · 木箱 · 三重开关","镜子 · 互换器 · 旋转层","镜子 · 旋转层 · 双重开关","双时间锚 · 双重开关","时间锚 · 木箱 · 双重开关","时间锚 · 互换器 · 双重开关","时间锚 · 旋转层 · 双重开关","双时间锚 · 镜子 · 三重开关"][index-80];
+  if(!custom&&index>=80&&index<110)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子","双镜 · 三重开关","镜子 · 变色格 · 双重开关","镜子 · 木箱 · 三重开关","镜子 · 互换器 · 旋转层","镜子 · 旋转层 · 双重开关","双时间锚 · 双重开关","时间锚 · 木箱 · 双重开关","时间锚 · 互换器 · 双重开关","时间锚 · 旋转层 · 双重开关","双时间锚 · 镜子 · 三重开关"][index-80];
   if(custom&&(stage.anchored||stage.spinning))element('lesson').textContent=[stage.anchored?'时间锚 · 5 步回返':'',stage.spinning?'旋转格 · 按编号转层':''].filter(Boolean).join(' · ');
   if(stage.shell)element('lesson').textContent=custom?(stage.twist?'魔方 · 踩旋钮转动金边区域':'折面 · 方向随方块翻转'):['跨过棱边只算一步，方向跟着翻转','绕过拐角后，留意面板上的方向','跨面开门 · 先看对面的开关','变色后方向反转，目标仍按颜色判定','双门 · 开关分居顶面与底面','踩金色旋钮，顶层和目标一起转','中层会带着旋钮一起转','前层转动，方块朝向也会跟着变','竖着转中层，门和开关也会换面','四阶终局 · 双门回环'][index-110];
+  if(!custom&&index>=120&&index<125)element('lesson').textContent=["木箱也能压开关","三道门 · 四间密室","七扇门 · 同号联动","双镜 · 虚影也能踩开关","三层联动 · 时间锚"][index-120];
   element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
   tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
@@ -3135,7 +3286,7 @@ function render(previous, action) {
   if(scene.shell&&scene.dyes)element('dyeGuide').textContent='变色会反转方向 · 按 ↑ 沿面板箭头走';
   if (scene.crystalCount) {
     const ice = current().slice(FROST,USED);
-    const extra = scene.frames.length ? '活动块' : scene.dyes ? '变色格' : scene.allOpen ? '开关' : '';
+    const extra = !scene.custom && active>=125 && active<130 ? ['冰道','活动块','镜子','木箱','三层落穴'][active-125] : scene.frames.length ? '活动块' : scene.dyes ? '变色格' : scene.allOpen ? '开关' : '';
     const who = ice[0] ? 0 : 1;
     element('lesson').textContent = ice[0] && ice[1] ? '双方冻结 · 按方向键计步'
       : ice[who] ? pieceLabel(current(),who) + '冻结 · 剩 ' + ice[who] + ' 步 · 可推动'
@@ -3191,6 +3342,8 @@ function render(previous, action) {
     (now ? '，活动块在' + now.map(coord).join('、') + '，下一步到' + upcoming.map(coord).join('、') : ''));
 }
 function dialog(title, content, button) {
+  modal.classList.toggle('gHelp',title==='本关玩法');
+  element('heading').dataset.level=stage.custom?'工坊关卡':'第 '+(active+1)+' 关';
   element('heading').textContent = title;
   element('info').innerHTML = content;
   element('confirm').textContent = button;
@@ -3281,23 +3434,94 @@ element('hint').onclick = () => {
   if (finished(current()) || crushedPiece(stage,current()) !== -1) return;
   message(stage.custom?Studio.hint():hintText());
 };
-element('help').onclick = () => {
-  if (finished(current())) return;
-  dialog('玩法说明',
-    (stage.shell?'<p class="gold">'+cubeRule+'</p>'+(stage.twist?'<p class="gold">魔方 · '+stage.twist.name+'。'+twistRule+'</p>':'')+'<p>点击展开图上的面或红蓝按钮来定位。按「跟随」恢复自动视角。传送和互换保留在展开图中的相对方向。变色会使箭头转 180°。</p>':stage.depth>1?'<p>'+guide3+'</p><p class="gold">'+interaction+'</p>'+(stage.mirrors.length?'<p>'+mir3+'</p>':''):'')+
-    (stage.anchored?'<p class="gold">时间锚 · '+anchorRule+'</p>':'')+
-    (stage.spinning?'<p class="gold">旋转层 · '+spinRule+'</p>':'')+
-    (stage.crystalCount>1 ? '<p>两个方块都被冻结时，按任一方向键可推进一回合。</p>' : '') +
-    (stage.crystalCount && stage.frames.length ? '<p class="gold">活动块沿虚线往返，橙框预告落点。它能沿运动方向推动冰封方块。推不动会撞碎，未冻结的方块被撞也会死亡。按 Z 撤销或 R 重来。</p>' : stage.frames.length ? '<p class="gold">每走一步，橙色活动块沿虚线前进一格，到端点折返。同组的块一起移动，箭头指向下一步，橙框标出落点。</p><p>可以跟进刚空出的格子。停在落点或迎面穿过会被撞，按 Z 撤销或 R 重来。没走成的操作不计步。</p>' : '') +
-    lessons.filter(([symbol])=>(symbol==='O'?stage.portals.size:stage.cells.includes(symbol))).map(([, ,help])=>'<p class="gold">'+help+'</p>').join('') +
-    (stage.allOpen && stage.cells.includes('X') ? '<p>木箱压上圆钮也会触发开关。</p>' : '') +
-    (stage.shell?'<p>用方向键、WASD 或屏幕方向键移动。</p>':'<p>用方向键、WASD 或在棋盘上滑动。<span class="red">红色方块</span>跟着指令走，<span class="blue">蓝色方块</span>往反方向走。</p>') +
-    '<p>撞墙的一方停下，另一方照常移动。双方不能重叠或迎面穿过。</p>' +
-    (stage.allOpen ? '<p>踩上带数字的圆钮，同号门会切换一次。站着不动不会重复触发。两人先移动，再同时结算开关。</p>' +
-      '<p class="red">关门时仍在门格上的方块会死亡，包括这一步刚进入门格的方块。按 Z 撤销或 R 重来。</p>' +
-      '<p>所有门都打开，红蓝双方同时到达同色目标框，才算过关。</p>' :
-      '<p>两方要同时站到各自同色的目标框里。到达目标后仍可移动。</p>') +
-    (stage.custom?'<p>Z 撤销，R 重来。左上角返回工坊。'+(Studio.playing.author?'验证时没有提示，亲自通关后解锁分享。':'按 T 查看作者的下一步提示。')+'</p>':'<p>Z 撤销一步，R 重置本关，T 查看提示。在左上角切换关卡，本次试玩会保留各关进度。</p>'), '继续游戏');
+// The in-game guide filters this catalogue against the initial board, including spent items.
+function guideEntries(g){
+  const all=!g, tower=all||(!g.shell&&g.depth>1), shell=!!g?.shell;
+  const has=c=>all||g.cells.includes(c), gates=all||!!g.allOpen, moving=all||!!g.frames.length;
+  const ports=all||!!g.portals.size, box=has('X'), ice=has('~'),swap=has('*'),crystal=has('F'),mirror=has('J');
+  const rows=[];
+  const put=(when,key,name,brief,...notes)=>{if(when)rows.push({key,name,brief,notes:notes.filter(Boolean)})};
+  put(all||g.twist,'twist','魔方',all?'踩旋钮，金边区域转 90°。':'踩旋钮，金边区域转 90°',
+    all?'选「魔方」后指定一个切片。所有旋钮共用它，可预览旋转后的六个面。':'金边标出转动范围。'+g.twist?.name+'顺时针转动，方块、朝向、目标、墙和机关随之移动。',
+    all?twistRule:'停在上面不会再转。'+(g.cells.indexOf('i')!==g.cells.lastIndexOf('i')?'同时踩到两个旋钮只转一次。':'')+(swap?'互换到旋钮上也不触发。':''));
+  put(all||g.anchored,'A','时间锚','踩上后再走 5 步回到锚点',
+    '第 5 步先行动再回返，机关保留当前状态。落点被占会死亡。'+(swap?'互换也计一步。':''),
+    '一个锚只能绑定一个本体，每个本体也只能绑定一个锚。再次经过不会刷新倒计时。'+(mirror?'虚影不能激活时间锚。':'')+(box?'木箱不能激活时间锚。':''));
+  put(all||g.spinning,'i','旋转层','对应楼层顺时针转 90°',
+    '踩上数字格，回合结束时按编号转动整层，目标和方块也跟着转。方向键仍按地图上方计算。'+(mirror?'虚影会重新成像。':''),
+    '双方同时踩中就各转一次。随层转动不会再次触发。'+(swap?'互换不触发。':'')+((all||g.anchored)?'时间锚会跟着转，回返不触发旋转。':''),
+    all&&'长方形地图居中补空，整层绕方形棋盘中心旋转。');
+  put(mirror,'J','镜子','虚影进同色框也算到达',
+    '镜子是本体和虚影的中点。'+(!g||!tower?'本体在镜子左边两格，虚影就在右边两格。点镜子能看连线。':'层数也对称。')+'中间有墙不影响成像，落点被挡时虚影消失。',
+    (all||(!shell&&g.depth===3))&&'镜子在第 2 层时，第 1 层和第 3 层互相成像，第 2 层仍在本层成像。',
+    gates&&'虚影能踩开关，开局就生效。同一格被同时踩到只算一次。',
+    swap&&'虚影能拾取互换器。',box&&'虚影从相邻格走来时能推箱子，跳过来或刚出现时不能推。两个虚影反向推同一个箱子时，箱子不动。',
+    (ice||ports||has('H')||crystal||has('C'))&&'虚影始终与本体对称。'+(ice?'不会滑行。':'')+(ports?'不会被传送。':'')+(has('H')?'不会掉落。':'')+(crystal?'虚影不会被冻结。':'')+(has('C')?'虚影不会独立变色。':''),
+    all&&'虚影可以重叠，不会再次成像。落点有本体、墙、空洞、关着的门、活动块或推不动的箱子时无法成像。');
+  put(moving,'M','活动块','每步移一格，橙框预告落点',
+    '沿轨道往返，到端点折返。能跟进刚空出的格子，停在落点或迎面相撞会死亡。',
+    crystal&&'被冰封的方块能被活动块推动，推不动就会被撞碎。',
+    all&&'先选相邻的块，再点「画轨道」逐格连线。轨道可转弯，必须在同一层，各组活动范围不能相交。');
+  put(crystal,'F','晶格','冻结 5 步，每格只生效一次',
+    '冻结期间不能主动走，另一方可以把它向前推一格。解冻前被推到机关上仍会触发。',
+    (all||g.crystalCount>1)&&'双方都冻结时，按任一方向键推进一回合。',swap&&'互换也计一步，冻结跟着方块走。');
+  put(has('C'),'C','变色格','踩上变色，下一步反向走',
+    '离开后重新踩入才会再次变色。'+(shell?'看面板上的箭头判断新方向。':'同色的两个方块会朝同一方向走。')+'过关仍需一红一蓝。');
+  put(swap,'*','互换器','捡菱形，按 F 交换位置',
+    '每颗菱形提供一次互换，按 F 或点「互换」消耗一次，算一步。不会重复触发脚下的机关。'+(tower?'可以跨层交换。':'')+(shell?'各自保留相对展开图的方向。':''));
+  put(box,'X','木箱','一次推一格，不能连推',
+    '箱子后面必须有空间。'+(gates?'箱子能压开关。':'')+(ice?'箱子也会沿冰道滑动。':'')+(ports?'箱子也能传送，出口被占时推不进去。':'')+(moving?'不能推上活动块轨道。':''),
+    all&&'木箱不会变色、捡道具或冻结。');
+  put(ice,'~','冰道','一滑到底，只算一步',
+    '从端点沿箭头滑到底，不能穿过另一方。从侧面进入中段时沿来向走。',all&&'至少画两格，冰道要连成直线，不能分叉或拐弯。');
+  put(ports,'O','传送门','进入漩涡，从同色出口出来',
+    '传送只算一步。离开再进入才会再次传送。'+(tower?'同色传送门可以跨层。':'')+(shell?'传送后保留相对展开图的方向。':''),
+    all&&'每两端自动配色，最多八组。擦掉一端后，下一次放置会优先补齐。');
+  put(has('H'),'H','落穴','向下落到同一格，可连续掉落',
+    '连续掉落只算一步。下方有墙、空洞'+(gates?'、关闭的门':'')+(box?'或木箱':'')+'时不能进入。',
+    box&&'木箱也会掉落，砸中方块会死亡。', (ice||ports)&&'落到其他机关上会继续触发。');
+  put(gates,'a','开关','踩圆钮切换同号门，小心被夹',
+    '进入时看门原来的状态。双方走完再结算，关门时仍在门格上的方块会死亡，刚走进去也一样。按 Z 可以撤销。',
+    '每个新被压住的开关触发一次。站着不动或同一格换人占住不会重复触发。'+(tower?'同号开关和门跨层联动。':''),
+    box&&'关门时如果门格上有木箱，这一步无效。');
+  if(all){
+    const order=['a','~','O','*','X','M','C','F','J','A','H','i','twist'];
+    rows.sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key));
+  }
+  return rows;
+}
+function guideRows(rows,group){
+  return rows.map(({key,name,brief,notes})=>'<details class="gRow" name="'+group+'"><summary>'+
+    '<canvas width="32" height="32" aria-hidden="true" data-guide="'+key+'"></canvas><strong>'+name+'</strong><span>'+brief+'</span></summary>'+
+    '<div class="gNotes">'+notes.map(n=>'<p>'+n+'</p>').join('')+'</div></details>').join('');
+}
+function guideIcons(root,g){
+  for(const cv of root.querySelectorAll('canvas[data-guide]')){
+    const key=cv.dataset.guide,c=cv.getContext('2d');
+    if(key==='M'){paintMover(cv,1,[0],0,5);continue}
+    if(key==='X'){c.drawImage(makeCrate(),0,0,32,32);continue}
+    if(key==='a'){paintMechanism(c,g?Math.log2(g.allOpen&-g.allOpen):0,false,false);continue}
+    const tile=key==='twist'?'i':key==='i'?(g?.cells.match(/[ijk]/)?.[0]||'i'):key==='O'&&g?g.cells[[...g.portals.keys()][0]]:key;
+    const map={cells:tile,size:1,shell:key==='twist',crystals:{0:1},pickups:new Map([[0,1]]),portals:g?.portals||new Map()};
+    paintTile(c,map,0,Array(14).fill(0),(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)});
+  }
+}
+element('help').onclick=()=>{
+  if(finished(current()))return;
+  const g=stage,rows=guideEntries(g),tower=g.depth>1&&!g.shell,author=g.custom&&Studio.playing.author;
+  const goal=(g.allOpen?'打开所有门，':'')+'让<span class="red">红方</span>和<span class="blue">蓝方</span>同时到达同色框';
+  const move=g.shell?'按 ↑ 沿各自的箭头走，按 → 向箭头右侧走。跨棱后看新箭头。':g.dyes?'红方同向，蓝方反向。变色后按新颜色走。':'红方跟着按键走，蓝方反向走。撞墙就停。';
+  const extra=g.shell?'面板箭头已计入蓝方反向。按 ↓ 取反，按 ← 向箭头左侧走。跨棱算一步，朝向也跟着翻转。拖动切换视角，点展开图定位。':tower?'所有楼层同时运行，第 1 层在最上面。拖动旋转视角，点格子对照各层位置，点「平铺」俯视。操作方向始终按地图计算。':'也可以在棋盘上滑动。';
+  const shortcuts='<span>Z 撤销</span><span>R 重置</span>'+(author?'':'<span>T 提示</span>');
+  const custom=g.custom?(author?'验证时没有提示，亲自通关后解锁分享。':'提示会沿作者的通关路线指引。'):'切换关卡会保留本次游戏进度。';
+  dialog('本关玩法',
+    '<div class="gIntro"><strong>'+goal+'</strong><p>'+move+'</p></div>'+
+    (rows.length?'<div class="gCaption">本关机关<small>点开查看细节</small></div>'+guideRows(rows,'helpDetail'):'')+
+    '<details class="gMore" name="helpDetail"><summary>'+(tower||g.shell?'操作与视角':'移动与操作')+'<span>'+shortcuts+'</span></summary>'+
+    '<div class="gNotes"><p>用方向键、WASD 或屏幕按钮移动。'+extra+'</p><p>撞墙的一方停下。双方不能重叠或迎面穿过。到达目标后仍可移动。'+custom+'</p></div></details>',
+    '继续游戏');
+  guideIcons(element('info'),g);
+  element('info').scrollTop=0;
 };
 modal.addEventListener('cancel', event => {
   if (finished(current())) {
@@ -5136,34 +5360,31 @@ function hint(){
  const a=seen.get(current().join());
  return a==='swap'?'互换 F':'向'+labels[a];
 }
-$('wRules').innerHTML=`
-<h3>从草稿到分享</h3>
-<p>选择笔刷后点击格子，地面、墙、挖空和冰道也可以拖画。电脑上右键擦除。调整尺寸时保留左上角，裁掉的部分可撤销。</p>
-<p>红蓝起点互为目标，允许不相连的岛和镂空。验证试玩不提供提示，可以撤销、重来。亲自通关后才能生成分享码，改动后需要重新通关。</p>
-<p>分享码包含地图和通关记录，导入时会校验并重放。挑战中的提示按作者路线给出，偏离时会提示撤销。复制为草稿不会继承验证。</p>
-<h3>立方体 · 折面</h3>
-<p>地图选「立方体」，按前、右、后、左、顶、底切换绘制面。改宽度会同时改变六面的边长。可用墙、挖空、开关、门、变色格、互换器和传送门。挖空处无法进入。普通折面使用 FX6- 分享码。</p>
-<p>魔方 · 选中魔方工具，指定一个切片，再摆放旋钮。可预览一次转动，切换面查看结果。选中魔方工具时点「示例」可载入第 116 关。含旋钮的地图使用 FX7- 分享码。${twistRule}</p>
-<p>${cubeRule} 互换和传送保留各自相对展开图的方向。变色使箭头反转。默认示例为第一张折面关。</p>
-<h3>一个回合如何结算</h3>
-<p>先按当前颜色同时移动，红色同向，蓝色反向。空洞和普通地图的边界挡路，立方体棱边可跨越。双方不能重叠、迎面穿过。两边都没走成时不计步，双方同时冻结时除外。到达同色框且所有门打开即可通关。</p>
-<p>开关按新占用的格子计，每个翻转一次。箱子移开后人立即补位不重复触发。进入门格看移动前的门，结算后门夹人会死亡，门夹箱时这步无效。</p>
-<h3>时间锚</h3><p>${anchorRule}</p><h3>旋转层</h3><p>${spinRule} 长方形地图会居中补空，整层绕方形棋盘中心旋转。</p><h3>冰道、传送门与木箱</h3>
-<p>从端点进入直冰道会滑到底，从侧面进入中段沿来向走。滑行和传送各算一步。每两端自动配成一组，最多八组。擦掉一端时会优先补齐缺口，其他组不变。同色传送门互通，离开后重新进入才传送。</p>
-<p>木箱能压开关、滑冰、传送，不会变色、拾取或冻结。传送出口被占时无法推入。不能连推，不能把箱子推上活动块轨道。</p>
-<h3>变色、互换和晶格</h3>
-<p>进入变色格后下一步按新颜色移动。按 F 消耗一次互换，只换位置，不重复触发脚下机关。冻结跟着方块，互换也扣一个冻结回合。</p>
-<p>每个晶格只用一次。踩入当步显示 5，之后五步不能主动移动，能被另一方或活动块推动。被推到机关上仍触发。双方都冻结时，按任意方向推进一回合。</p>
-<h3>多层地图</h3>
-<p>在编辑页选择 1–3 层，点楼层按钮切换画布。红蓝起点整张地图各一个。所有楼层共用尺寸，缩减层数会移除底层，可撤销。活动块的轨道只能在本层。</p>
-<p>${guide3}</p><p>${interaction}</p><p>${mir3}</p>
-<h3>镜子</h3>
-<p>每面镜子都为两个本体各生成一个同色虚影。比如本体在镜子左边两格、上方一格，虚影就在右边两格、下方一格。点镜子可查看连线。虚影不会再成像。</p>
-<p>只看落点，不看中间的墙。越界、空洞、墙、关着的门、本体、活动块或推不动的箱子会挡住虚影。本体的行动不受影响。虚影不会被滑动、传送或冻结，也不会独立变色。</p>
-<p>虚影可以代替本体进入同色框，也能压开关和拾取互换器，开局就生效。同格同时被踩只算一次。虚影从相邻格走来可推箱，跳跃、互换或刚出现时不能隔空推。两个虚影可重叠，推同一箱的方向冲突时箱子不动。</p>
-<h3>活动块</h3>
-<p>点击选择起点和相连的块，点「画轨道」后逐段点选锚点路线，可以拐弯。整组从首格出发、平移往返。每组轨迹须相互错开，起始位置必须是地面。</p>
-<p>每个有效回合移动一格，橙框表示下一步。允许跟进刚空出的格子。迎面穿过或被撞会死亡。冰封状态能顺势被推走，推不动则撞碎。按 Z 撤销或 R 重置。</p>`;
+const reference=guideEntries(null);
+const studioPages=[
+  ['制作关卡',`<ol class="gSteps">
+    <li><strong>画出地图</strong><p>先选地图类型，再画墙和地面。用「挖空」做出不规则边界，右键可擦除。</p></li>
+    <li><strong>放置红蓝方块</strong><p>红蓝起点互为目标。门和开关按编号配对。</p></li>
+    <li><strong>验证后分享</strong><p>亲自通关后解锁分享码。可以撤销和重置，验证时没有提示。</p></li>
+    </ol>
+    <details class="gMore" name="studioDetail"><summary>编辑与草稿</summary><div class="gNotes"><p>地面、墙、挖空和冰道可以拖画。调整尺寸保留左上角，裁掉的部分可撤销。草稿只保存在本机，刷新会清空撤销记录。</p></div></details>
+    <details class="gMore" name="studioDetail"><summary>分享码与验证</summary><div class="gNotes"><p>分享码包含地图和通关记录，导入时自动重放校验。挑战时提示沿作者路线给出，偏离后会建议撤销。修改地图或另存为草稿都要重新通关。</p></div></details>
+    <details class="gMore" name="studioDetail"><summary>移动与通关</summary><div class="gNotes"><p>红方跟按键走，蓝方反向走。双方不能重叠、迎面穿过。墙、空洞和普通地图边界挡路，立方体可以跨棱。</p><p>双方都没走成时不计步，同时冻结时除外。红蓝同时进入同色框、所有门打开即可通关。</p></div></details>`],
+  ['机关图鉴',guideRows(reference.filter(x=>!['twist','H','i'].includes(x.key)),'studioDetail')],
+  ['立体地图',`<h3>多层地图</h3><p>选择 1–3 层，点层号切换。各层尺寸相同，轨道不能跨层。缩减层数时会移除底层，可撤销。</p>`+
+    guideRows(reference.filter(x=>['H','i'].includes(x.key)),'studioDetail')+
+    `<details class="gMore" name="studioDetail"><summary>跨层联动</summary><div class="gNotes"><p>${guide3}</p><p>${mir3}</p></div></details>
+    <h3>立方体</h3><p>选择六个面分别绘制，调宽度会同步改变边长。挖空处无法进入。</p>
+    <details class="gMore" name="studioDetail"><summary>折面与方向</summary><div class="gNotes"><p>${cubeRule}</p><p>互换和传送保留相对展开图的方向，变色会使方向反转。立方体支持墙、挖空、开关、门、变色格、互换器、传送门和魔方旋钮。</p><p>普通折面使用 FX6- 分享码，含旋钮的地图使用 FX7- 分享码。</p></div></details>`+
+    guideRows(reference.filter(x=>x.key==='twist'),'studioDetail')]
+];
+function handbook(page){
+  const root=$('wRules');
+  root.innerHTML='<div class="gNav">'+studioPages.map(([title],i)=>'<button type="button" aria-pressed="'+(page===i)+'" class="'+(page===i?'sel':'')+'">'+title+'</button>').join('')+'</div>'+studioPages[page][1];
+  root.querySelectorAll('.gNav button').forEach((b,i)=>b.onclick=()=>{handbook(i);root.querySelectorAll('.gNav button')[i].focus({preventScroll:true});panel.scrollTop=0});
+  guideIcons(root,null);
+}
+handbook(0);
 return {get playing(){return test},win,afterWin,hint};
 })();
 

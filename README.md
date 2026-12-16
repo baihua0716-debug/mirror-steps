@@ -2,7 +2,7 @@
 
 按一下 `→`，红方往右，蓝方往左。如果蓝方左边恰好有堵墙，你就能让红方单独走一步。
 
-**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [立体沙漏](https://baihua0716-debug.github.io/mirror-steps/?level=83) · [第 100 关](https://baihua0716-debug.github.io/mirror-steps/?level=100) · [折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=111) · [四阶终局](https://baihua0716-debug.github.io/mirror-steps/?level=120) · [小寒](https://baihua0716-debug.github.io/mirror-steps/?level=129) · [创意工坊](#创意工坊)
+**[开始游戏](https://baihua0716-debug.github.io/mirror-steps/)** · [挑战第 51 关](https://baihua0716-debug.github.io/mirror-steps/?level=51) · [试玩镜子篇](https://baihua0716-debug.github.io/mirror-steps/?level=66) · [试玩楼层篇](https://baihua0716-debug.github.io/mirror-steps/?level=71) · [立体沙漏](https://baihua0716-debug.github.io/mirror-steps/?level=83) · [第 100 关](https://baihua0716-debug.github.io/mirror-steps/?level=100) · [折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=101) · [四阶终局](https://baihua0716-debug.github.io/mirror-steps/?level=110) · [小寒](https://baihua0716-debug.github.io/mirror-steps/?level=129) · [创意工坊](#创意工坊)
 
 一款单人双控的像素解谜游戏。共 **130 关**，支持键盘、鼠标和触屏，也可以自己画地图，用分享码邀请朋友挑战。
 
@@ -50,10 +50,10 @@
 | [86–90](https://baihua0716-debug.github.io/mirror-steps/?level=86) | 旋转层 | 本体走进旋转格，该格数字指定的楼层在回合末顺时针转 90°。 |
 | [91–95](https://baihua0716-debug.github.io/mirror-steps/?level=91) | 挑战Ⅲ | 用时间锚或旋转层配合变色格、木箱与镜子。 |
 | [96–100](https://baihua0716-debug.github.io/mirror-steps/?level=96) | 挑战Ⅳ | 预判旋转后的落点、回返时机和虚影的位置。第 100 关是「回到原点」。 |
-| [101–105](https://baihua0716-debug.github.io/mirror-steps/?level=101) | 镜之境 | 让虚影在本体到不了的地方踩开关、推木箱或进入目标。 |
-| [106–110](https://baihua0716-debug.github.io/mirror-steps/?level=106) | 时之境 | 在回返前改变另一层的布局，留出安全的落点。 |
-| [111–115](https://baihua0716-debug.github.io/mirror-steps/?level=111) | 折面 | 沿六个面移动。跨棱后，每个方块都有自己的朝向。 |
-| [116–120](https://baihua0716-debug.github.io/mirror-steps/?level=116) | 魔方 | 踩下旋钮，转动金边标出的切片。第 120 关升级为四阶魔方。 |
+| [101–105](https://baihua0716-debug.github.io/mirror-steps/?level=101) | 折面 | 沿六个面移动。跨棱后，每个方块都有自己的朝向。 |
+| [106–110](https://baihua0716-debug.github.io/mirror-steps/?level=106) | 魔方 | 踩下旋钮，转动金边标出的切片。第 110 关升级为四阶魔方。 |
+| [111–115](https://baihua0716-debug.github.io/mirror-steps/?level=111) | 镜之境 | 让虚影在本体到不了的地方踩开关、推木箱或进入目标。 |
+| [116–120](https://baihua0716-debug.github.io/mirror-steps/?level=116) | 时之境 | 在回返前改变另一层的布局，留出安全的落点。 |
 | [121–125](https://baihua0716-debug.github.io/mirror-steps/?level=121) | 门之境 | 从一扇门到三层楼，安排红蓝、箱子和虚影开门的先后顺序。 |
 | [126–130](https://baihua0716-debug.github.io/mirror-steps/?level=126) | 晶之境 | 每枚晶格只生效一次。利用冻结的五步，让另一方或活动块帮忙推行。 |
 
@@ -81,9 +81,9 @@
 
 ## 折面与魔方
 
-在[折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=111)，红蓝按钮上的箭头表示按 ↑ 时各自在展开图中的走向，已计入蓝方反向。按 → 时，分别将这两个箭头顺时针转 90° 来看。跨棱只用一步，拖动视角不影响操作。点展开图上的面就能看向它，点「跟随」恢复自动视角。
+在[折面篇](https://baihua0716-debug.github.io/mirror-steps/?level=101)，红蓝按钮上的箭头表示按 ↑ 时各自在展开图中的走向，已计入蓝方反向。按 → 时，分别将这两个箭头顺时针转 90° 来看。跨棱只用一步，拖动视角不影响操作。点展开图上的面就能看向它，点「跟随」恢复自动视角。
 
-[魔方篇](https://baihua0716-debug.github.io/mirror-steps/?level=116)每关只转一个切片。走上金色旋钮时，金边区域转 90°，方块、朝向、墙、机关和目标一起转。双方同时触发只转一次，停留或互换不触发。定好路线后，可以直接挑战[第 120 关「最后一拧」](https://baihua0716-debug.github.io/mirror-steps/?level=120)。
+[魔方篇](https://baihua0716-debug.github.io/mirror-steps/?level=106)每关只转一个切片。走上金色旋钮时，金边区域转 90°，方块、朝向、墙、机关和目标一起转。双方同时触发只转一次，停留或互换不触发。定好路线后，可以直接挑战[第 110 关「最后一拧」](https://baihua0716-debug.github.io/mirror-steps/?level=110)。
 
 ## 创意工坊
 
@@ -111,7 +111,9 @@ FX1-BwcM5LiJ6Imy5Zue5buKIQIAE0EUYAEiAAIgAgMIBkAEAhQAAgAiARNgQQAGAiEAAAxTUVJTaxlJ
 3. 点击「验证试玩」。可以撤销和重置，验证时没有提示。**亲自通关当前地图后，才能生成分享码。**
 4. 把分享码发给朋友。导入时游戏会重放通关记录，挑战中的提示来自作者的路线。修改地图或另存为草稿后，需要重新通关才能分享。
 
-要画折面地图，在「地图」里选择「立方体」，切换六个面分别绘制。选中「魔方」工具后可指定切片、放置旋钮并预览转动。此时点「示例」可载入第 116 关。
+要画折面地图，在「地图」里选择「立方体」，切换六个面分别绘制。选中「魔方」工具后可指定切片、放置旋钮并预览转动。此时点「示例」可载入第 106 关「轻拨一格」。选择其他立方体笔刷时，示例为第 101 关「初越棱边」。
+
+预览示例时，编辑和验证试玩都不会覆盖原草稿。点「返回草稿」或退出工坊即可回到自己的地图。想保留改过的示例，点「替换草稿」后可用「撤销」找回原图。
 
 单层、多层、普通折面、魔方的分享码依次以 `FX1-`、`FX3-`、`FX6-`、`FX7-` 开头。草稿保存在当前浏览器中。想换设备继续编辑，可以在通关后保存分享码，再到另一台设备上选择「另存为草稿」。
 

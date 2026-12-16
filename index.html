@@ -291,6 +291,9 @@ body:has(#switchHelp:not([hidden])) {--side:min(89vw,51svh,520px);--gap:clamp(12
 #wClear {margin-left:auto!important}
 .wsRight .wBar:first-child {justify-content:space-between;height:37px}
 #wSave {color:#9ab1d7;font-size:12px}
+#wPreview {margin-bottom:10px;font-size:13px;color:#93eddf;flex-wrap:wrap}
+#wPreview span {margin-right:auto}
+#studio #wPreview button {padding:0 8px;font-size:13px;height:33px}
 #wPaint {display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
 #studio #wPaint button {justify-content:flex-start;gap:7px;padding:0 8px;height:clamp(39px,6.1svh,52px)}
 #studio #wPaint canvas {width:27px;height:27px}
@@ -626,6 +629,7 @@ body.onShell .directions{margin-top:12px}
  </div>
  <div id="wMap">
   <div class="wsLeft">
+   <div id="wPreview" class="wBar" hidden><span>示例 · 不自动保存</span><button id="wRestore">返回草稿</button><button id="wAdopt">替换草稿</button></div>
    <div class="wBar"><input id="wName" maxlength="16" aria-label="关卡名称" placeholder="给关卡起个名字"><button id="wUndo" title="撤销编辑 (Ctrl+Z)">撤销</button><button id="wRedo">重做</button></div>
    <div class="zbar"><label>地图<select id="wDepth"><option value="1">1 层</option><option value="2">2 层</option><option value="3">3 层</option><option value="6">立方体</option></select></label><div id="wLayers"></div></div><div id="wFaceEdges" hidden></div><div id="wTwist" class="zbar" hidden><label>切片<select id="wSlice"></select></label><button id="wTurn" type="button">预览 ↻</button></div><div id="wBoard"><canvas id="wCanvas" aria-label="关卡编辑区"></canvas></div>
    <div class="wBar sizes"><label>宽 <select id="wWidth"></select></label> × <label>高 <select id="wHeight"></select></label><button id="wClear">清空</button><button id="wDemo">示例</button></div>
@@ -1571,7 +1575,7 @@ function collide(first, second) {
   }
   return false;
 }
-function advanceRails(map,state,next) {
+function advanceRails(map,state,next,paths) {
   if (!map.frames.length) return next;
   next[5] = (state[5]+1) % map.frames.length;
   const from = map.frames[state[5]], to = map.frames[next[5]];
@@ -1584,6 +1588,7 @@ function advanceRails(map,state,next) {
       const dest = push.path.at(-1);
       if (push.crate===undefined && dest!==next[i] && !push.path.slice(1).some(x=>x===next[1-i] || to.includes(x) || next.includes(x,CRATES))) {
         const before = next.slice();
+        if(paths) paths[i]=paths[i] ? paths[i].concat(push.path.slice(1)) : push.path;
         next[i] = dest;
         land(map,before,next);
         continue;
@@ -1609,7 +1614,7 @@ function land(map,before,next) {
     if(map.switches[pos] && before[0]!==pos && before[1]!==pos && !before.includes(pos,CRATES))next[2]^=map.switches[pos];
   }
 }
-function walk(map, state, action) {
+function walk(map, state, action, paths) {
   if (crushedPiece(map,state) !== -1 || complete(map,state)) return null;
   const [firstPos,secondPos,mask] = state;
   if (action === 'swap') {
@@ -1619,7 +1624,7 @@ function walk(map, state, action) {
     next[1] = firstPos;
     next[4]--;
     for(let i=0;i<2;i++) if(next[FROST+i])next[FROST+i]--;
-    advanceRails(map,state,next);
+    advanceRails(map,state,next,paths);
     if(map.mirrors.length)mirrorEffects(map,state,next,action);
     for(let i=CRATES;i<next.length;i++)if(map.gates[next[i]] & ~next[2])return null;
     return next;
@@ -1646,6 +1651,8 @@ function walk(map, state, action) {
         (b.route && !b.falling && collide(b.route,a.path)) || (a.route && b.route && collide(a.route,b.route)))return null;
     next[0] = a.path.at(-1);
     next[1] = b.path.at(-1);
+    // A frozen piece follows the pusher's path, not its own input direction.
+    if(paths){paths[0]=a.path;paths[1]=b.path}
     for (const push of [a,b]) {
       if (push.crate === undefined) continue;
       if (next.includes(push.dest,CRATES))return null;
@@ -1665,7 +1672,7 @@ function walk(map, state, action) {
   if (next[0] === firstPos && next[1] === secondPos && !(state[FROST] && state[FROST+1])) return null;
   if(next[6]&4)return next;
   land(map,state,next);
-  advanceRails(map,state,next);
+  advanceRails(map,state,next,paths);
   if(map.mirrors.length)mirrorEffects(map,state,next,action);
   for(let i=CRATES;i<next.length;i++)if(map.gates[next[i]] & ~next[2])return null;
   return next;
@@ -1706,10 +1713,10 @@ function layoutFor(base,s){
   base.orientations.set(word,g);return g;
 }
 function spinDelta(prev,s,z){return (angleAt(s[ANGLE],z)-angleAt(prev[ANGLE],z)+4)%4}
-function transition(base,state,action){
+function transition(base,state,action,paths){
   if(base.shell)return cubeMove(base,state,action);
   const map=layoutFor(base,state);
-  const next=walk(map,state,action);
+  const next=walk(map,state,action,paths);
   if(!next||(!map.anchored&&!map.spinning)||crushedPiece(map,next)!==-1)return next;
   // A turn plate is triggered by a body entering it, before a pending return.
   let delta=0;
@@ -2795,7 +2802,7 @@ const levels = [
     ["....#","O####","#B1..","#..#.","....."]
   ]),
   towerLevel('冰封齿轮', 54, [
-    [".F..H",".##1.","..#R.","#..##","##jO#"],
+    [".F..#",".##1.","..#R.","#..##","##jO#"],
     ["##O#.","##a#.","#...#","##.B#","#####"]
   ], [{"path":[36,37,38]}]),
   towerLevel('逆时双锁', 46, [
@@ -2807,50 +2814,6 @@ const levels = [
     [".....","###2A","O.i#.",".##..","...RH"],
     ["#...#","....b","..J..",".....","1.H.."],
     ["..O..","..##.",".#..#","#a#.B",".#..."]
-  ]),
-  towerLevel('双镜合璧', 50, [
-    ["..#.....",".#c#.3#.","b.#.21#.",".#J..#a.","....####","#B.#J#..","...#R.#.","..##...."]
-  ]),
-  towerLevel('异色同归', 53, [
-    ["......","..#R..","..a###","..#...",".##C#1","....#."],
-    ["------","---.--","--.J.-","---.--","------","------"],
-    [".b####","##....",".#..C.","..2.#.",".....#","...B.."]
-  ]),
-  towerLevel('悬空货梯', 84, [
-    ["-------","----..H","-----X-","-----.-","-------","-------","-------"],
-    ["------.","-----.a","---.--.","--.J.--","---.---","-------","-------"],
-    ["..B##b.",".##..#.","2#.#.#.","1......","..##...",".3...R#",".c#...."]
-  ]),
-  towerLevel('镜后换位', 75, [
-    ["...#..","2R....",".1###.","..#.#.","#.#...","#j.#.#"],
-    ["##...#","##b..#","..J##.",".#.#..",".##B#.",".....#"],
-    [".-----","a..---","..*.--","--.---","------","------"]
-  ]),
-  towerLevel('偏心镜', 55, [
-    [".H.R.","#####","O1.#j",".....","..#.."],
-    ["..#..","..#a2",".##J#","##...","#.#H."],
-    ["B..#.","##.#b","...##",".####","..O.."]
-  ]),
-  towerLevel('两座孤岛', 56, [
-    ["##...R.","##...##","H.1#..#","A.#####","2#.##.#","...A..#",".##H..B"],
-    ["-------","-------","..-----","-b-----","-------","--a----","--..---"]
-  ]),
-  towerLevel('第五步', 48, [
-    [".b.#..",".#.A.#",".#.H..","..#.#1","#.2#..","BR##.."],
-    ["--..--","--#.--","--#.Xa","--##-.","------","------"]
-  ]),
-  towerLevel('借时换位', 43, [
-    [".1...","#.#.b","#..#.",".#.B2","##AHR"],
-    [".#...","*..#.","###..","a...#","#...."]
-  ]),
-  towerLevel('归途偏转', 48, [
-    [".B#2.",".#.AH","1#.#.","Rb.##","####-"],
-    ["a....","###..",".#.i#",".....",".#.##"]
-  ]),
-  towerLevel('镜里钟声', 49, [
-    ["#R3.#","..#..","2A##.","H###B","A..1."],
-    ["..#..",".b##.","..J.#",".....","...#."],
-    ["---.c","----.","---a.","--...","---.-"]
   ]),
   cubeLevel('初越棱边', 9, [
     ["B..","##R",".##"],
@@ -2932,6 +2895,50 @@ const levels = [
     ["..##","....","##.#","..##"],
     ["#.##","....","b#.#",".#.a"]
   ], 8),
+  towerLevel('双镜合璧', 50, [
+    ["..#.....",".#c#.3#.","b.#.21#.",".#J..#a.","....####","#B.#J#..","...#R.#.","..##...."]
+  ]),
+  towerLevel('异色同归', 53, [
+    ["......","..#R..","..a###","..#...",".##C#1","....#."],
+    ["------","---.--","--.J.-","---.--","------","------"],
+    [".b####","##....",".#..C.","..2.#.",".....#","...B.."]
+  ]),
+  towerLevel('悬空货梯', 84, [
+    ["-------","----..H","-----X-","-----.-","-------","-------","-------"],
+    ["------.","-----.a","---.--.","--.J.--","---.---","-------","-------"],
+    ["..B##b.",".##..#.","2#.#.#.","1......","..##...",".3...R#",".c#...."]
+  ]),
+  towerLevel('镜后换位', 75, [
+    ["...#..","2R....",".1###.","..#.#.","#.#...","#j.#.#"],
+    ["##...#","##b..#","..J##.",".#.#..",".##B#.",".....#"],
+    [".-----","a..---","..*.--","--.---","------","------"]
+  ]),
+  towerLevel('偏心镜', 55, [
+    [".H.R.","#####","O1.#j",".....","..#.."],
+    ["..#..","..#a2",".##J#","##...","#.#H."],
+    ["B..#.","##.#b","...##",".####","..O.."]
+  ]),
+  towerLevel('两座孤岛', 56, [
+    ["##...R.","##...##","H.1#..#","A.#####","2#.##.#","...A..#",".##H..B"],
+    ["-------","-------","..-----","-b-----","-------","--a----","--..---"]
+  ]),
+  towerLevel('第五步', 48, [
+    [".b.#..",".#.A.#",".#.H..","..#.#1","#.2#..","BR##.."],
+    ["--..--","--#.--","--#.Xa","--##-.","------","------"]
+  ]),
+  towerLevel('借时换位', 43, [
+    [".1...","#.#.b","#..#.",".#.B2","##AHR"],
+    [".#...","*..#.","###..","a...#","#...."]
+  ]),
+  towerLevel('归途偏转', 48, [
+    [".B#2.",".#.AH","1#.#.","Rb.##","####-"],
+    ["a....","###..",".#.i#",".....",".#.##"]
+  ]),
+  towerLevel('镜里钟声', 49, [
+    ["#R3.#","..#..","2A##.","H###B","A..1."],
+    ["..#..",".b##.","..J.#",".....","...#."],
+    ["---.c","----.","---a.","--...","---.-"]
+  ]),
   level('一重门', 79, [
     "#..##B.",
     ".#.#..#",
@@ -2979,16 +2986,15 @@ const levels = [
     ["..##.","H....","2.###",".##.c","...4#"],
     [".B...","....a","...#.","###d3","O...#"]
   ]),
-  level('寒露', 85, [
-    "a.#......",
-    "#..#...#.",
-    ".#..#F.#.",
-    "..#...#..",
-    "...###..#",
-    "aF##.....",
-    "1...#.##.",
-    ".~~..#...",
-    ".R.B....."
+  level('寒露', 42, [
+    "-#...##-",
+    "##.a...#",
+    "#...#..#",
+    "#R.###.#",
+    "B.#..1.#",
+    "..2.F##-",
+    ".F~~~#--",
+    "#b...#--"
   ]),
   level('霜降', 88, [
     "...#...##",
@@ -3021,14 +3027,14 @@ const levels = [
     "###.F..",
     "####.##"
   ]),
-  towerLevel('大寒', 81, [
+  towerLevel('大寒', 76, [
     ["#H...","#O##.","..#..","2#...",".FR.B"],
     [".F#..","#.#..","..#b.",".#.1H","....."],
-    [".....","...#.","..#..",".###F",".a##O"]
+    [".....","...#.","..#..",".###.",".a##O"]
   ])
 ];
 const picker = element('picker');
-const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ','镜之境','时之境','折面','魔方','门之境','晶之境'];
+const chapters = ['基础','开关','冰道','传送门','互换器','箱子','活动块','变色格','双重Ⅰ','双重Ⅱ','挑战Ⅰ','挑战Ⅱ','晶格','镜子','楼层','重楼','时间锚','旋转层','挑战Ⅲ','挑战Ⅳ','折面','魔方','镜之境','时之境','门之境','晶之境'];
 const rows = chapters.map((title, i) => {
   const row = document.createElement('div');
   row.className = 'chapter';
@@ -3066,7 +3072,6 @@ const modal = element('modal');
 const pieces = [element('coral'), element('ice')];
 const current = () => turns.at(-1);
 const finished = state => complete(stage,state);
-const advance = (state,action) => transition(stage,state,action);
 const lessons = [
   ['J','镜子 · 虚影也能到达目标'],
   ['F','晶格 · 冻结 5 步'],
@@ -3147,9 +3152,10 @@ function selectLevel(index,custom=null) {
     element('lesson').textContent=['镜子是中点 · 轻点镜子查看连线','每面镜子都会投影 · 轻点查看','虚影可以踩开关','虚影能捡道具 · 不会被传送','虚影也能推箱子'][index-65] || '镜子 · 轻点镜子查看连线';
   }
   if(stage.depth>1)element('lesson').textContent=custom?'多层地图 · 落穴向下，同色门互通':['黄色落穴向下 · 紫色漩涡跨层往返','上下两个落穴相连 · 一步落到底','同号开关和门跨层联动','木箱可以掉落 · 小心被砸中','二层镜心 · 一层与三层互相成像','落穴 · 冰道 · 跨层传送','变色格 · 双重开关','晶格 · 双轨活动块','镜子 · 互换器 · 双重开关','镜子 · 木箱 · 双重开关'][index-70];
-  if(!custom&&index>=80&&index<110)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子","双镜 · 三重开关","镜子 · 变色格 · 双重开关","镜子 · 木箱 · 三重开关","镜子 · 互换器 · 旋转层","镜子 · 旋转层 · 双重开关","双时间锚 · 双重开关","时间锚 · 木箱 · 双重开关","时间锚 · 互换器 · 双重开关","时间锚 · 旋转层 · 双重开关","双时间锚 · 镜子 · 三重开关"][index-80];
+  if(!custom&&index>=80&&index<100)element('lesson').textContent=["时间锚 · 踩上后再走 5 步回返","两个时间锚 · 各自计时","时间锚 · 开关","时间锚 · 木箱 · 开关","时间锚 · 镜子 · 双重开关","旋转格 · 数字指向要转的楼层","旋转层 · 跨层落穴","旋转层 · 开关","旋转层 · 冰道 · 开关","旋转层 · 镜子 · 开关","时间锚 · 变色格 · 开关","旋转层 · 变色格 · 开关","时间锚 · 镜子 · 互换","旋转层 · 木箱 · 开关","旋转层 · 镜子 · 互换","时间锚 · 旋转层","时间锚 · 旋转层 · 镜子","旋转层 · 晶格 · 活动块","时间锚 · 旋转层 · 镜子","时间锚 · 旋转层 · 镜子"][index-80];
   if(custom&&(stage.anchored||stage.spinning))element('lesson').textContent=[stage.anchored?'时间锚 · 5 步回返':'',stage.spinning?'旋转格 · 按编号转层':''].filter(Boolean).join(' · ');
-  if(stage.shell)element('lesson').textContent=custom?(stage.twist?'魔方 · 踩旋钮转动金边区域':'折面 · 方向随方块翻转'):['跨过棱边只算一步，方向跟着翻转','绕过拐角后，留意面板上的方向','跨面开门 · 先看对面的开关','变色后方向反转，目标仍按颜色判定','双门 · 开关分居顶面与底面','踩金色旋钮，顶层和目标一起转','中层会带着旋钮一起转','前层转动，方块朝向也会跟着变','竖着转中层，门和开关也会换面','四阶终局 · 双门回环'][index-110];
+  if(stage.shell)element('lesson').textContent=custom?(stage.twist?'魔方 · 踩旋钮转动金边区域':'折面 · 方向随方块翻转'):['跨过棱边只算一步，方向跟着翻转','绕过拐角后，留意面板上的方向','跨面开门 · 先看对面的开关','变色后方向反转，目标仍按颜色判定','双门 · 开关分居顶面与底面','踩金色旋钮，顶层和目标一起转','中层会带着旋钮一起转','前层转动，方块朝向也会跟着变','竖着转中层，门和开关也会换面','四阶终局 · 双门回环'][index-100];
+  if(!custom&&index>=110&&index<120)element('lesson').textContent=["双镜 · 三重开关","镜子 · 变色格 · 双重开关","镜子 · 木箱 · 三重开关","镜子 · 互换器 · 旋转层","镜子 · 旋转层 · 双重开关","双时间锚 · 双重开关","时间锚 · 木箱 · 双重开关","时间锚 · 互换器 · 双重开关","时间锚 · 旋转层 · 双重开关","双时间锚 · 镜子 · 三重开关"][index-110];
   if(!custom&&index>=120&&index<125)element('lesson').textContent=["木箱也能压开关","三道门 · 四间密室","七扇门 · 同号联动","双镜 · 虚影也能踩开关","三层联动 · 时间锚"][index-120];
   element('lesson').classList.toggle('crystal',!!stage.crystalCount);
   element('swap').hidden = !stage.pickups.size;
@@ -3212,7 +3218,7 @@ function message(text = '') {
   element('message').textContent = text;
   if (text) messageTimer = setTimeout(() => message(), 2100);
 }
-function render(previous, action) {
+function render(previous, action, paths) {
   const scene=layoutFor(stage,current());
   const size = scene.size;
   const mask = current()[2];
@@ -3328,14 +3334,13 @@ function render(previous, action) {
         {transform:transform(pos)+' scale(.15)', opacity:0,offset:.5},
         {transform:transform(pos),opacity:1}
       ],230);
-    } else if (scene.cells[pos] === '~') {
-      const step = stepFor(previous,index,moves[action]);
-      const path = track(scene,previous,origin,step).path;
+    } else if (scene.cells[pos] === '~' && paths?.[index]?.at(-1)===pos) {
+      const path = paths[index];
       piece.animate(path.map(cell=>({transform:transform(cell)})),{duration:225,easing:'ease-out'});
     }
   });
   if(scene.shell){ShellView.update(previous,action);return}
-  if(scene.depth>1){Tower.update(previous,action);return}
+  if(scene.depth>1){Tower.update(previous,action,paths);return}
   const coord = cell => (1 + Math.floor(cell/size)) + '行' + (1 + cell%size) + '列';
   const mirrorInfo=images(scene,current()).map(s=>(s.color?'蓝':'红')+'色虚影在第'+coord(s.pos)).join('，');
   board.setAttribute('aria-label',(mirrorInfo?mirrorInfo+'，':'')+positions.map((pos,i)=>pieceLabel(current(),i)+'在第'+coord(pos)+(current()[FROST+i]?'，冻结剩余'+current()[FROST+i]+'步':'')).join('，') +
@@ -3370,7 +3375,8 @@ function move(direction) {
   key.classList.add('pressed');
   setTimeout(() => key.classList.remove('pressed'),120);
   if(stage.custom && Studio.playing.author && turns.length>20000)return message('已达分享码步数上限，请撤销或重置');
-  const next = advance(current(),direction);
+  const paths = [];
+  const next = transition(stage,current(),direction,paths);
   if (!next) {
     if (direction === 'swap') return message('先拾取粉色菱形');
     chime(116);
@@ -3385,7 +3391,7 @@ function move(direction) {
   turns.push(next);
   stage.elapsed ??= 0;
   syncClock();
-  render(turns.at(-2), direction);
+  render(turns.at(-2), direction, paths);
   if (crushedPiece(stage,next) !== -1) {
     chime(220,0,.17);
     chime(110,.12,.28);
@@ -4153,7 +4159,14 @@ const Tower=(()=>{
          [x,y]=t<.3?[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]:[b[0]+(x-b[0])*k,b[1]+(y-b[1])*k];
        }else if(g.portals.has(p)||anim.action==='swap'){
          if(t<.5)[x,y]=a;alpha=Math.abs(1-2*t);
-       }else{const f=1-(1-t)**3;x=a[0]+(x-a[0])*f;y=a[1]+(y-a[1])*f}
+       }else{
+         const f=1-(1-t)**3,path=anim.paths?.[i];
+         if(g.cells[p]==='~'&&path?.length>2&&path.at(-1)===p&&floorAt(g,old)===floorAt(g,p)){
+           const u=f*(path.length-1),j=Math.min(Math.floor(u),path.length-2);
+           const b=pos(path[j]),c=pos(path[j+1]);
+           x=b[0]+(c[0]-b[0])*(u-j);y=b[1]+(c[1]-b[1])*(u-j);
+         }else{x=a[0]+(x-a[0])*f;y=a[1]+(y-a[1])*f}
+       }
      }
      return [x,y,alpha];
    }
@@ -4274,7 +4287,7 @@ const Tower=(()=>{
    cv.setAttribute('aria-label',[0,1].map(i=>pieceLabel(s,i)+'在'+coord(s[i])).concat(proj.map(o=>(o.color?'蓝':'红')+'影在'+coord(o.pos))).join('，'));
  }
  function tick(time){renderView(time);if(anim)frameId=requestAnimationFrame(tick)}
- function update(prev,action){
+ function update(prev,action,paths){
    if(stage.depth===1)return;
    cancelAnimationFrame(frameId);anim=null;inspected=-1;
    const s=current();
@@ -4288,7 +4301,7 @@ const Tower=(()=>{
        const shaft=floorAt(stage,prev[i])*stage.area+current()[i]%stage.area;
        if(layoutFor(stage,prev).cells[shaft]==='H')holes.set(i,shaft);
      }
-     anim={start:performance.now(),from:prev,action,holes,ms:prev[ANGLE]!==s[ANGLE]?450:holes.size?375:190};
+     anim={start:performance.now(),from:prev,action,paths,holes,ms:prev[ANGLE]!==s[ANGLE]?450:holes.size?375:190};
    }
    tick(performance.now());
  }
@@ -4940,7 +4953,8 @@ function sample(){
   return {name:'三色回廊',w:7,h:7,c:rows.join('').split(''),rails:[]};
 }
 const blankMap=()=>({name:'',w:7,h:7,c:Array(49).fill('.'),rails:[]});
-const isSample=d=>d.name==='三色回廊' && d.w===7 && d.h===7 && !d.rails.length && d.c.join('')===sample().c.join('');
+// Keep the editor session intact while a sample is edited or playtested.
+let beforePreview=null;
 let draft=blankMap(),cert=null,editUndo=[],editRedo=[],test=null,returnLevel=0;
 let brush='#',group=0,building=null,stroke=null,view='map',railMode=false;
 const copy=d=>JSON.parse(JSON.stringify(d));
@@ -4950,14 +4964,13 @@ function restoreDraft(){
   const saved=JSON.parse(localStorage.getItem(storageKey));
   if(!saved)return;
   basic(saved.d);railsOf(saved.d);
-  if(isSample(saved.d))return;
   draft=saved.d;
   if(saved.proof){replay(draft,saved.proof);cert=saved.proof}
  }catch{}
 }
 restoreDraft();
 function save(){
- if(isSample(draft)){ $('wSave').textContent='示例预览';return }
+ if(beforePreview){ $('wSave').textContent='示例预览';return }
  try{
    localStorage.setItem(storageKey,JSON.stringify({d:draft,proof:cert}));
    $('wSave').textContent='已自动保存到本机';
@@ -4994,7 +5007,7 @@ function info(){
  $('wShare').disabled=$('wExport').disabled=!verified;
  $('wLock').textContent=verified?'已验证「'+draft.name+'」 · '+cert.length+' 步':'分享已锁定。回到编辑页，亲自通关后才可生成。';
  $('wLock').classList.toggle('ok',verified);
- $('wUndo').disabled=!editUndo.length||!!building;
+ $('wUndo').disabled=(!editUndo.length&&!beforePreview)||!!building;
  $('wRedo').disabled=!editRedo.length||!!building;
 }
 const surface=document.createElement('canvas');
@@ -5078,6 +5091,8 @@ $('wDepth').onchange=()=>{
  layer=0;commit(d);
 };
 function renderEditor(){
+ $('wPreview').hidden=!beforePreview;
+ $('wAdopt').disabled=!!building;
  layer=Math.min(layer,depthOf(draft)-1);
  $('wDepth').value=depthOf(draft);$('wDepth').disabled=!!building;
  const folded=depthOf(draft)===6;
@@ -5236,16 +5251,39 @@ canvas.onpointermove=e=>{
  for(let j=1;j<=n;j++)drawAt(Math.round(y+dy*j/n)*draft.w+Math.round(x+dx*j/n));
 };
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finishStroke;
-$('wUndo').onclick=()=>historyStep(editUndo,editRedo);
+$('wUndo').onclick=()=>beforePreview&&!editUndo.length?leavePreview():historyStep(editUndo,editRedo);
 $('wRedo').onclick=()=>historyStep(editRedo,editUndo);
 $('wName').oninput=e=>{draft.name=e.target.value;invalidate();info();save()};
 $('wClear').onclick=()=>commit({...draft,c:draft.c.map(()=>'.'),rails:[]});
 $('wDemo').onclick=()=>{
- layer=0;
- if(depthOf(draft)!==6)return commit(sample());
- const g=levels.find(v=>brush==='i'?v.twist:v.shell);
- commit({name:g.name,w:g.size,h:g.size,depth:6,c:[...g.cells],rails:[]});
+ const folded=depthOf(draft)===6;
+ const g=folded?levels.find(v=>v.shell&&!!v.twist===(brush==='i')):null;
+ const example=folded?{name:g.name,w:g.size,h:g.size,depth:6,c:[...g.cells],rails:[]}:sample();
+ if(g?.twist)example.twist=g.twist.id;
+ if(!beforePreview){
+   beforePreview={draft,cert,editUndo,editRedo,layer,brush,group,turnTarget,status:$('wSave').textContent};
+ }
+ editUndo=[];editRedo=[];layer=0;
+ draft=example;showTurn=false;invalidate();save();renderEditor();
 };
+function leavePreview(adopt=false){
+ if(!beforePreview)return;
+ const saved=beforePreview;
+ beforePreview=null;
+ building=stroke=null;showTurn=false;
+ editUndo=saved.editUndo;editRedo=saved.editRedo;
+ if(adopt){
+   editUndo.push(saved.draft);if(editUndo.length>100)editUndo.shift();
+   editRedo=[];save();
+ }else{
+   invalidate();
+   ({draft,cert,layer,brush,group,turnTarget}=saved);
+   $('wSave').textContent=saved.status;
+ }
+ renderEditor();
+}
+$('wRestore').onclick=()=>leavePreview();
+$('wAdopt').onclick=()=>leavePreview(true);
 for(const id of ['wWidth','wHeight']){
  for(let i=2;i<=16;i++)$(id).add(new Option(i,i));
  $(id).onchange=()=>{
@@ -5271,10 +5309,7 @@ for (const t of $('wTabs').children)t.onclick=()=>showView(t.dataset.view);
 function open(v='map'){
  showTurn=false;
  if(modal.open)modal.close();
- if(!test && isSample(draft)){
-  building=null;editUndo=[];editRedo=[];invalidate();restoreDraft();
-  $('wSave').textContent='本机草稿';
- }
+ if(!test&&beforePreview)leavePreview();
  if(test){
    test=null;
    selectLevel(returnLevel);
@@ -5329,7 +5364,7 @@ for(const id of ['wRemix','wImport'])$(id).onclick=()=>{
    $('wError').textContent='';
    if(id==='wImport')playMap(d,proof);
    else{
-     building=null;commit(d);invalidate();save();showView('map');renderEditor();
+     leavePreview();building=null;commit(d);invalidate();save();showView('map');renderEditor();
      note('已载入副本。可撤销找回原草稿，分享前请亲自通关。');
    }
  }catch(e){$('wError').textContent=e.message}
@@ -5367,7 +5402,7 @@ const studioPages=[
     <li><strong>放置红蓝方块</strong><p>红蓝起点互为目标。门和开关按编号配对。</p></li>
     <li><strong>验证后分享</strong><p>亲自通关后解锁分享码。可以撤销和重置，验证时没有提示。</p></li>
     </ol>
-    <details class="gMore" name="studioDetail"><summary>编辑与草稿</summary><div class="gNotes"><p>地面、墙、挖空和冰道可以拖画。调整尺寸保留左上角，裁掉的部分可撤销。草稿只保存在本机，刷新会清空撤销记录。</p></div></details>
+    <details class="gMore" name="studioDetail"><summary>编辑与草稿</summary><div class="gNotes"><p>地面、墙、挖空和冰道可以拖画。调整尺寸保留左上角，裁掉的部分可撤销。草稿只保存在本机，刷新会清空撤销记录。</p><p>示例可以编辑和试玩，退出工坊后恢复原草稿。想保留修改，请点「替换草稿」。</p></div></details>
     <details class="gMore" name="studioDetail"><summary>分享码与验证</summary><div class="gNotes"><p>分享码包含地图和通关记录，导入时自动重放校验。挑战时提示沿作者路线给出，偏离后会建议撤销。修改地图或另存为草稿都要重新通关。</p></div></details>
     <details class="gMore" name="studioDetail"><summary>移动与通关</summary><div class="gNotes"><p>红方跟按键走，蓝方反向走。双方不能重叠、迎面穿过。墙、空洞和普通地图边界挡路，立方体可以跨棱。</p><p>双方都没走成时不计步，同时冻结时除外。红蓝同时进入同色框、所有门打开即可通关。</p></div></details>`],
   ['机关图鉴',guideRows(reference.filter(x=>!['twist','H','i'].includes(x.key)),'studioDetail')],
